@@ -50,6 +50,8 @@ class ActSpec:
     bloom_strength: float = 0.22       # 0.0 - 0.45 additive warm optical glow
     flicker_amp: float = 0.06          # subtle diya light breathing amplitude
     warmth_boost: float = 1.0          # >1.0 warms shadows/highlights subtly
+    video_clip_path: str | None = None # Optional AI-generated clip (Flow / Veo / Kling / Wan)
+    clip_playback_speed: float = 0.80  # Smooth slow-motion multiplier for AI video clips
 
 
 @dataclass
@@ -332,6 +334,30 @@ def render_overlays_wpf(cfg: CinemaProjectConfig, tmp_dir: str) -> tuple[list[tu
 # Visual Preparation & Optical Processing
 # ---------------------------------------------------------------------------
 
+def fit_frame_cover(img: np.ndarray, target_w: int, target_h: int, interp_up: int = cv2.INTER_LANCZOS4) -> np.ndarray:
+    """Resize and center-crop an image to cover target dimensions without distortion."""
+    ih, iw = img.shape[:2]
+    scale = max(target_w / float(iw), target_h / float(ih))
+    new_w = int(math.ceil(iw * scale))
+    new_h = int(math.ceil(ih * scale))
+    interp = interp_up if scale > 1.0 else cv2.INTER_AREA
+    resized = cv2.resize(img, (new_w, new_h), interpolation=interp)
+    x0 = max(0, (new_w - target_w) // 2)
+    y0 = max(0, (new_h - target_h) // 2)
+    return resized[y0:y0 + target_h, x0:x0 + target_w].copy()
+
+
+def apply_warm_grade(img: np.ndarray, warmth_boost: float) -> np.ndarray:
+    """Apply subtle warm temple-lamp color grading to BGR frame/canvas."""
+    if abs(warmth_boost - 1.0) <= 0.01:
+        return img
+    f = img.astype(np.float32)
+    f[:, :, 2] = np.clip(f[:, :, 2] * warmth_boost, 0, 255)
+    f[:, :, 1] = np.clip(f[:, :, 1] * (1.0 + (warmth_boost - 1.0) * 0.65), 0, 255)
+    f[:, :, 0] = np.clip(f[:, :, 0] * (1.0 - (warmth_boost - 1.0) * 0.25), 0, 255)
+    return f.astype(np.uint8)
+
+
 def prepare_oversampled_canvas(
     img_path: str,
     canvas_w: int,
@@ -347,26 +373,86 @@ def prepare_oversampled_canvas(
     img = cv2.imread(img_path, cv2.IMREAD_COLOR)
     if img is None:
         raise ValueError(f"Could not decode image: {img_path}")
+    return apply_warm_grade(fit_frame_cover(img, canvas_w, canvas_h), warmth_boost)
 
-    ih, iw = img.shape[:2]
-    scale = max(canvas_w / float(iw), canvas_h / float(ih))
-    new_w = int(math.ceil(iw * scale))
-    new_h = int(math.ceil(ih * scale))
-    interp = cv2.INTER_LANCZOS4 if scale > 1.0 else cv2.INTER_AREA
-    resized = cv2.resize(img, (new_w, new_h), interpolation=interp)
 
-    x0 = max(0, (new_w - canvas_w) // 2)
-    y0 = max(0, (new_h - canvas_h) // 2)
-    canvas = resized[y0:y0 + canvas_h, x0:x0 + canvas_w].copy()
+class VideoClipSampler:
+    """
+    Lazy, memory-safe AI video clip sampler (Google Flow / Kling / Wan / CogVideoX).
+    Scales smoothly to 1080p, interpolates fractional frames cleanly at 30fps,
+    and performs seamless forward crossfade looping without awkward reversals.
+    """
 
-    if abs(warmth_boost - 1.0) > 0.01:
-        f = canvas.astype(np.float32)
-        f[:, :, 2] = np.clip(f[:, :, 2] * warmth_boost, 0, 255)
-        f[:, :, 1] = np.clip(f[:, :, 1] * (1.0 + (warmth_boost - 1.0) * 0.65), 0, 255)
-        f[:, :, 0] = np.clip(f[:, :, 0] * (1.0 - (warmth_boost - 1.0) * 0.25), 0, 255)
-        canvas = f.astype(np.uint8)
+    def __init__(
+        self,
+        clip_path: str,
+        out_w: int,
+        out_h: int,
+        warmth_boost: float = 1.0,
+        speed: float = 0.80,
+        max_seconds: float | None = None,
+    ):
+        if not os.path.exists(clip_path):
+            raise FileNotFoundError(f"AI video clip missing: {clip_path}")
+        self.clip_path = clip_path
+        self.out_w = out_w
+        self.out_h = out_h
+        self.warmth_boost = warmth_boost
+        self.speed = max(0.35, min(1.5, speed))
+        self.max_seconds = max_seconds
+        self.src_fps = 24.0
+        self._frames: list[np.ndarray] = []
 
-    return canvas
+    def ensure_loaded(self) -> None:
+        if self._frames:
+            return
+        cap = cv2.VideoCapture(self.clip_path)
+        if not cap.isOpened():
+            raise RuntimeError(f"Could not open video clip: {self.clip_path}")
+        fps = cap.get(cv2.CAP_PROP_FPS)
+        self.src_fps = fps if fps and 4.0 <= fps <= 120.0 else 24.0
+        max_frames = int(math.ceil(self.max_seconds * self.src_fps)) + 8 if self.max_seconds else None
+        frames: list[np.ndarray] = []
+        while True:
+            if max_frames and len(frames) >= max_frames:
+                break
+            ok, frm = cap.read()
+            if not ok or frm is None:
+                break
+            frames.append(apply_warm_grade(fit_frame_cover(frm, self.out_w, self.out_h, cv2.INTER_CUBIC), self.warmth_boost))
+        cap.release()
+        if not frames:
+            raise RuntimeError(f"No readable frames in video clip: {self.clip_path}")
+        self._frames = frames
+
+    def _interp_frame(self, idx_float: float) -> np.ndarray:
+        n = len(self._frames)
+        idx_clamped = max(0.0, min(float(n - 1), idx_float))
+        f0 = int(math.floor(idx_clamped))
+        f1 = min(n - 1, f0 + 1)
+        frac = idx_clamped - f0
+        if frac <= 0.02 or f0 == f1:
+            return self._frames[f0]
+        return cv2.addWeighted(self._frames[f0], 1.0 - frac, self._frames[f1], frac, 0)
+
+    def sample_frame(self, timeline_f: int, render_fps: int) -> np.ndarray:
+        self.ensure_loaded()
+        n = len(self._frames)
+        if n == 1:
+            return self._frames[0]
+        src_pos = (timeline_f / float(render_fps)) * self.src_fps * self.speed
+        overlap = min(12.0, n / 5.0) if n >= 24 else 0.0
+        cycle_len = max(1.0, float(n) - overlap)
+        c_pos = src_pos % cycle_len
+        base = self._interp_frame(c_pos)
+        if overlap > 1.0 and src_pos >= cycle_len and c_pos < overlap:
+            tail_frame = self._interp_frame(cycle_len + c_pos)
+            w = c_pos / overlap
+            return cv2.addWeighted(tail_frame, 1.0 - w, base, w, 0)
+        return base
+
+    def release(self) -> None:
+        self._frames.clear()
 
 
 def build_vignette_u16(width: int, height: int, strength: float = 0.28) -> np.ndarray:
@@ -677,11 +763,18 @@ class CinemaEngine:
                 wm_bgr, wm_alpha = prebake_watermark_pil(cfg, fonts)
                 ig_overlay_png = None
 
-            print("🖼️  Preparing oversampled visual canvases...")
-            canvases: list[np.ndarray] = []
+            print("🖼️  Preparing visual sources (canvases & generative AI clips)...")
+            canvases: list[np.ndarray | VideoClipSampler] = []
             for act in cfg.acts:
-                canvases.append(prepare_oversampled_canvas(act.image_path, canvas_w, canvas_h, act.warmth_boost))
-                print(f"   ✅ Act {act.id}/{n_acts}: {os.path.basename(act.image_path)} ({act.motion_style})")
+                if act.video_clip_path and os.path.exists(act.video_clip_path):
+                    max_clip_s = ((frames_per_act + trans_frames) / float(cfg.fps)) * act.clip_playback_speed + 2.0
+                    canvases.append(
+                        VideoClipSampler(act.video_clip_path, cfg.width, cfg.height, act.warmth_boost, act.clip_playback_speed, max_seconds=max_clip_s)
+                    )
+                    print(f"   ✅ Act {act.id}/{n_acts}: AI CLIP -> {os.path.basename(act.video_clip_path)} ({act.clip_playback_speed:.2f}x smooth)")
+                else:
+                    canvases.append(prepare_oversampled_canvas(act.image_path, canvas_w, canvas_h, act.warmth_boost))
+                    print(f"   ✅ Act {act.id}/{n_acts}: IMAGE -> {os.path.basename(act.image_path)} ({act.motion_style})")
 
             temp_wav = os.path.join(tmp_dir, "broadcast_audio.wav")
             print("\n🎵 Mastering & normalizing devotional audio (-14 LUFS)...")
@@ -710,10 +803,14 @@ class CinemaEngine:
 
             def _render_single_act_frame(idx: int, timeline_f: int, timeline_total: int, g_frame: int) -> np.ndarray:
                 act = cfg.acts[idx]
-                prog = timeline_f / float(max(1, timeline_total))
                 sec = g_frame / float(cfg.fps)
-                M = compute_camera_transform(act.motion_style, prog, sec, canvas_w, canvas_h, cfg.width, cfg.height)
-                frm = cv2.warpAffine(canvases[idx], M, (cfg.width, cfg.height), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+                src = canvases[idx]
+                if isinstance(src, VideoClipSampler):
+                    frm = src.sample_frame(timeline_f, cfg.fps)
+                else:
+                    prog = timeline_f / float(max(1, timeline_total))
+                    M = compute_camera_transform(act.motion_style, prog, sec, canvas_w, canvas_h, cfg.width, cfg.height)
+                    frm = cv2.warpAffine(src, M, (cfg.width, cfg.height), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
                 return self._apply_optical_glow_and_vignette(frm, vignette_u16, act.bloom_strength, act.flicker_amp, sec)
 
             def _banner_alpha_mult(lf: int) -> float:
@@ -755,6 +852,9 @@ class CinemaEngine:
                         el = max(0.001, time.time() - t0)
                         sys.stdout.write(f"\r   Frame {global_f}/{total_frames} ({100.0 * global_f / total_frames:.1f}%) | {global_f / el:.1f} fps | {el:.1f}s")
                         sys.stdout.flush()
+
+                if isinstance(canvases[act_idx], VideoClipSampler):
+                    canvases[act_idx].release()
 
             proc.stdin.close()
             _, stderr = proc.communicate()
