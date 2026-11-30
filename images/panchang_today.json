@@ -22,16 +22,50 @@
     "remedy_audio": "Offer raw milk or pure water to Lord Shiva, and chant Om Namah Shivaya 108 times to dissolve emotional restlessness and attain mental clarity."
   },
   "tithi": "Saptami (Krishna Paksha)",
-  "nakshatra": "Purva Phalguni",
-  "yoga": "Ayushman",
-  "moon_rashi": "Simha (Leo)",
-  "rahu_kaal": "07:44 AM – 09:09 AM",
+  "nakshatra": "Ashlesha (Pada 4)",
+  "yoga": "Indra",
+  "moon_rashi": "Karka (Cancer)",
+  "rahu_kaal": "7:44 AM – 9:10 AM",
   "yamagandam": "10:35 AM – 12:00 PM",
-  "gulika": "01:26 PM – 02:51 PM",
-  "abhijit": "11:36 AM – 12:24 PM",
-  "brahma_muhurta": "04:43 AM – 05:31 AM",
-  "amrit_kaal": "10:35 AM – 12:05 PM",
-  "sunrise": "06:19 AM",
-  "sunset": "05:42 PM",
-  "panchang_source": "astral_computed"
+  "gulika": "1:26 PM – 2:51 PM",
+  "abhijit": "11:38 AM – 12:23 PM",
+  "brahma_muhurta": "4:43 AM – 5:31 AM",
+  "amrit_kaal": "9:10 AM – 10:35 AM (Labh Choghadiya)",
+  "sunrise": "6:19 AM",
+  "sunset": "5:42 PM",
+  "panchang_source": "divyamangalam.com_live",
+  "vijaya_muhurta": "1:54 PM – 2:40 PM",
+  "godhuli_muhurta": "5:18 PM – 6:06 PM",
+  "moon_rashi_idx": 3,
+  "karana": "Nagava",
+  "choghadiya_good": [
+    {
+      "label": "Labh",
+      "range": "9:10 AM – 10:35 AM"
+    },
+    {
+      "label": "Shubh",
+      "range": "1:26 PM – 2:51 PM"
+    }
+  ],
+  "festivals": [],
+  "speciality": {
+    "title": "Somavara Saptami — Chandra-Shiva Abhishekam & Inner Clarity",
+    "detail": "Star Nature: Sharp & Dreadful Stars",
+    "list": [
+      "Somavara Saptami — Chandra-Shiva Abhishekam & Inner Clarity"
+    ]
+  },
+  "investment": {
+    "verdict": "Selective (Property/Land Favorable; Caution on Gold)",
+    "best_window": "Labh (9:10 AM – 10:35 AM), Shubh (1:26 PM – 2:51 PM) | Abhijit: 11:38 AM – 12:23 PM",
+    "best_choghadiya": "Labh (9:10 AM – 10:35 AM), Shubh (1:26 PM – 2:51 PM)",
+    "vijaya_muhurta": "1:54 PM – 2:40 PM",
+    "gold_rating": "Avoid (35/100)",
+    "property_rating": "Auspicious (70/100)",
+    "business_rating": "Average (55/100)",
+    "card_line_1": "Gold: Avoid | Property: Auspicious | Deals: Average",
+    "card_line_2": "Best Invest Window: Labh (9:10 AM – 10:35 AM)",
+    "audio_advice": "For financial decisions and investments today: Gold purchase is rated Avoid, Property is Auspicious, and Business deals are Average. The cleanest daytime investment windows are Labh Choghadiya from 9:10 AM – 10:35 AM, and Abhijit Muhurta from 11:38 AM – 12:23 PM. Strictly avoid major financial commitments during Rahu Kaal from 7:44 AM – 9:10 AM."
+  }
 }

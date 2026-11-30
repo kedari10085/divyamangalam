@@ -78,6 +78,7 @@ def git_push_assets(files, commit_msg):
         for f in files:
             subprocess.run(["git", "add", f], cwd=BASE_DIR, check=False)
         subprocess.run(["git", "commit", "-m", commit_msg], cwd=BASE_DIR, check=False)
+        subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], cwd=BASE_DIR, check=False)
         subprocess.run(["git", "push", "origin", "main"], cwd=BASE_DIR, check=True)
         print("✅ Pushed video assets to GitHub main branch!")
         return True

@@ -218,32 +218,58 @@ def _scrape_drikpanchang(target_date: datetime.date) -> dict | None:
 
 
 # ────────────────────────────────────────────────────────────────────────────
+# DIVYAMANGALAM.COM PARENT WEBSITE ENGINE (PRIMARY SOURCE)
+# ────────────────────────────────────────────────────────────────────────────
+
+def _fetch_from_divyamangalam_site(target_date: datetime.date, city: str = "tirupati") -> dict | None:
+    """Fetch canonical Panchang, Vedic Clock, Investment & Speciality directly from divyamangalam.com."""
+    import json, os
+    bridge = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts", "fetch_divyamangalam_panchang.js")
+    if not os.path.exists(bridge):
+        return None
+    try:
+        res = subprocess.run(
+            ["node", bridge, target_date.isoformat(), city],
+            capture_output=True, text=True, encoding="utf-8", timeout=25, check=True
+        )
+        data = json.loads(res.stdout)
+        if data and data.get("tithi_live") and data.get("abhijit"):
+            return data
+    except Exception as e:
+        print(f"[fetch_live_panchang] divyamangalam.com bridge fallback triggered: {e}")
+    return None
+
+
+# ────────────────────────────────────────────────────────────────────────────
 # PUBLIC API
 # ────────────────────────────────────────────────────────────────────────────
 
 def get_live_muhurat_data(target_date: datetime.date | None = None) -> dict:
     """
-    Returns a dict with live Vedic timing data for the given date.
+    Returns a dict with live Vedic timing, investment & speciality data for the given date.
 
-    Keys returned:
-        source, sunrise, sunset,
-        brahma_muhurta, abhijit, amrit_kaal,
-        rahu_kaal, yamagandam, gulika,
-        tithi_live (optional), nakshatra_live (optional), yoga_live (optional)
-
-    Priority: drikpanchang scrape → astral computed
+    Priority:
+      1. https://divyamangalam.com parent website engine (panchang.js + vedic-clock.js + muhurat.js)
+      2. drikpanchang.com HTML scrape
+      3. astral-computed sunrise/sunset
     """
     if target_date is None:
         target_date = datetime.date.today()
 
-    # 1. Try drikpanchang
+    # 1. Parent website divyamangalam.com
+    site_data = _fetch_from_divyamangalam_site(target_date)
+    if site_data:
+        print(f"[fetch_live_panchang] ✅ Live data from {site_data.get('source', 'divyamangalam.com')} for {target_date}")
+        return site_data
+
+    # 2. Try drikpanchang
     data = _scrape_drikpanchang(target_date)
     if data and data.get("brahma_muhurta") and data.get("rahu_kaal"):
         print(f"[fetch_live_panchang] ✅ Live data from drikpanchang for {target_date}")
         return data
 
-    # 2. Use astral computed (always accurate)
-    print(f"[fetch_live_panchang] ⚠️  drikpanchang unavailable; using astral-computed sunrise for {target_date}")
+    # 3. Use astral computed (always accurate)
+    print(f"[fetch_live_panchang] ⚠️  divyamangalam.com & drikpanchang unavailable; using astral-computed sunrise for {target_date}")
     return compute_from_sunrise(target_date)
 
 
@@ -253,11 +279,8 @@ def get_live_muhurat_data(target_date: datetime.date | None = None) -> dict:
 
 def enrich_panchang(pdata: dict) -> dict:
     """
-    Enrich an existing panchang dict (from calculate_panchang()) with live
-    timing data fetched from web or computed dynamically from sunrise.
-
-    Overwrites: brahma_muhurta, abhijit, amrit_kaal, rahu_kaal, yamagandam, gulika
-    Optionally updates: tithi, nakshatra, yoga (if live web data has them)
+    Enrich an existing panchang dict with live divyamangalam.com timing,
+    investment windows, and day speciality metadata.
     """
     try:
         date_str = pdata.get("date_str", datetime.date.today().isoformat())
@@ -265,11 +288,15 @@ def enrich_panchang(pdata: dict) -> dict:
         live = get_live_muhurat_data(target_date)
 
         # Overwrite timing fields with live/computed values
-        for key in ["brahma_muhurta", "abhijit", "amrit_kaal", "rahu_kaal", "yamagandam", "gulika", "sunrise", "sunset"]:
-            if live.get(key):
+        for key in [
+            "brahma_muhurta", "abhijit", "amrit_kaal", "vijaya_muhurta", "godhuli_muhurta",
+            "rahu_kaal", "yamagandam", "gulika", "sunrise", "sunset",
+            "moon_rashi", "moon_rashi_idx", "karana", "choghadiya_good",
+            "festivals", "speciality", "investment",
+        ]:
+            if key in live and live[key] is not None:
                 pdata[key] = live[key]
 
-        # Optionally update Tithi/Nakshatra/Yoga with live web data (if available)
         if live.get("tithi_live"):
             pdata["tithi"] = live["tithi_live"]
         if live.get("nakshatra_live"):
@@ -278,7 +305,7 @@ def enrich_panchang(pdata: dict) -> dict:
             pdata["yoga"] = live["yoga_live"]
 
         pdata["panchang_source"] = live.get("source", "unknown")
-        print(f"[fetch_live_panchang] Panchang source: {live.get('source')} | Brahma: {pdata['brahma_muhurta']} | Abhijit: {pdata['abhijit']}")
+        print(f"[fetch_live_panchang] Panchang source: {pdata['panchang_source']} | Nakshatra: {pdata.get('nakshatra')} | Abhijit: {pdata.get('abhijit')}")
     except Exception as e:
         print(f"[fetch_live_panchang] ⚠️  enrich_panchang failed: {e} — using existing data")
 

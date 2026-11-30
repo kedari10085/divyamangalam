@@ -54,12 +54,20 @@ const WEEKDAY_DEITIES = [
   { day: 'Saturday', vara: 'Shanivara', deity: 'Lord Venkateswara & Shani Dev', rahu: '09:00 AM – 10:30 AM', yama: '04:30 PM – 06:00 PM', mantra: 'ॐ शं शनैश्चराय नमः' }
 ];
 
+const { execFileSync } = require('child_process');
+
+function getISTDateString() {
+  const now = new Date();
+  const ist = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + 5.5 * 3600000);
+  return `${ist.getFullYear()}-${String(ist.getMonth() + 1).padStart(2, '0')}-${String(ist.getDate()).padStart(2, '0')}`;
+}
+
 function buildDynamicCaption(targetDateStr) {
-  const d = new Date(targetDateStr + 'T06:00:00+05:30');
+  const d = new Date(targetDateStr + 'T08:30:00+05:30');
   const dayOfWeek = d.getDay();
   const cfg = WEEKDAY_DEITIES[dayOfWeek];
 
-  // Attempt to read live JSON metadata if generated
+  // Attempt to read live JSON metadata if generated, else fetch live from divyamangalam.com
   let livePanchang = null;
   const pJsonDate = path.join(__dirname, `../images/panchang_${targetDateStr}.json`);
   const pJsonToday = path.join(__dirname, `../images/panchang_today.json`);
@@ -67,41 +75,70 @@ function buildDynamicCaption(targetDateStr) {
     if (fs.existsSync(pJsonDate)) {
       livePanchang = JSON.parse(fs.readFileSync(pJsonDate, 'utf8'));
     } else if (fs.existsSync(pJsonToday)) {
-      livePanchang = JSON.parse(fs.readFileSync(pJsonToday, 'utf8'));
+      const candidate = JSON.parse(fs.readFileSync(pJsonToday, 'utf8'));
+      if (candidate?.date_str === targetDateStr) livePanchang = candidate;
     }
   } catch (e) {}
 
-  const abhijit = livePanchang?.abhijit || '11:34 AM – 12:22 PM';
-  const brahma = livePanchang?.brahma_muhurta || '04:39 AM – 05:27 AM';
-  const amrit = livePanchang?.amrit_kaal || '10:32 AM – 12:02 PM';
+  if (!livePanchang || !livePanchang.investment || !livePanchang.speciality) {
+    try {
+      const bridge = path.join(__dirname, '../scripts/fetch_divyamangalam_panchang.js');
+      const raw = execFileSync('node', [bridge, targetDateStr, 'tirupati'], { encoding: 'utf8', timeout: 15000 });
+      const siteData = JSON.parse(raw);
+      livePanchang = { ...(livePanchang || {}), ...siteData };
+      if (siteData.tithi_live) livePanchang.tithi = siteData.tithi_live;
+      if (siteData.nakshatra_live) livePanchang.nakshatra = siteData.nakshatra_live;
+      if (siteData.yoga_live) livePanchang.yoga = siteData.yoga_live;
+    } catch (e) {}
+  }
+
+  const abhijit = livePanchang?.abhijit || '11:38 AM – 12:23 PM';
+  const brahma = livePanchang?.brahma_muhurta || '04:43 AM – 05:31 AM';
+  const vijaya = livePanchang?.vijaya_muhurta || '01:54 PM – 02:40 PM';
+  const amrit = livePanchang?.amrit_kaal || '10:35 AM – 12:00 PM';
   const rahu = livePanchang?.rahu_kaal || cfg.rahu;
   const yama = livePanchang?.yamagandam || cfg.yama;
-  const gulika = livePanchang?.gulika || '02:49 PM – 04:14 PM';
+  const gulika = livePanchang?.gulika || '01:26 PM – 02:51 PM';
+  const sr = livePanchang?.sunrise ? ` | 🌅 Sunrise: ${livePanchang.sunrise} | 🌇 Sunset: ${livePanchang.sunset}` : '';
   const tithi = livePanchang?.tithi ? `\n📜 Tithi: ${livePanchang.tithi}` : '';
   const nakshatra = livePanchang?.nakshatra ? `\n⭐ Nakshatra: ${livePanchang.nakshatra}` : '';
-  const yoga = livePanchang?.yoga ? ` | Yoga: ${livePanchang.yoga}` : '';
+  const yoga = livePanchang?.yoga ? ` | 🔮 Yoga: ${livePanchang.yoga}` : '';
+  const specTitle = livePanchang?.speciality?.title || `${cfg.vara} Sacred Devotional Observance`;
+  const specDetail = livePanchang?.speciality?.detail || '';
+  const invVerdict = livePanchang?.investment?.verdict || 'Check Abhijit & Choghadiya Windows';
+  const invWindow = livePanchang?.investment?.best_window || abhijit;
+  const invGold = livePanchang?.investment?.gold_rating || 'Check Muhurat';
+  const invProp = livePanchang?.investment?.property_rating || 'Check Muhurat';
+  const invDeals = livePanchang?.investment?.business_rating || 'Check Muhurat';
 
-  return `🕉️ Divya Mangalam — Daily Vedic Calendar & Panchang
-📅 ${targetDateStr} (${cfg.vara} / ${cfg.day})
-Presiding Deity: ${cfg.deity}
-Mantra: ${cfg.mantra}${tithi}${nakshatra}${yoga}
+  return `🕉️ Divya Mangalam — Daily 8:30 AM Vedic Calendar (Live from divyamangalam.com)
+📅 ${targetDateStr} • ${cfg.vara} (${cfg.day})${sr}
+🙏 Presiding Deity: ${cfg.deity} • ${cfg.mantra}${tithi}${nakshatra}${yoga}
+
+🌟 TODAY'S SPECIALITY:
+• ${specTitle}${specDetail && specDetail !== specTitle ? `\n• ${specDetail}` : ''}
+
 ✦ ──────────────────────── ✦
-✨ SHUBH MUHURAT (AUSPICIOUS):
-• Abhijit Muhurta: ${abhijit} (Ideal for new beginnings & worship)
-• Brahma Muhurta: ${brahma} (Sadhana & Meditation)
-• Amrit Kaal: ${amrit}
+✨ SHUBH MUHURAT (AUSPICIOUS WINDOWS):
+• ☀️ Abhijit Muhurta: ${abhijit} (Supreme midday window)
+• 🌅 Brahma Muhurta: ${brahma} (Meditation & Sadhana)
+• 🏆 Vijaya Muhurta: ${vijaya} | 🍯 Amrit: ${amrit}
 
-⚠️ ASHUBH KAAL (INAUSPICIOUS - AVOID NEW TASKS):
-• Rahu Kaal: ${rahu} (Inauspicious window — avoid launching ventures)
-• Yamagandam: ${yama} (Avoid new travel)
-• Gulika Kalam: ${gulika}
+💰 GOOD TIME TO INVEST TODAY (${invVerdict}):
+• ⏰ Best Invest Windows: ${invWindow}
+• 🪙 Gold/Bullion: ${invGold}
+• 🏢 Property/Land: ${invProp}
+• 💼 Business/Deals: ${invDeals}
 
-🔊 Audio: Pure Soothing Neural Voiceover (Zero Clashing Music for maximum clarity)
+⚠️ ASHUBH KAAL (STRICTLY AVOID NEW INVESTMENTS & CONTRACTS):
+• 🚫 Rahu Kaal: ${rahu}
+• ⏳ Yamagandam: ${yama}
+• 🌘 Gulika Kalam: ${gulika}
 
-🌐 Free Vedic Tools, Kundli & Muhurats: divyamangalam.com
-🔔 Follow @divyamangalam.info for your daily auspicious timings reel!
+🌐 Live 10-Year Vedic Clock, Muhurat & Choghadiya: https://divyamangalam.com
+🔔 Daily 8:30 AM IST Panchang & Investment Windows • Follow @divyamangalam.info
 
-#DailyPanchang #VedicCalendar #ShubhMuhurat #RahuKaal #AbhijitMuhurta #SanatanaDharma #SpiritualReels #HinduPanchang #${cfg.day}Vibes`;
+#DailyPanchang #VedicCalendar #ShubhMuhurat #InvestmentTiming #RahuKaal #AbhijitMuhurta #DivyaMangalam #SanatanaDharma #HinduPanchang #${cfg.day}Vibes`;
 }
 
 async function publishDynamicCalendarReel(dateStr, videoRawUrl, captionText = null) {
@@ -147,7 +184,7 @@ async function publishDynamicCalendarReel(dateStr, videoRawUrl, captionText = nu
   while (attempts < 30) {
     await new Promise(r => setTimeout(r, 6000));
     attempts++;
-    const statusUrl = `https://graph.instagram.com/v20.0/${containerId}?fields=status_code&access_token=${token}`;
+    const statusUrl = `https://graph.instagram.com/v20.0/${containerId}?fields=status_code,status,error_message&access_token=${token}`;
     const statusRes = await req(statusUrl);
     console.log(`[Poll ${attempts}] Status: ${statusRes.status_code || JSON.stringify(statusRes)}`);
 
@@ -179,7 +216,7 @@ async function publishDynamicCalendarReel(dateStr, videoRawUrl, captionText = nu
 module.exports = { publishDynamicCalendarReel, buildDynamicCaption };
 
 if (require.main === module) {
-  const targetDate = process.argv[2] || new Date().toISOString().split('T')[0];
+  const targetDate = process.argv[2] || getISTDateString();
   const videoUrl = `https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_calendar_reel_today.mp4`;
 
   publishDynamicCalendarReel(targetDate, videoUrl).catch(console.error);

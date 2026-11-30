@@ -11,7 +11,7 @@
 const fs = require('fs');
 const path = require('path');
 const https = require('https');
-const { execSync } = require('child_process');
+const { execSync, execFileSync } = require('child_process');
 
 // Configuration
 const DAILY_POSTS_PATH = path.join(__dirname, '..', 'DAILY_POSTS.md');
@@ -335,6 +335,39 @@ function calculatePanchang(date) {
   };
 }
 
+function enrichPanchangFromSite(dateStr, fallbackPanchang) {
+  try {
+    const bridge = path.join(__dirname, '..', 'scripts', 'fetch_divyamangalam_panchang.js');
+    if (fs.existsSync(bridge)) {
+      const raw = execFileSync('node', [bridge, dateStr, 'tirupati'], { encoding: 'utf8', timeout: 15000 });
+      const live = JSON.parse(raw);
+      return {
+        ...fallbackPanchang,
+        source: live.source || 'divyamangalam.com_live',
+        tithi: live.tithi_live || fallbackPanchang.tithi,
+        nakshatra: live.nakshatra_live || fallbackPanchang.nakshatra,
+        yoga: live.yoga_live || fallbackPanchang.yoga,
+        moonRashi: live.moon_rashi || fallbackPanchang.moonRashi,
+        moonRashiIdx: typeof live.moon_rashi_idx === 'number' ? live.moon_rashi_idx : fallbackPanchang.moonRashiIdx,
+        rahuKaal: live.rahu_kaal || fallbackPanchang.rahuKaal,
+        yamagandam: live.yamagandam || fallbackPanchang.yamagandam,
+        gulikaKalam: live.gulika || fallbackPanchang.gulikaKalam,
+        abhijit: live.abhijit || fallbackPanchang.abhijit,
+        brahmaMuhurta: live.brahma_muhurta || fallbackPanchang.brahmaMuhurta,
+        vijayaMuhurta: live.vijaya_muhurta || '01:54 PM – 02:40 PM',
+        amritKaal: live.amrit_kaal || fallbackPanchang.abhijit,
+        sunrise: live.sunrise || '',
+        sunset: live.sunset || '',
+        speciality: live.speciality || null,
+        investment: live.investment || null
+      };
+    }
+  } catch (err) {
+    console.warn(`[SITE SYNC] Using fallback Panchang (${err.message})`);
+  }
+  return fallbackPanchang;
+}
+
 // Compute Chandrabalam Beneficiaries for all 12 signs
 function computeRashiBeneficiaries(moonRashiIdx) {
   const goodSigns = [];
@@ -422,25 +455,28 @@ function generatePollinationsImageUrl(prompt) {
 
 // BUILD CAPTION: 1. DEITY & PANCHANG
 function buildDeityCaption(dateStr, panchang, deityData, customNote) {
-  return `🕉️ Divya Mangalam — Daily Vedic Blessings
+  const specLine = panchang.speciality?.title ? `\n🌟 Today's Speciality: ${panchang.speciality.title}` : '';
+  const invLine = panchang.investment?.best_window ? `\n💰 Best Time to Invest: ${panchang.investment.best_window} (${panchang.investment.verdict})` : '';
+
+  return `🕉️ Divya Mangalam — Daily Vedic Blessings (Live from divyamangalam.com)
 ✦ ─────────────── ✦
 📅 ${dateStr} • ${panchang.dayName}
 
 🙏 DEITY OF THE DAY:
 ${deityData.deity}
-Theme: ${deityData.theme}
+Theme: ${deityData.theme}${specLine}
 
 ✨ SACRED MANTRA:
 ${deityData.mantra}
 ${deityData.mantraMeaning ? `“${deityData.mantraMeaning}”` : ''}
 
 ✦ ─────────────── ✦
-📜 TODAY'S PANCHANG (Lahiri Ephemeris):
+📜 TODAY'S PANCHANG (DivyaMangalam Lahiri Ephemeris):
 • 🌙 Tithi: ${panchang.tithi}
 • ⭐ Nakshatra: ${panchang.nakshatra}
 • 🔮 Yoga: ${panchang.yoga}
 • ⚠️ Rahu Kaal: ${panchang.rahuKaal} (avoid new beginnings)
-• ☀️ Abhijit Muhurta: ${panchang.abhijit} (Optimal window for auspicious beginnings)
+• ☀️ Abhijit Muhurta: ${panchang.abhijit} (Optimal window for auspicious beginnings)${invLine}
 
 💬 SPIRITUAL REFLECTION:
 “${customNote || `May today's divine grace fill your home with radiant peace, health, and spiritual clarity.`}”
@@ -492,20 +528,34 @@ Instagram: @divyamangalam.info
 // BUILD CAPTION: 3. SHUBH MUHURAT & 24-HOUR VEDIC CLOCK GUIDE
 function buildMuhuratCaption(dateStr, panchang, istDate) {
   const weekdayInfo = WEEKDAY_DEITIES[istDate.getDay()];
+  const specTitle = panchang.speciality?.title || `${weekdayInfo.vara} Sacred Observance`;
+  const specDetail = panchang.speciality?.detail || '';
+  const invVerdict = panchang.investment?.verdict || 'Prioritize Abhijit Window';
+  const invWindow = panchang.investment?.best_window || panchang.abhijit;
+  const invGold = panchang.investment?.gold_rating || 'Check Muhurat';
+  const invProp = panchang.investment?.property_rating || 'Check Muhurat';
+  const invDeals = panchang.investment?.business_rating || 'Check Muhurat';
 
-  return `⏰ Divya Mangalam — Today's 24-Hour Sacred Vedic Muhurat Clock
+  return `⏰ Divya Mangalam — Daily Vedic Calendar & 24-Hour Muhurat Clock
 ✦ ─────────────── ✦
-📅 ${dateStr} • ${weekdayInfo.vara} (${weekdayInfo.day})
+📅 ${dateStr} • ${weekdayInfo.vara} (${weekdayInfo.day})${panchang.sunrise ? `\n🌅 Sunrise: ${panchang.sunrise} | 🌇 Sunset: ${panchang.sunset}` : ''}
 🌙 Tithi: ${panchang.tithi} • ⭐ Nakshatra: ${panchang.nakshatra}
 
+🌟 TODAY'S SPECIALITY:
+• ${specTitle}${specDetail && specDetail !== specTitle ? `\n• ${specDetail}` : ''}
+
 ✨ SUPER AUSPICIOUS TIMINGS (Highest Cosmic Support):
-Align critical meetings, worship, purchases, or new initiatives with these windows:
 • ☀️ Abhijit Muhurta: ${panchang.abhijit} (The invincible midday window — best for any major new beginning)
 • 🌅 Brahma Muhurta: ${panchang.brahmaMuhurta} (Supreme spiritual window for meditation, yoga & mental clarity)
-• 🍯 Amrit Kaal & Vijaya: Highest harmony for milestones, agreements and legal victory
+• 🍯 Amrit & Vijaya: ${panchang.amritKaal || panchang.abhijit} | Vijaya: ${panchang.vijayaMuhurta || '01:54 PM – 02:40 PM'}
 
-⚠️ INAUSPICIOUS PERIODS (Strictly Avoid Major New Beginnings):
-During these windows, avoid signing contracts, large investments, or starting new journeys:
+💰 GOOD TIME TO INVEST TODAY (${invVerdict}):
+• ⏰ Best Invest Windows: ${invWindow}
+• 🪙 Gold/Bullion: ${invGold}
+• 🏢 Property/Land: ${invProp}
+• 💼 Business/Deals: ${invDeals}
+
+⚠️ INAUSPICIOUS PERIODS (Strictly Avoid New Investments & Contracts):
 • 🚫 Rahu Kaal: ${panchang.rahuKaal} (Heavy planetary interference — stick to routine work)
 • ⏳ Yamagandam: ${panchang.yamagandam} (Avoid critical new departures, contracts or elective surgery)
 • 🌘 Gulika Kalam: ${panchang.gulikaKalam} (Suitable for ongoing, routine tasks)
@@ -514,19 +564,19 @@ During these windows, avoid signing contracts, large investments, or starting ne
 🎯 TODAY'S ACTION SUITABILITY GUIDE:
 • 💍 Vivah (Marriage): Favorable window during Abhijit (${panchang.abhijit}). Avoid Rahu Kaal.
 • 🏡 Griha Pravesh (Housewarming): Favorable after Rahu Kaal passes; light ghee lamp during dusk.
-• 🚗 Vehicle & Gold Purchase: Auspicious during midday Abhijit window.
-• 💼 Business Deals & Contracts: Ideal during Abhijit & Vijaya. Never sign during Rahu Kaal!
+• 🚗 Vehicle & Gold Purchase: Check Muhurat rating above (${invGold}).
+• 💼 Business Deals & Contracts: Best during ${invWindow}. Never sign during Rahu Kaal!
 • ✈️ Travel (Yatra): Avoid departing during Rahu Kaal & Yamagandam.
 
 💡 VEDIC WISDOM:
 “When your actions harmonize with auspicious cosmic hours, effort decreases and divine grace multiplies.”
 
 ✦ ─────────────── ✦
-📅 Explore our 10-Year Interactive 24-Hour Clock & Muhurat Calculators Online:
+📅 Explore our Live 10-Year Interactive 24-Hour Clock & Muhurat Calculators Online:
 🔗 https://divyamangalam.com#vedicClockSection
 Instagram: @divyamangalam.info
 
-#VedicClock #ShubhMuhurat #AuspiciousTimings #RahuKaal #AbhijitMuhurta #Yamagandam #BrahmaMuhurta #Panchang #MuhurtaChintamani #DivyaMangalam #SanatanaDharma #DailyMuhurat #VedicAstrology`;
+#VedicClock #ShubhMuhurat #AuspiciousTimings #InvestmentTiming #RahuKaal #AbhijitMuhurta #Yamagandam #BrahmaMuhurta #Panchang #MuhurtaChintamani #DivyaMangalam #SanatanaDharma #DailyMuhurat`;
 }
 
 // BUILD CAPTION: 4. PALM READING FEATURE SPOTLIGHT
@@ -858,7 +908,8 @@ async function main() {
   console.log(`Mode: ${IS_DRY_RUN ? 'PREVIEW / DRY-RUN (Pass valid tokens to publish)' : 'LIVE PUBLISHING'}`);
   console.log(`====================================================\n`);
 
-  const panchang = calculatePanchang(istDate);
+  const panchang = enrichPanchangFromSite(dateStr, calculatePanchang(istDate));
+  console.log(`[SITE SYNC] Source: ${panchang.source || 'fallback'} | Nakshatra: ${panchang.nakshatra} | Invest: ${panchang.investment?.verdict || 'n/a'}`);
 
   let caption = '';
   let imagePrompt = '';

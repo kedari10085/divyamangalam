@@ -111,14 +111,15 @@ async function publishReel({ videoUrl, caption, coverUrl = null }) {
       const finalRes = await req(permalinkUrl);
       console.log('🌟 Live URL:', finalRes.permalink || `https://www.instagram.com/reel/${pubRes.id}/`);
 
-      // Update post_log.json
+      // Update post_log.json safely (supports both legacy object and array log schemas)
       const logPath = path.join(__dirname, 'post_log.json');
       let logs = [];
       try {
         if (fs.existsSync(logPath)) {
-          logs = JSON.parse(fs.readFileSync(logPath, 'utf8'));
+          const parsed = JSON.parse(fs.readFileSync(logPath, 'utf8'));
+          logs = Array.isArray(parsed) ? parsed : (parsed && typeof parsed === 'object' ? [parsed] : []);
         }
-      } catch (e) {}
+      } catch (e) { logs = []; }
       logs.push({
         id: pubRes.id,
         type: 'universal_reel',

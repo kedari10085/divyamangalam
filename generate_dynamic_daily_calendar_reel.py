@@ -15,7 +15,7 @@ import math
 import argparse
 import datetime
 import subprocess
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, features
 import imageio_ffmpeg
 
 # ── Live panchang fetcher (drikpanchang scrape → astral sunrise → ephemeris fallback)
@@ -288,29 +288,39 @@ def calculate_panchang(target_date):
 
 def synthesize_panchang_voice(pdata, out_audio):
     """Synthesize pure soothing Indian neural voiceover (ZERO music track)."""
-    script = f"""Hari Om and divine morning blessings.
+    spec_title = (pdata.get("speciality") or {}).get("title", f"{pdata['day_vedic']} Sacred Observance")
+    inv_audio = (pdata.get("investment") or {}).get(
+        "audio_advice",
+        f"For financial decisions today, prioritize Abhijit Muhurta from {pdata['abhijit']} and avoid Rahu Kaal from {pdata['rahu_kaal']}."
+    )
+    vijaya = pdata.get("vijaya_muhurta", "01:54 PM – 02:40 PM")
+
+    script = f"""Hari Om and divine morning blessings from Divya Mangalam.
 Today is {pdata['day_vedic']}, {pdata['day_en']}, {pdata['date_formatted']}.
 On this auspicious day, we invoke the supreme grace of {pdata['deity']['deity_name']}.
 
-According to the sacred Vedic Panchang:
+Today's Sacred Speciality: {spec_title}.
+
+According to the official Divya Mangalam Vedic Panchang:
 Today's Tithi is {pdata['tithi']}.
 The ruling Nakshatra is {pdata['nakshatra']}.
 The Yoga is {pdata['yoga']}, and the Moon resides in {pdata['moon_rashi']}.
 
-Now, note today’s essential timing guide.
-First, the auspicious Shubh Muhurat windows to start noble endeavors, investments, and sacred prayers:
-Today's supreme golden window is the Abhijit Muhurta, active from {pdata['abhijit']}.
-Brahma Muhurta was present at dawn from {pdata['brahma_muhurta']}, ideal for deep meditation and sadhana.
+Now, note today's auspicious Shubh Muhurat windows:
+Today's supreme golden window is Abhijit Muhurta from {pdata['abhijit']}.
+Vijaya Muhurta is from {vijaya}, and Brahma Muhurta dawned from {pdata['brahma_muhurta']}.
 
-Next, remain vigilant during today's inauspicious Ashubh Kaal periods. Please avoid signing contracts, launching new business ventures, or inaugurating major material projects during these windows:
-Rahu Kaal today is in effect from {pdata['rahu_kaal']}.
+{inv_audio}
+
+Next, remain cautious during today's inauspicious Ashubh Kaal periods:
+Rahu Kaal is in effect from {pdata['rahu_kaal']}.
 Yamagandam is from {pdata['yamagandam']}, and Gulika Kalam is from {pdata['gulika']}.
 
-For today's sacred remedy and guidance:
+For today's sacred remedy:
 Chant the holy mantra: {pdata['deity']['mantra_translit']}.
 {pdata['deity']['remedy_audio']}
 
-May the divine grace illuminate your path with boundless health, peace, and prosperity.
+Check full daily details anytime at divyamangalam dot com.
 Shubham Bhavatu."""
 
     print(f"[VOICE SYNTHESIS] Generating pure voiceover ({pdata['date_str']})...")
@@ -424,9 +434,29 @@ def render_dynamic_calendar_reel(pdata, voice_path, out_mp4):
     CX = W // 2
     accent_color = pdata["deity"]["accent"]
 
-    DEITY_SZ = 220
+    def _fit_text(txt: str, font, max_w: int) -> str:
+        s = str(txt)
+        while len(s) > 12 and font.getlength(s) > max_w:
+            s = s[:-4] + "..."
+        return s
+
+    has_raqm = bool(features.check("raqm"))
+    spec_info = pdata.get("speciality") or {}
+    inv_info = pdata.get("investment") or {}
+    spec_title = spec_info.get("title", f"{pdata['day_vedic']} Sacred Devotional Day")
+    spec_detail = spec_info.get("detail", "Honor presiding planetary grace & evening deepa aradhana")
+    inv_line1 = inv_info.get("card_line_1", f"Best Deals: Abhijit ({pdata['abhijit']})")
+    inv_line2 = inv_info.get("card_line_2", f"Best Invest Window: {pdata['abhijit']}")
+    vijaya_str = pdata.get("vijaya_muhurta", "01:54 PM – 02:40 PM")
+    mantra_display = (
+        pdata["deity"]["mantra_sanskrit"]
+        if has_raqm
+        else f"|| {pdata['deity']['mantra_translit'].upper()} ||"
+    )
+
+    DEITY_SZ = 176
     d_x = CX - DEITY_SZ // 2
-    d_y = 240
+    d_y = 228
     cur_art = base_art.resize((DEITY_SZ, DEITY_SZ), Image.Resampling.LANCZOS)
     mask = Image.new("L", (DEITY_SZ, DEITY_SZ), 0)
     ImageDraw.Draw(mask).ellipse([0, 0, DEITY_SZ, DEITY_SZ], fill=255)
@@ -450,102 +480,123 @@ def render_dynamic_calendar_reel(pdata, voice_path, out_mp4):
         draw.rectangle([0, 0, bar_w, 8], fill=accent_color)
 
         # 3. Main Header
-        draw.rounded_rectangle([60, 40, W - 60, 130], radius=16, fill=(15, 23, 42, 240), outline=accent_color, width=2)
-        draw.text((CX, 72), "DIVYA MANGALAM", fill=accent_color, font=f_brand, anchor='mm')
-        draw.text((CX, 105), "DAILY VEDIC CALENDAR & PANCHANG", fill='#FDE68A', font=f_sub, anchor='mm')
+        draw.rounded_rectangle([54, 34, W - 54, 122], radius=16, fill=(15, 23, 42, 240), outline=accent_color, width=2)
+        draw.text((CX, 64), "DIVYA MANGALAM", fill=accent_color, font=f_brand, anchor='mm')
+        draw.text((CX, 98), "DAILY VEDIC CALENDAR • DIVYAMANGALAM.COM", fill='#FDE68A', font=f_small, anchor='mm')
 
         # 4. Date Badge
-        draw.rounded_rectangle([100, 150, W - 100, 220], radius=14, fill=(30, 41, 59, 230), outline='#F59E0B', width=2)
+        draw.rounded_rectangle([80, 138, W - 80, 206], radius=14, fill=(30, 41, 59, 230), outline='#F59E0B', width=2)
         date_header_str = f"{pdata['date_str']} • {pdata['day_vedic'].upper()} ({pdata['day_en'].upper()})"
-        draw.text((CX, 185), date_header_str, fill='#FFFFFF', font=f_title, anchor='mm')
+        draw.text((CX, 172), date_header_str, fill='#FFFFFF', font=f_title, anchor='mm')
 
         # 5. Deity Avatar & Mantra Banner
-        halo_pulse = int(10 * math.sin(t * 3.0))
-        draw.ellipse([d_x - 12 - halo_pulse, d_y - 12 - halo_pulse, d_x + DEITY_SZ + 12 + halo_pulse, d_y + DEITY_SZ + 12 + halo_pulse],
+        halo_pulse = int(8 * math.sin(t * 3.0))
+        draw.ellipse([d_x - 10 - halo_pulse, d_y - 10 - halo_pulse, d_x + DEITY_SZ + 10 + halo_pulse, d_y + DEITY_SZ + 10 + halo_pulse],
                      outline=accent_color, width=4)
         frame.paste(cur_art, (d_x, d_y), mask)
 
-        draw.text((CX, 485), f"DEITY OF THE DAY: {pdata['deity']['deity_title']}", fill=accent_color, font=f_sub, anchor='mm')
-        draw.text((CX, 525), pdata['deity']['mantra_sanskrit'], fill='#FEF08A', font=f_sanskrit, anchor='mm')
+        draw.text((CX, 430), _fit_text(f"DEITY OF THE DAY: {pdata['deity']['deity_title']}", f_sub, 940), fill=accent_color, font=f_sub, anchor='mm')
+        draw.text((CX, 468), _fit_text(mantra_display, f_sanskrit if has_raqm else f_sub, 940), fill='#FEF08A', font=f_sanskrit if has_raqm else f_sub, anchor='mm')
 
-        # 6. Core Panchang 4-Grid Cards
-        grid_y = 565
-        grid_h = 175
-        draw.rounded_rectangle([60, grid_y, W - 60, grid_y + grid_h], radius=18, fill=(15, 23, 42, 240), outline='#64748B', width=2)
+        # 6. Core Panchang 4-Grid Cards (Live from divyamangalam.com)
+        grid_y = 498
+        grid_h = 166
+        draw.rounded_rectangle([54, grid_y, W - 54, grid_y + grid_h], radius=18, fill=(15, 23, 42, 240), outline='#64748B', width=2)
 
-        draw.text((CX - 240, grid_y + 45), "TITHI", fill='#94A3B8', font=f_small, anchor='mm')
-        draw.text((CX - 240, grid_y + 85), pdata['tithi'], fill='#FFFFFF', font=f_sub, anchor='mm')
+        draw.text((CX - 235, grid_y + 30), "TITHI", fill='#94A3B8', font=f_small, anchor='mm')
+        draw.text((CX - 235, grid_y + 66), _fit_text(pdata['tithi'], f_sub, 430), fill='#FFFFFF', font=f_sub, anchor='mm')
 
-        draw.text((CX + 240, grid_y + 45), "NAKSHATRA", fill='#94A3B8', font=f_small, anchor='mm')
-        draw.text((CX + 240, grid_y + 85), pdata['nakshatra'], fill='#FFFFFF', font=f_sub, anchor='mm')
+        draw.text((CX + 235, grid_y + 30), "NAKSHATRA", fill='#94A3B8', font=f_small, anchor='mm')
+        draw.text((CX + 235, grid_y + 66), _fit_text(pdata['nakshatra'], f_sub, 430), fill='#FFFFFF', font=f_sub, anchor='mm')
 
-        draw.text((CX - 240, grid_y + 130), f"YOGA: {pdata['yoga']}", fill='#FDE68A', font=f_text, anchor='mm')
-        draw.text((CX + 240, grid_y + 130), f"MOON: {pdata['moon_rashi']}", fill='#FDE68A', font=f_text, anchor='mm')
+        draw.text((CX - 235, grid_y + 106), _fit_text(f"YOGA: {pdata['yoga']}", f_text, 430), fill='#FDE68A', font=f_text, anchor='mm')
+        draw.text((CX + 235, grid_y + 106), _fit_text(f"MOON: {pdata['moon_rashi']}", f_text, 430), fill='#FDE68A', font=f_text, anchor='mm')
 
-        # Sunrise/Sunset row (live data)
         sr = pdata.get("sunrise", "")
         ss = pdata.get("sunset", "")
-        if sr and ss:
-            draw.text((CX, grid_y + 170), f"🌅 Sunrise {sr}  |  Sunset {ss} 🌇", fill='#FCD34D', font=f_small, anchor='mm')
+        draw.text((CX, grid_y + 144), f"Sunrise: {sr}  |  Sunset: {ss}  (Source: divyamangalam.com)", fill='#FCD34D', font=f_small, anchor='mm')
 
-        # 7. Dynamic Stage Focus Based on Speech Flow
-        is_shubh_focus = (16.0 <= t < 42.0)
-        is_ashubh_focus = (42.0 <= t < 60.0)
-        is_remedy_focus = (t >= 60.0)
+        # Dynamic stage highlights synced proportionally
+        is_spec_focus = (0.12 <= progress < 0.25)
+        is_shubh_focus = (0.25 <= progress < 0.45)
+        is_invest_focus = (0.45 <= progress < 0.65)
+        is_ashubh_focus = (0.65 <= progress < 0.82)
+        is_remedy_focus = (progress >= 0.82)
 
-        # 🟢 SHUBH MUHURAT CARD
-        shubh_y = 765
-        shubh_h = 320
+        # 7. Today's Speciality Card
+        spec_y = 678
+        spec_h = 96
+        spec_bg = (88, 28, 135, 225) if is_spec_focus else (24, 24, 54, 235)
+        spec_border = '#E879F9' if is_spec_focus else '#A855F7'
+        draw.rounded_rectangle([54, spec_y, W - 54, spec_y + spec_h], radius=16, fill=spec_bg, outline=spec_border, width=3 if is_spec_focus else 2)
+        draw.text((CX, spec_y + 24), "TODAY'S SPECIALITY & VEDIC SIGNIFICANCE", fill='#F0ABFC', font=f_small, anchor='mm')
+        draw.text((CX, spec_y + 56), _fit_text(spec_title, f_sub, 930), fill='#FFFFFF', font=f_sub, anchor='mm')
+        draw.text((CX, spec_y + 82), _fit_text(spec_detail, f_small, 930), fill='#E9D5FF', font=f_small, anchor='mm')
+
+        # 8. SHUBH MUHURAT CARD (Green)
+        shubh_y = 788
+        shubh_h = 276
         shubh_bg = (6, 78, 59, 230) if is_shubh_focus else (15, 23, 42, 230)
         shubh_border = '#10B981' if is_shubh_focus else '#059669'
-        draw.rounded_rectangle([60, shubh_y, W - 60, shubh_y + shubh_h], radius=20, fill=shubh_bg, outline=shubh_border, width=4 if is_shubh_focus else 2)
+        draw.rounded_rectangle([54, shubh_y, W - 54, shubh_y + shubh_h], radius=18, fill=shubh_bg, outline=shubh_border, width=4 if is_shubh_focus else 2)
 
-        draw.text((CX, shubh_y + 40), "SHUBH MUHURAT (AUSPICIOUS TIMINGS)", fill='#34D399', font=f_title, anchor='mm')
-        draw.text((CX, shubh_y + 75), "Golden windows to start new tasks, investments & sacred prayers", fill='#D1FAE5', font=f_small, anchor='mm')
+        draw.text((CX, shubh_y + 32), "SHUBH MUHURAT (AUSPICIOUS TIMINGS)", fill='#34D399', font=f_title, anchor='mm')
+        draw.text((CX, shubh_y + 64), "Golden windows for prayers, meetings & sacred beginnings", fill='#D1FAE5', font=f_small, anchor='mm')
 
-        ab_bg = (16, 185, 129, 60) if is_shubh_focus else (30, 41, 59, 140)
-        draw.rounded_rectangle([90, shubh_y + 105, W - 90, shubh_y + 195], radius=14, fill=ab_bg, outline='#F59E0B', width=2)
-        draw.text((CX, shubh_y + 135), f"ABHIJIT MUHURTA: {pdata['abhijit']}", fill='#FDE68A', font=f_hero, anchor='mm')
-        draw.text((CX, shubh_y + 172), "Supreme midday window for major starts, meetings & success", fill='#FFFFFF', font=f_text, anchor='mm')
+        ab_bg = (16, 185, 129, 65) if is_shubh_focus else (30, 41, 59, 140)
+        draw.rounded_rectangle([84, shubh_y + 88, W - 84, shubh_y + 174], radius=14, fill=ab_bg, outline='#F59E0B', width=2)
+        draw.text((CX, shubh_y + 116), f"ABHIJIT MUHURTA: {pdata['abhijit']}", fill='#FDE68A', font=f_hero, anchor='mm')
+        draw.text((CX, shubh_y + 152), "Supreme midday solar window for major new beginnings", fill='#FFFFFF', font=f_small, anchor='mm')
 
-        draw.text((CX, shubh_y + 235), f"Brahma Muhurta: {pdata['brahma_muhurta']} (Meditation & Sadhana)", fill='#FFFFFF', font=f_text, anchor='mm')
-        amrit_text = pdata.get('amrit_kaal', 'Evening Auspicious Puja Window')
-        draw.text((CX, shubh_y + 275), f"Amrit Kaal: {amrit_text}", fill='#A7F3D0', font=f_text, anchor='mm')
+        draw.text((CX, shubh_y + 206), f"Brahma Muhurta: {pdata['brahma_muhurta']}  |  Vijaya: {vijaya_str}", fill='#FFFFFF', font=f_small, anchor='mm')
+        amrit_text = pdata.get('amrit_kaal', 'Evening Auspicious Window')
+        draw.text((CX, shubh_y + 242), _fit_text(f"Amrit Window: {amrit_text}", f_text, 920), fill='#A7F3D0', font=f_text, anchor='mm')
 
-        # 🔴 ASHUBH KAAL CARD (Red)
-        ashubh_y = 1115
-        ashubh_h = 280
+        # 9. BEST TIME TO INVEST CARD (Emerald + Gold Finance)
+        inv_y = 1078
+        inv_h = 166
+        inv_bg = (20, 83, 45, 230) if is_invest_focus else (15, 32, 39, 235)
+        inv_border = '#FBBF24' if is_invest_focus else '#D97706'
+        draw.rounded_rectangle([54, inv_y, W - 54, inv_y + inv_h], radius=18, fill=inv_bg, outline=inv_border, width=4 if is_invest_focus else 2)
+        draw.text((CX, inv_y + 28), "TODAY'S INVESTMENT & WEALTH GUIDE", fill='#FCD34D', font=f_title, anchor='mm')
+        draw.text((CX, inv_y + 66), _fit_text(inv_line1, f_sub, 930), fill='#FFFFFF', font=f_sub, anchor='mm')
+        draw.rounded_rectangle([84, inv_y + 92, W - 84, inv_y + 148], radius=12, fill=(120, 53, 15, 90), outline='#F59E0B', width=1)
+        draw.text((CX, inv_y + 120), _fit_text(inv_line2, f_text, 890), fill='#FEF08A', font=f_text, anchor='mm')
+
+        # 10. ASHUBH KAAL CARD (Red)
+        ashubh_y = 1258
+        ashubh_h = 248
         ashubh_bg = (127, 29, 29, 230) if is_ashubh_focus else (15, 23, 42, 230)
         ashubh_border = '#EF4444' if is_ashubh_focus else '#B91C1C'
-        draw.rounded_rectangle([60, ashubh_y, W - 60, ashubh_y + ashubh_h], radius=20, fill=ashubh_bg, outline=ashubh_border, width=4 if is_ashubh_focus else 2)
+        draw.rounded_rectangle([54, ashubh_y, W - 54, ashubh_y + ashubh_h], radius=18, fill=ashubh_bg, outline=ashubh_border, width=4 if is_ashubh_focus else 2)
 
-        draw.text((CX, ashubh_y + 40), "ASHUBH KAAL (CAUTION TIMINGS)", fill='#F87171', font=f_title, anchor='mm')
-        draw.text((CX, ashubh_y + 75), "Avoid starting new financial contracts, journeys or inaugurations", fill='#FEE2E2', font=f_small, anchor='mm')
+        draw.text((CX, ashubh_y + 32), "ASHUBH KAAL (CAUTION TIMINGS)", fill='#F87171', font=f_title, anchor='mm')
+        draw.text((CX, ashubh_y + 62), "Avoid signing financial contracts, investments or new journeys", fill='#FEE2E2', font=f_small, anchor='mm')
 
-        rahu_bg = (239, 68, 68, 60) if is_ashubh_focus else (30, 41, 59, 140)
-        draw.rounded_rectangle([90, ashubh_y + 105, W - 90, ashubh_y + 185], radius=14, fill=rahu_bg, outline='#EF4444', width=2)
-        draw.text((CX, ashubh_y + 133), f"RAHU KAAL: {pdata['rahu_kaal']}", fill='#FCA5A5', font=f_hero, anchor='mm')
-        draw.text((CX, ashubh_y + 165), "Caution: Avoid major material/contractual beginnings", fill='#FFFFFF', font=f_small, anchor='mm')
+        rahu_bg = (239, 68, 68, 65) if is_ashubh_focus else (30, 41, 59, 140)
+        draw.rounded_rectangle([84, ashubh_y + 84, W - 84, ashubh_y + 158], radius=14, fill=rahu_bg, outline='#EF4444', width=2)
+        draw.text((CX, ashubh_y + 112), f"RAHU KAAL: {pdata['rahu_kaal']}", fill='#FCA5A5', font=f_hero, anchor='mm')
+        draw.text((CX, ashubh_y + 142), "Heavy planetary interference — stick to routine tasks", fill='#FFFFFF', font=f_small, anchor='mm')
 
-        draw.text((CX, ashubh_y + 215), f"Yamagandam: {pdata['yamagandam']}", fill='#FECACA', font=f_text, anchor='mm')
-        draw.text((CX, ashubh_y + 248), f"Gulika Kalam: {pdata['gulika']}", fill='#E2E8F0', font=f_text, anchor='mm')
+        draw.text((CX, ashubh_y + 188), f"Yamagandam: {pdata['yamagandam']}", fill='#FECACA', font=f_text, anchor='mm')
+        draw.text((CX, ashubh_y + 222), f"Gulika Kalam: {pdata['gulika']}", fill='#E2E8F0', font=f_text, anchor='mm')
 
-        # 8. Sacred Remedy & Guidance Box
-        rem_y = 1425
-        rem_h = 240
+        # 11. Sacred Remedy & Guidance Box
+        rem_y = 1520
+        rem_h = 244
         rem_bg = (30, 58, 138, 230) if is_remedy_focus else (15, 23, 42, 230)
         rem_border = accent_color if is_remedy_focus else '#3B82F6'
-        draw.rounded_rectangle([60, rem_y, W - 60, rem_y + rem_h], radius=20, fill=rem_bg, outline=rem_border, width=3 if is_remedy_focus else 2)
+        draw.rounded_rectangle([54, rem_y, W - 54, rem_y + rem_h], radius=18, fill=rem_bg, outline=rem_border, width=3 if is_remedy_focus else 2)
 
-        draw.text((CX, rem_y + 35), f"{pdata['deity']['remedy_title']}", fill='#93C5FD', font=f_title, anchor='mm')
-        draw.text((CX, rem_y + 80), pdata['deity']['remedy_bullets'][0], fill='#FFFFFF', font=f_text, anchor='mm')
-        draw.text((CX, rem_y + 120), pdata['deity']['remedy_bullets'][1], fill='#FFFFFF', font=f_text, anchor='mm')
-        draw.text((CX, rem_y + 160), pdata['deity']['remedy_bullets'][2], fill='#FFFFFF', font=f_text, anchor='mm')
-        draw.text((CX, rem_y + 205), f"May {pdata['deity']['deity_name']} Bless Your Day", fill='#FDE68A', font=f_sub, anchor='mm')
+        draw.text((CX, rem_y + 34), f"{pdata['deity']['remedy_title']}", fill='#93C5FD', font=f_title, anchor='mm')
+        draw.text((CX, rem_y + 78), _fit_text(pdata['deity']['remedy_bullets'][0], f_text, 930), fill='#FFFFFF', font=f_text, anchor='mm')
+        draw.text((CX, rem_y + 116), _fit_text(pdata['deity']['remedy_bullets'][1], f_text, 930), fill='#FFFFFF', font=f_text, anchor='mm')
+        draw.text((CX, rem_y + 154), _fit_text(pdata['deity']['remedy_bullets'][2], f_text, 930), fill='#FFFFFF', font=f_text, anchor='mm')
+        draw.text((CX, rem_y + 206), f"May {pdata['deity']['deity_name']} Bless Your Day", fill='#FDE68A', font=f_sub, anchor='mm')
 
-        # 9. Professional Footer CTA
-        draw.text((CX, H - 120), "Complete Vedic Tools • AI Palm Reading • divyamangalam.com", fill='#38BDF8', font=f_sub, anchor='mm')
-        draw.text((CX, H - 75), "Follow @divyamangalam.info for Daily Panchang & Shubh Muhurat Reels", fill='#CBD5E1', font=f_small, anchor='mm')
+        # 12. Professional Footer CTA
+        draw.text((CX, H - 102), "Live 10-Year Vedic Clock & Muhurat Calculator: divyamangalam.com", fill='#38BDF8', font=f_sub, anchor='mm')
+        draw.text((CX, H - 60), "Daily 8:30 AM IST Panchang & Investment Windows • @divyamangalam.info", fill='#CBD5E1', font=f_small, anchor='mm')
 
         proc.stdin.write(frame.tobytes())
 
@@ -581,7 +632,8 @@ def generate_daily_panchang_reel(target_date_str=None):
     if target_date_str:
         target_date = datetime.datetime.strptime(target_date_str, "%Y-%m-%d").date()
     else:
-        target_date = datetime.date.today()
+        ist_now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
+        target_date = ist_now.date()
 
     pdata = calculate_panchang(target_date)
     print("==================================================")
