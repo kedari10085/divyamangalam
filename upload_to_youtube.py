@@ -50,7 +50,7 @@ def upload_video(video_path, metadata_path=None):
     
     # Restore token from environment variable if in cloud (GitHub Actions / Colab)
     yt_token_b64 = os.getenv("YOUTUBE_TOKEN_BASE64")
-    if yt_token_b64 and not os.path.exists(token_path):
+    if yt_token_b64:
         import base64
         try:
             with open(token_path, "wb") as f:
@@ -85,25 +85,53 @@ def upload_video(video_path, metadata_path=None):
             with open(token_path, 'rb') as token_file:
                 creds = pickle.load(token_file)
 
+        is_headless = bool(
+            os.getenv("CI")
+            or os.getenv("GITHUB_ACTIONS")
+            or os.getenv("COLAB_RELEASE_TAG")
+            or not sys.stdin
+            or not sys.stdin.isatty()
+        )
         if not creds or not creds.valid:
             if creds and creds.expired and creds.refresh_token:
-                creds.refresh(Request())
-            elif os.path.exists(client_secrets):
+                try:
+                    creds.refresh(Request())
+                except Exception as refresh_err:
+                    print(f"❌ YouTube OAuth token refresh failed: {refresh_err}")
+                    print("👉 Fix: Run 'python connect_and_publish_youtube_queue.py' locally to re-authorize divyamangalam.info@gmail.com and refresh GitHub Secret YOUTUBE_TOKEN_BASE64.")
+                    print("👉 Permanent prevention: Switch GCP OAuth consent screen (project stock-market-app-abee6) from 'Testing' to 'In Production' so tokens don't expire every 7 days.")
+                    return False
+            elif os.path.exists(client_secrets) and not is_headless:
                 flow = InstalledAppFlow.from_client_secrets_file(client_secrets, SCOPES)
-                creds = flow.run_local_server(port=0)
+                creds = flow.run_local_server(port=8080)
             else:
-                print("❌ No valid YouTube credentials found to refresh.")
+                print("❌ No valid YouTube credentials found (and interactive browser auth cannot run in headless mode).")
+                print("👉 Run 'python connect_and_publish_youtube_queue.py' locally to connect YouTube & sync YOUTUBE_TOKEN_BASE64.")
                 return False
             with open(token_path, 'wb') as token_file:
                 pickle.dump(creds, token_file)
 
         youtube = build('youtube', 'v3', credentials=creds)
+        raw_title = (meta.get('title') or "Divya Mangalam Sacred Video").strip()
+        if len(raw_title) > 100:
+            raw_title = raw_title[:97].rstrip() + "..."
+        raw_desc = (meta.get('description') or "https://divyamangalam.com").strip()
+        if len(raw_desc) > 4900:
+            raw_desc = raw_desc[:4900].rstrip() + "..."
+        safe_tags = []
+        total_tag_chars = 0
+        for tag in (meta.get('tags') or []):
+            t = str(tag).strip()[:30]
+            if t and total_tag_chars + len(t) + 3 <= 480:
+                safe_tags.append(t)
+                total_tag_chars += len(t) + 3
+
         body = {
             'snippet': {
-                'title': meta.get('title'),
-                'description': meta.get('description'),
-                'tags': meta.get('tags'),
-                'categoryId': '22'
+                'title': raw_title,
+                'description': raw_desc,
+                'tags': safe_tags,
+                'categoryId': str(meta.get('category', '22'))
             },
             'status': {
                 'privacyStatus': meta.get('privacyStatus', 'public'),
@@ -131,4 +159,5 @@ if __name__ == '__main__':
     parser.add_argument('--video', type=str, default="images/divyamangalam_youtube_shorts.mp4")
     parser.add_argument('--meta', type=str, default=None)
     args = parser.parse_args()
-    upload_video(args.video, args.meta)
+    yt_id = upload_video(args.video, args.meta)
+    sys.exit(0 if yt_id else 1)

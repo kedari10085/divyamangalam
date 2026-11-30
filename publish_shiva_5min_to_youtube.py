@@ -33,3 +33,4 @@ if __name__ == '__main__':
         print("🎉 Lord Shiva 5-Minute Movie uploaded to YouTube successfully!")
     else:
         print("❌ YouTube upload failed.")
+        sys.exit(1)
