@@ -181,14 +181,14 @@
 <div class="panchang-strip">
   <div class="panchang-strip-inner" id="panchangStrip">
     <div class="panchang-item">
-      <span class="strip-title">Loading Panchang...</span>
+      <span class="strip-title">Panchang Ephemeris</span><span class="strip-value">Daily Lahiri Chitrapaksha Timings</span>
     </div>
   </div>
 </div>
 
 <!-- Festival ticker -->
 <div class="festival-strip">
-  <span class="f-inner" id="festivalTicker">Loading upcoming festivals...</span>
+  <span class="f-inner" id="festivalTicker">🕉️ Daily Virtual Darshan &amp; Panchang-Guided Sacred Archana • Open Access for All Seekers</span>
 </div>
 
 <!-- Hero -->
@@ -211,7 +211,297 @@
 <!-- God Grid -->
 <section style="padding: 1.5rem 1.5rem 4rem;">
   <div class="section-inner">
-    <div class="gods-grid" id="godsGrid"></div>
+    <div class="gods-grid" id="godsGrid">
+
+    <article class="god-card" onclick="goToPooja('ganesha')">
+      <div class="god-card-img-wrap">
+        <img src="images/ganesha_ji.jpg" alt="Lord Ganesha" loading="lazy" />
+        <div class="god-card-overlay">
+          <div class="god-emoji">🐘</div>
+          <div class="god-name">Lord Ganesha</div>
+          <div class="god-sanskrit">श्री गणेशाय नमः</div>
+        </div>
+      </div>
+      <div class="god-card-body">
+        <div class="god-title">Vighnaharta – Remover of All Obstacles</div>
+        <div class="blessings-tags">
+          <span class="blessing-tag">Remove Obstacles</span><span class="blessing-tag">Wisdom &amp; Intelligence</span><span class="blessing-tag">New Beginnings</span>
+        </div>
+        <div class="good-day-badge">🌟 Best days: Wednesday, Chaturthi (4th Tithi)</div>
+        <p style="font-size:0.84rem; color:var(--text-mid); margin:0 0 0.85rem; line-height:1.5;">
+          <strong>Mantra:</strong> Om Gam Ganapataye Namaha · <strong>Temples:</strong> Siddhivinayak Mumbai
+        </p>
+        <button class="begin-btn" style="background: linear-gradient(135deg, #FF6F00, #FFB300);">
+          🪔 Begin Ganesha Archana
+        </button>
+      </div>
+    </article>
+
+    <article class="god-card" onclick="goToPooja('shiva')">
+      <div class="god-card-img-wrap">
+        <img src="images/shiva_kailash.jpg" alt="Lord Shiva" loading="lazy" />
+        <div class="god-card-overlay">
+          <div class="god-emoji">🔱</div>
+          <div class="god-name">Lord Shiva</div>
+          <div class="god-sanskrit">ॐ नमः शिवाय</div>
+        </div>
+      </div>
+      <div class="god-card-body">
+        <div class="god-title">Mahadeva – The Great God of Liberation</div>
+        <div class="blessings-tags">
+          <span class="blessing-tag">Liberation (Moksha)</span><span class="blessing-tag">Health &amp; Longevity</span><span class="blessing-tag">Destroy Negativity</span>
+        </div>
+        <div class="good-day-badge">🌟 Best days: Monday, Pradosha (13th Tithi)</div>
+        <p style="font-size:0.84rem; color:var(--text-mid); margin:0 0 0.85rem; line-height:1.5;">
+          <strong>Mantra:</strong> Om Namah Shivaya · <strong>Temples:</strong> Kashi Vishwanath
+        </p>
+        <button class="begin-btn" style="background: linear-gradient(135deg, #1565C0, #7B1FA2);">
+          🪔 Begin Shiva Archana
+        </button>
+      </div>
+    </article>
+
+    <article class="god-card" onclick="goToPooja('lakshmi')">
+      <div class="god-card-img-wrap">
+        <img src="images/deepavali_maha_lakshmi.jpg" alt="Maa Lakshmi" loading="lazy" />
+        <div class="god-card-overlay">
+          <div class="god-emoji">🪷</div>
+          <div class="god-name">Maa Lakshmi</div>
+          <div class="god-sanskrit">ॐ श्रीं महालक्ष्म्यै नमः</div>
+        </div>
+      </div>
+      <div class="god-card-body">
+        <div class="god-title">Goddess of Prosperity, Wealth &amp; Auspiciousness</div>
+        <div class="blessings-tags">
+          <span class="blessing-tag">Wealth &amp; Prosperity</span><span class="blessing-tag">Health</span><span class="blessing-tag">Beauty</span>
+        </div>
+        <div class="good-day-badge">🌟 Best days: Friday, Amavasya</div>
+        <p style="font-size:0.84rem; color:var(--text-mid); margin:0 0 0.85rem; line-height:1.5;">
+          <strong>Mantra:</strong> Om Shreem Hreem Shreem Kamale Kamalalaye Praseed Praseed · <strong>Temples:</strong> Tirupati Padmavathi
+        </p>
+        <button class="begin-btn" style="background: linear-gradient(135deg, #C62828, #FF8F00);">
+          🪔 Begin Lakshmi Archana
+        </button>
+      </div>
+    </article>
+
+    <article class="god-card" onclick="goToPooja('durga')">
+      <div class="god-card-img-wrap">
+        <img src="images/durga_mata.jpg" alt="Maa Durga" loading="lazy" />
+        <div class="god-card-overlay">
+          <div class="god-emoji">⚔️</div>
+          <div class="god-name">Maa Durga</div>
+          <div class="god-sanskrit">ॐ दुं दुर्गायै नमः</div>
+        </div>
+      </div>
+      <div class="god-card-body">
+        <div class="god-title">Durgati Nashini – Destroyer of All Evil</div>
+        <div class="blessings-tags">
+          <span class="blessing-tag">Protection from Evil</span><span class="blessing-tag">Courage &amp; Strength</span><span class="blessing-tag">Destroy Enemies</span>
+        </div>
+        <div class="good-day-badge">🌟 Best days: Tuesday, Friday</div>
+        <p style="font-size:0.84rem; color:var(--text-mid); margin:0 0 0.85rem; line-height:1.5;">
+          <strong>Mantra:</strong> Om Dum Durgaye Namaha · <strong>Temples:</strong> Vaishno Devi Kashmir
+        </p>
+        <button class="begin-btn" style="background: linear-gradient(135deg, #B71C1C, #E53935);">
+          🪔 Begin Durga Archana
+        </button>
+      </div>
+    </article>
+
+    <article class="god-card" onclick="goToPooja('hanuman')">
+      <div class="god-card-img-wrap">
+        <img src="images/hanuman_ji.jpg" alt="Lord Hanuman" loading="lazy" />
+        <div class="god-card-overlay">
+          <div class="god-emoji">🙏</div>
+          <div class="god-name">Lord Hanuman</div>
+          <div class="god-sanskrit">ॐ हनुमते नमः</div>
+        </div>
+      </div>
+      <div class="god-card-body">
+        <div class="god-title">Sankata Mochan – Reliever of All Distress</div>
+        <div class="blessings-tags">
+          <span class="blessing-tag">Protection &amp; Safety</span><span class="blessing-tag">Strength &amp; Courage</span><span class="blessing-tag">Remove Fear</span>
+        </div>
+        <div class="good-day-badge">🌟 Best days: Tuesday, Saturday</div>
+        <p style="font-size:0.84rem; color:var(--text-mid); margin:0 0 0.85rem; line-height:1.5;">
+          <strong>Mantra:</strong> Om Hanumate Namaha · <strong>Temples:</strong> Sankat Mochan Varanasi
+        </p>
+        <button class="begin-btn" style="background: linear-gradient(135deg, #E65100, #FF8F00);">
+          🪔 Begin Hanuman Archana
+        </button>
+      </div>
+    </article>
+
+    <article class="god-card" onclick="goToPooja('vishnu')">
+      <div class="god-card-img-wrap">
+        <img src="images/venkateswara_swamy.jpg" alt="Lord Vishnu" loading="lazy" />
+        <div class="god-card-overlay">
+          <div class="god-emoji">🪷</div>
+          <div class="god-name">Lord Vishnu</div>
+          <div class="god-sanskrit">ॐ नमो नारायणाय</div>
+        </div>
+      </div>
+      <div class="god-card-body">
+        <div class="god-title">Jagatpati – Preserver of the Universe</div>
+        <div class="blessings-tags">
+          <span class="blessing-tag">Preservation &amp; Protection</span><span class="blessing-tag">Dharma</span><span class="blessing-tag">Marriage Blessings</span>
+        </div>
+        <div class="good-day-badge">🌟 Best days: Thursday, Ekadashi</div>
+        <p style="font-size:0.84rem; color:var(--text-mid); margin:0 0 0.85rem; line-height:1.5;">
+          <strong>Mantra:</strong> Om Namo Narayanaya · <strong>Temples:</strong> Tirupati Balaji
+        </p>
+        <button class="begin-btn" style="background: linear-gradient(135deg, #0D47A1, #1976D2);">
+          🪔 Begin Vishnu Archana
+        </button>
+      </div>
+    </article>
+
+    <article class="god-card" onclick="goToPooja('saraswati')">
+      <div class="god-card-img-wrap">
+        <img src="images/puran_darshan.jpg" alt="Maa Saraswati" loading="lazy" />
+        <div class="god-card-overlay">
+          <div class="god-emoji">🎶</div>
+          <div class="god-name">Maa Saraswati</div>
+          <div class="god-sanskrit">ॐ ऐं सरस्वत्यै नमः</div>
+        </div>
+      </div>
+      <div class="god-card-body">
+        <div class="god-title">Vak Devi – Goddess of Knowledge &amp; Arts</div>
+        <div class="blessings-tags">
+          <span class="blessing-tag">Education &amp; Knowledge</span><span class="blessing-tag">Music &amp; Arts</span><span class="blessing-tag">Eloquence</span>
+        </div>
+        <div class="good-day-badge">🌟 Best days: Wednesday, Panchami</div>
+        <p style="font-size:0.84rem; color:var(--text-mid); margin:0 0 0.85rem; line-height:1.5;">
+          <strong>Mantra:</strong> Om Aim Saraswatyai Namaha · <strong>Temples:</strong> Gnana Saraswati Basar Telangana
+        </p>
+        <button class="begin-btn" style="background: linear-gradient(135deg, #E3F2FD, #1565C0);">
+          🪔 Begin Saraswati Archana
+        </button>
+      </div>
+    </article>
+
+    <article class="god-card" onclick="goToPooja('krishna')">
+      <div class="god-card-img-wrap">
+        <img src="images/krishna_ji.jpg" alt="Lord Krishna" loading="lazy" />
+        <div class="god-card-overlay">
+          <div class="god-emoji">🦚</div>
+          <div class="god-name">Lord Krishna</div>
+          <div class="god-sanskrit">ॐ नमो भगवते वासुदेवाय</div>
+        </div>
+      </div>
+      <div class="god-card-body">
+        <div class="god-title">Yogeshvara – Master of All Yoga &amp; Divine Love</div>
+        <div class="blessings-tags">
+          <span class="blessing-tag">Divine Love &amp; Joy</span><span class="blessing-tag">Wisdom (Gita)</span><span class="blessing-tag">Children &amp; Family</span>
+        </div>
+        <div class="good-day-badge">🌟 Best days: Wednesday, Janmashtami</div>
+        <p style="font-size:0.84rem; color:var(--text-mid); margin:0 0 0.85rem; line-height:1.5;">
+          <strong>Mantra:</strong> Om Namo Bhagavate Vasudevaya · <strong>Temples:</strong> Vrindavan Banke Bihari
+        </p>
+        <button class="begin-btn" style="background: linear-gradient(135deg, #004D40, #00897B);">
+          🪔 Begin Krishna Archana
+        </button>
+      </div>
+    </article>
+
+    <article class="god-card" onclick="goToPooja('murugan')">
+      <div class="god-card-img-wrap">
+        <img src="images/ayyappa_swamy.jpg" alt="Lord Murugan" loading="lazy" />
+        <div class="god-card-overlay">
+          <div class="god-emoji">⚡</div>
+          <div class="god-name">Lord Murugan</div>
+          <div class="god-sanskrit">ॐ शरवणभव</div>
+        </div>
+      </div>
+      <div class="god-card-body">
+        <div class="god-title">Karthikeya – God of War, Victory &amp; Wisdom</div>
+        <div class="blessings-tags">
+          <span class="blessing-tag">Victory in Battle</span><span class="blessing-tag">Youth &amp; Energy</span><span class="blessing-tag">Wisdom</span>
+        </div>
+        <div class="good-day-badge">🌟 Best days: Tuesday, Friday</div>
+        <p style="font-size:0.84rem; color:var(--text-mid); margin:0 0 0.85rem; line-height:1.5;">
+          <strong>Mantra:</strong> Om Sharavanabhava · <strong>Temples:</strong> Palani Murugan Tamil Nadu
+        </p>
+        <button class="begin-btn" style="background: linear-gradient(135deg, #880E4F, #AD1457);">
+          🪔 Begin Murugan Archana
+        </button>
+      </div>
+    </article>
+
+    <article class="god-card" onclick="goToPooja('surya')">
+      <div class="god-card-img-wrap">
+        <img src="images/surya_bhagavan.jpg" alt="Lord Surya" loading="lazy" />
+        <div class="god-card-overlay">
+          <div class="god-emoji">☀️</div>
+          <div class="god-name">Lord Surya</div>
+          <div class="god-sanskrit">ॐ घृणिः सूर्याय नमः</div>
+        </div>
+      </div>
+      <div class="god-card-body">
+        <div class="god-title">Aditya – The Eternal Sun, Source of All Life</div>
+        <div class="blessings-tags">
+          <span class="blessing-tag">Health &amp; Vitality</span><span class="blessing-tag">Success &amp; Fame</span><span class="blessing-tag">Eye Health</span>
+        </div>
+        <div class="good-day-badge">🌟 Best days: Sunday, Saptami (7th Tithi)</div>
+        <p style="font-size:0.84rem; color:var(--text-mid); margin:0 0 0.85rem; line-height:1.5;">
+          <strong>Mantra:</strong> Om Hraam Hreem Hraum Sah Suryaya Namaha · <strong>Temples:</strong> Konark Sun Temple Odisha
+        </p>
+        <button class="begin-btn" style="background: linear-gradient(135deg, #E65100, #F57F17);">
+          🪔 Begin Surya Archana
+        </button>
+      </div>
+    </article>
+
+    <article class="god-card" onclick="goToPooja('saibaba')">
+      <div class="god-card-img-wrap">
+        <img src="images/clock_darshan.jpg" alt="Shirdi Sai Baba" loading="lazy" />
+        <div class="god-card-overlay">
+          <div class="god-emoji">🕊️</div>
+          <div class="god-name">Shirdi Sai Baba</div>
+          <div class="god-sanskrit">ॐ साईं नाथाय नमः</div>
+        </div>
+      </div>
+      <div class="god-card-body">
+        <div class="god-title">Sabka Malik Ek – Universal Spiritual Master</div>
+        <div class="blessings-tags">
+          <span class="blessing-tag">All Wishes Fulfilled</span><span class="blessing-tag">Faith &amp; Patience</span><span class="blessing-tag">Healing</span>
+        </div>
+        <div class="good-day-badge">🌟 Best days: Thursday, Guru Purnima</div>
+        <p style="font-size:0.84rem; color:var(--text-mid); margin:0 0 0.85rem; line-height:1.5;">
+          <strong>Mantra:</strong> Om Sai Nathaya Namaha · <strong>Temples:</strong> Shirdi Sai Temple Maharashtra
+        </p>
+        <button class="begin-btn" style="background: linear-gradient(135deg, #1B5E20, #4CAF50);">
+          🪔 Begin Baba Archana
+        </button>
+      </div>
+    </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EDITORIAL GUIDE: SMARTA PANCHAYATANA & ISHTA DEVATA ===== -->
+<section style="background:var(--cream); padding:4rem 1.5rem; border-top:1px solid rgba(212,160,23,0.28);">
+  <div class="section-inner" style="max-width:980px; margin:0 auto; line-height:1.85; color:var(--text-dark); font-size:1.02rem;">
+    <p class="section-label" style="color:var(--saffron);">Sanatana Dharma Philosophy</p>
+    <h2 class="section-title" style="color:var(--deep-red); margin-bottom:1.2rem;">Understanding Ishta Devata &amp; the Smarta Panchayatana Tradition</h2>
+    <p>
+      One of the most frequently misunderstood aspects of Hindu philosophy is the coexistence of rich iconographic diversity alongside non-dual unity. As the <em>Rigveda</em> declares in its foundational aphorism, <em>"Ekam sat viprā bahudhā vadanti"</em> ("Truth is One; the wise call It by many names"). Rather than viewing distinct deities as rival gods, classical Vedanta and Agama traditions understand each divine form—Ganesha, Shiva, Devi, Vishnu, Surya—as a luminous window revealing a distinct cosmic attribute of the same infinite Absolute (<em>Brahman</em>).
+    </p>
+    <h3 style="font-family:'Playfair Display',Georgia,serif; color:var(--deep-red); margin:1.8rem 0 0.7rem; font-size:1.4rem;">The Five-Deity Panchayatana Altar</h3>
+    <p>
+      Popularized across India by eighth-century philosopher <strong>Adi Shankaracharya</strong>, household <strong>Panchayatana Puja</strong> harmonizes five presiding expressions around the devotee's chosen personal deity (<em>Ishta Devata</em>) at the center:
+    </p>
+    <ul style="margin:0.8rem 0 1.4rem 1.4rem;">
+      <li><strong>Ganesha (Auspicious Intelligence):</strong> Invoked prior to every venture to remove inertia and awaken discriminative clarity.</li>
+      <li><strong>Surya (Luminous Vitality):</strong> Honored at dawn for physical health, focus, and gratitude toward life-sustaining solar rhythm.</li>
+      <li><strong>Vishnu (Cosmic Preservation &amp; Order):</strong> Contemplated through names such as Narayana, Rama, Krishna, and Venkateswara for steadiness in duty (<em>Dharma</em>).</li>
+      <li><strong>Shiva (Transformation &amp; Stillness):</strong> Revered on Mondays and Pradosha twilights for inner detachment, meditative peace, and dissolution of fear.</li>
+      <li><strong>Shakti / Devi (Compassionate Energy):</strong> Celebrated through Durga, Lakshmi, and Saraswati for wisdom, wholesome abundance, and protective strength.</li>
+    </ul>
+    <p>
+      Each deity profile above links to a complete ritual guide with traditional offerings, Moola mantras, and Panchang-guided timing windows. For astronomical background on daily presiding deities (<em>Vasara</em>), explore our <a href="article-panchanga-shastra.html" style="color:var(--saffron); font-weight:700;">Science of Vedic Panchanga</a>.
+    </p>
   </div>
 </section>
 
@@ -355,9 +645,12 @@ function renderGods(list) {
     `;
   }).join('');
 
-  // Footer deity links
-  document.getElementById('deitiesFooterLinks').innerHTML =
-    GODS.slice(0,6).map(g => `<li><a href="pooja.html?god=${g.id}">${g.emoji} ${g.name}</a></li>`).join('');
+  // Footer deity links (guard if standardized footer omits element)
+  const deitiesFooterEl = document.getElementById('deitiesFooterLinks');
+  if (deitiesFooterEl) {
+    deitiesFooterEl.innerHTML =
+      GODS.slice(0,6).map(g => `<li><a href="pooja.html?god=${g.id}">${g.emoji} ${g.name}</a></li>`).join('');
+  }
 }
 
 function goToPooja(godId) {

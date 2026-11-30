@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lahiri Ayanamsa &amp; Sidereal Ephemeris: Astronomy Behind Vedic Astrology | Divya Mangalam</title>
+  <meta name="description" content="How axial precession separates Sidereal (Nirayana) Vedic astrology from Tropical (Sayana) horoscopes, why India standardized Chitrapaksha Lahiri Ayanamsa (~24.2°), and how Drik Ganita ephemeris calculates planetary longitudes." />
+  <meta name="keywords" content="lahiri ayanamsa, sidereal vs tropical zodiac, nirayana vs sayana, drik ganita astronomy, surya siddhanta, axial precession india calendar reform" />
+  <meta name="author" content="Kedarisai Abhishek" />
+  <meta property="og:title" content="Lahiri Ayanamsa &amp; Sidereal Ephemeris | Divya Mangalam" />
+  <meta property="og:description" content="Understanding the physics of Earth's ~25,772-year axial precession and how modern Vedic ephemerides achieve astronomical accuracy." />
+  <meta property="og:url" content="https://divyamangalam.com/article-vedanga-jyotisha-astronomy.html" />
+  <meta property="og:type" content="article" />
+  <link rel="canonical" href="https://divyamangalam.com/article-vedanga-jyotisha-astronomy.html" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕉️</text></svg>" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6486100564395126" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Lahiri Ayanamsa & Sidereal Ephemeris: Astronomy Behind Vedic Astrology",
+    "author": {"@type": "Person", "name": "Kedarisai Abhishek"},
+    "publisher": {"@type": "Organization", "name": "Divya Mangalam"},
+    "datePublished": "2026-12-01",
+    "dateModified": "2026-12-01"
+  }
+  </script>
+  <style>
+    body { background: var(--cream); color: var(--text-dark); line-height: 1.85; font-size: 1.05rem; }
+    .article-wrap { max-width: 860px; margin: 3rem auto 6rem; padding: 0 1.5rem; }
+    .breadcrumb-nav { font-size: 0.85rem; color: var(--text-mid); margin-bottom: 2rem; }
+    .breadcrumb-nav a { color: var(--deep-red); text-decoration: none; font-weight: 600; }
+    .article-header { border-bottom: 1px solid rgba(212,160,23,0.3); padding-bottom: 2rem; margin-bottom: 2.5rem; }
+    .article-header h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2rem, 4.5vw, 3rem); color: var(--deep-red); line-height: 1.25; margin: 0.8rem 0; }
+    .article-byline { display: flex; flex-wrap: wrap; gap: 1.2rem; font-size: 0.88rem; color: var(--text-mid); }
+    .category-tag { background: rgba(212,160,23,0.18); color: var(--deep-red); border: 1px solid rgba(212,160,23,0.4); padding: 0.2rem 0.75rem; border-radius: 50px; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; }
+    .article-content h2 { font-family: 'Playfair Display', Georgia, serif; color: var(--deep-red); font-size: 1.7rem; margin: 2.4rem 0 1rem; border-left: 4px solid var(--saffron); padding-left: 0.8rem; }
+    .article-content p { margin-bottom: 1.35rem; }
+    .formula-box { background: #FFF8EB; border: 1px solid rgba(212,160,23,0.45); border-radius: 12px; padding: 1.2rem 1.5rem; margin: 1.6rem 0; font-family: Consolas, monospace; font-size: 0.95rem; color: #7C2D12; }
+    .article-table-wrap { overflow-x: auto; margin: 2rem 0; border-radius: 12px; border: 1px solid rgba(212,160,23,0.3); }
+    .article-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; background: var(--white); }
+    .article-table th { background: rgba(212,160,23,0.18); color: var(--deep-red); padding: 0.9rem 1.1rem; border-bottom: 2px solid rgba(212,160,23,0.4); text-align: left; }
+    .article-table td { padding: 0.85rem 1.1rem; border-bottom: 1px solid rgba(212,160,23,0.15); }
+    .tool-cta-box { background: linear-gradient(135deg, rgba(255,248,235,0.95), rgba(255,235,200,0.5)); border: 1px solid var(--gold); border-radius: 16px; padding: 1.8rem 2rem; margin: 3rem 0; text-align: center; }
+    .tool-cta-btn { display: inline-block; background: linear-gradient(135deg, var(--saffron), var(--deep-red)); color: white; padding: 0.75rem 1.8rem; border-radius: 50px; text-decoration: none; font-weight: 700; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div id="page-loader"><div class="om">🕉️</div></div>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand"><span class="brand-om">🕉️</span><span class="brand-name">Divya Mangalam</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="articles.html" class="active">Articles</a></li>
+        <li><a href="panchang-calendar.html">Panchang</a></li>
+        <li><a href="muhurat.html">Muhurat</a></li>
+        <li><a href="dosha-check.html">Dosha Check</a></li>
+        <li><a href="jyotishyam.html">Vedanga Jyotisha</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <button type="button" class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main class="article-wrap">
+    <div class="breadcrumb-nav">
+      <a href="index.html">Home</a> &rsaquo; <a href="articles.html">Articles Hub</a> &rsaquo; <span>Sidereal Ephemeris &amp; Ayanamsa</span>
+    </div>
+
+    <header class="article-header">
+      <span class="category-tag">Mathematical Astronomy</span>
+      <h1>Lahiri Ayanamsa &amp; Sidereal Ephemeris: Why Vedic Astronomy Tracks Fixed Constellations</h1>
+      <div class="article-byline">
+        <span>✍️ By Kedarisai Abhishek · Divya Mangalam Editorial</span>
+        <span>🗓️ Updated: December 2026</span>
+        <span>⏱️ 9 min read</span>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <p style="font-size:1.15rem; color:var(--deep-red); font-weight:600;">
+        Ask two people born on the same day their sun sign—one reading a Western newspaper column and another consulting a Hindu Panchang—and they will almost certainly get different answers. That 24-degree divergence stems directly from gravitational astronomy: the precession of Earth's rotational axis.
+      </p>
+
+      <h2>1. Tropical (Sayana) vs. Sidereal (Nirayana) Coordinates</h2>
+      <p>
+        Western horoscopy employs the <strong>Tropical (Sayana)</strong> zodiac anchored to Earth's seasonal equinoxes. Zero degrees of tropical Aries is defined dynamically as the point where the Sun crosses the celestial equator northward around March 20–21 (the Vernal Equinox), regardless of which distant star field actually stands behind the Sun.
+      </p>
+      <p>
+        In contrast, classical Indian astronomy (<strong>Nirayana</strong> / Sidereal Jyotisha) anchors 0° Mesha (Aries) to the fixed background constellations. Because Earth wobbles slowly on its axis like a spinning top under lunar and solar tidal torques—completing one full precessional circle roughly every <strong>25,772 years</strong> (about <strong>50.29 arcseconds per year</strong>, or 1° every ~71.6 years)—the Vernal Equinox drifts steadily backward across the constellations. Nearly 1,740 years ago (c. 285 CE), tropical 0° Aries and sidereal 0° Mesha aligned; today they differ by roughly <strong>24°13'</strong>.
+      </p>
+
+      <div class="formula-box">
+        Sidereal Longitude (Nirayana) = Tropical Geocentric Longitude (Sayana) - Ayanamsa(t)
+        <br/>
+        Modern Chitrapaksha Ayanamsa (t ≈ 2026.9): ~24.22° (24° 13' 15")
+      </div>
+
+      <h2>2. Why India Standardized on Chitrapaksha (Lahiri) Ayanamsa</h2>
+      <p>
+        In 1952, the Government of India appointed the <strong>Calendar Reform Committee</strong> chaired by renowned astrophysicist <strong>Prof. Meghnad Saha</strong> (with Nirmal Chandra Lahiri serving as Member Secretary) to harmonize over thirty regional regional panchangas across the country. After examining centuries of manuscripts, the committee recommended the <strong>Chitrapaksha</strong> convention—commonly known as <strong>Lahiri Ayanamsa</strong>—published officially in the <em>Rashtriya Panchang</em> since 1957.
+      </p>
+      <p>
+        The mathematical anchor of Chitrapaksha is elegantly observable: the brilliant first-magnitude star <strong>Chitra (Spica, Alpha Virginis)</strong> is fixed at exactly <strong>180°00'00"</strong> sidereal longitude (0° Libra / Tula), placing the origin 0° Mesha diametrically opposite at 180° away. Modern astronomers compute the subtle nutation and precession terms from J2000.0 star catalogs directly relative to this Spica benchmark.
+      </p>
+
+      <div class="article-table-wrap">
+        <table class="article-table">
+          <thead>
+            <tr>
+              <th>Ayanamsa System</th>
+              <th>Historical / Geometric Basis</th>
+              <th>Typical Contemporary Offset</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lahiri (Chitrapaksha)</strong></td>
+              <td>Places Spica (Chitra) at 180°00' Libra; official Indian Rashtriya Panchang standard</td>
+              <td>~24° 13' (2026)</td>
+            </tr>
+            <tr>
+              <td><strong>Krishnamurti (KP New)</strong></td>
+              <td>Closely aligned variant refined for sub-lord timing rules (c. 291 CE zero epoch)</td>
+              <td>~24° 07'</td>
+            </tr>
+            <tr>
+              <td><strong>Raman Ayanamsa</strong></td>
+              <td>Proposed by B.V. Raman using ~397 CE zero-precession epoch</td>
+              <td>~22° 45'</td>
+            </tr>
+            <tr>
+              <td><strong>Fagan-Bradley</strong></td>
+              <td>Western sidereal school anchoring Aldebaran at 15° Taurus</td>
+              <td>~25° 06'</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Siddhanta Vakya vs. Modern Drik Ganita Ephemeris</h2>
+      <p>
+        Historically, regional almanacs used either <em>Vakya</em> mnemonic tables (simplified periodic polynomials requiring little arithmetic) or Siddhantic mean-and-equation cycles from the <em>Surya Siddhanta</em>. While remarkably accurate over short spans, classical polynomial constants slowly drifted by several degrees over a millennium because they lacked Newtonian-relativistic perturbation terms for Jupiter, Saturn, and lunar evection.
+      </p>
+      <p>
+        Modern <strong>Drik Ganita</strong> ("observational calculation")—the mathematical standard adopted by <em>Rashtriya Panchang</em> and implemented right inside Divya Mangalam's browser engine—uses contemporary JPL/VSOP87-class planetary ephemeris series minus the true Chitrapaksha Ayanamsa. As a result, computed sunrise, sunset, eclipse boundaries, Tithi endings, and planetary transits match actual telescopic observations within seconds of arc while preserving full fidelity to Vedic classifications.
+      </p>
+
+      <div class="tool-cta-box">
+        <h4>Compare Sidereal &amp; Vedic Calculations Directly</h4>
+        <p style="color:var(--text-mid); margin:0.5rem 0 0;">Explore Sage Lagadha's historical Yuga math alongside live Lahiri ephemeris outputs on Divya Mangalam.</p>
+        <a href="jyotishyam.html" class="tool-cta-btn">Explore Vedanga Jyotisha Lab →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><div class="brand-om">🕉️</div><h3>Divya Mangalam</h3><p>Classical Vedic astronomy, scriptural preservation, and free research articles.</p></div>
+      <div class="footer-col"><h4>Tools</h4><ul><li><a href="index.html">Home</a></li><li><a href="jyotishyam.html">Vedanga Jyotisha</a></li><li><a href="panchang-calendar.html">Panchang</a></li><li><a href="muhurat.html">Muhurat</a></li></ul></div>
+      <div class="footer-col"><h4>Articles</h4><ul><li><a href="articles.html">All Articles</a></li><li><a href="article-panchanga-shastra.html">Panchanga Shastra</a></li><li><a href="article-muhurta-shastra.html">Muhurta Shastra</a></li><li><a href="article-nakshatra-system.html">27 Nakshatras</a></li></ul></div>
+      <div class="footer-col"><h4>Trust</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Divya Mangalam. Founded by Kedarisai Abhishek.</p></div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>

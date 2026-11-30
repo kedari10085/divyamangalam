@@ -297,7 +297,7 @@
         <!-- Sky / Deity -->
         <div class="result-sky">
           <div class="stars-bg"></div>
-          <img class="result-deity-img" id="result-deity-img" src="" alt="Deity" />
+          <img class="result-deity-img" id="result-deity-img" src="images/deepavali_maha_lakshmi.jpg" alt="Sacred Vedic Deity Darshan" />
           <div class="result-name" id="result-name"></div>
           <div class="result-subtitle" id="result-subtitle"></div>
         </div>
@@ -349,6 +349,32 @@
       </div>
 
     </div>
+  </div>
+</section>
+
+<!-- ===== EDITORIAL GUIDE: SANKALPA & NAKSHATRA ARCHANA ===== -->
+<section style="background:#FFFDF7; padding:3.8rem 1.5rem; border-top:1px solid rgba(212,160,23,0.3);">
+  <div style="max-width:920px; margin:0 auto; line-height:1.85; color:#2C221E; font-size:1.02rem;">
+    <p style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:#B45309; margin-bottom:0.4rem;">Traditional Liturgical Structure</p>
+    <h2 style="font-family:'Playfair Display',Georgia,serif; color:#8B0000; font-size:2rem; margin:0 0 1.2rem;">Understanding the Vedic Sankalpa, Janma Nakshatra &amp; Archana</h2>
+    <p>
+      In classical Agamic and Smarta worship, every authentic Archana begins with a structured declaration of cosmic time and personal intent known as the <strong>Sankalpa</strong> (सङ्कल्प). Rather than approaching prayer vaguely, the traditional practitioner situates their devotion precisely within cosmic chronology—reciting the current Yuga cycle (<em>Kali Yuga</em>), the lunar year (<em>Samvatsara</em>), solar solstice half (<em>Uttarayana</em> or <em>Dakshinayana</em>), lunar fortnight (<em>Shukla</em> or <em>Krishna Paksha</em>), current <em>Tithi</em>, weekday (<em>Vasara</em>), and the devotee's birth lineage (<em>Gotra</em>) and birth lunar mansion (<em>Janma Nakshatra</em>).
+    </p>
+    <h3 style="font-family:'Playfair Display',Georgia,serif; color:#8B0000; font-size:1.45rem; margin:1.8rem 0 0.7rem;">Ashtottara vs. Sahasranama Archana</h3>
+    <p>
+      The Sanskrit word <em>Archana</em> literally denotes honoring or adorning with sacred names accompanied by flower petals (<em>Pushpa</em>), Bilva leaves, or Tulsi leaves. When 108 specific attributes of the presiding deity are chanted, it is called an <strong>Ashtottara Shatanamavali Archana</strong>; when 1,000 names are recited (such as <em>Vishnu Sahasranama</em> or <em>Lalita Sahasranama</em>), it forms a <strong>Sahasranama Archana</strong>. Specialized forms such as <em>Kumkumarchana</em> honor the Divine Mother (Lakshmi, Durga, Lalita) with sacred turmeric-vermilion powder, while <em>Bilvarchana</em> offers three-leaved Bilva sprigs symbolizing creation, preservation, and renewal to Lord Shiva.
+    </p>
+    <p>
+      Our calculator above translates your date of birth into an estimated lunar longitude across the 27 Nakshatras (from <strong>Ashwini</strong> ruled by the Ashwini Kumaras to <strong>Revati</strong> ruled by Pushan) and identifies your corresponding Janma Rashi so your devotional intention aligns meaningfully with traditional Panchanga parameters. To inspect exact daily sunrise and planetary hours for your city, explore our <a href="panchang-calendar.html" style="color:#E65100; font-weight:700;">Live Panchang Calendar</a> or read <a href="article-nakshatra-system.html" style="color:#E65100; font-weight:700;">The 27 Nakshatras Guide</a>.
+    </p>
+    <h3 style="font-family:'Playfair Display',Georgia,serif; color:#8B0000; font-size:1.45rem; margin:1.8rem 0 0.7rem;">Seven Core Elements Recited Inside a Traditional Sankalpa</h3>
+    <ul style="margin:0.8rem 0 0.4rem 1.4rem;">
+      <li><strong>Desha (Sacred Geography):</strong> Locates the practitioner humbly within cosmic space—traditionally naming <em>Jambudvipa</em>, <em>Bharata Varsha</em>, and the local river basin or city where the prayer is offered.</li>
+      <li><strong>Samvatsara &amp; Ayana:</strong> Names the current year within the 60-year Jovian Samvatsara cycle alongside the Sun's northward (<em>Uttarayana</em>) or southward (<em>Dakshinayana</em>) seasonal half.</li>
+      <li><strong>Masa, Paksha &amp; Tithi:</strong> Identifies the lunar month, waxing (<em>Shukla</em>) or waning (<em>Krishna</em>) fortnight, and exact 12-degree lunar phase day on which worship is performed.</li>
+      <li><strong>Vasara, Nakshatra &amp; Yoga:</strong> Grounds the moment in the ruling weekday deity, current lunar star asterism, and luni-solar planetary alignment.</li>
+      <li><strong>Gotra &amp; Nama (Personal Lineage):</strong> Honoring ancestral sages (or traditionally stating <em>Kashyapa</em> / <em>Shiva Gotra</em> if unknown) coupled with the devotee's given name and sincere ethical prayer.</li>
+    </ul>
   </div>
 </section>
 
@@ -466,8 +492,8 @@ const NAKSHATRA_MANTRAS = {
 };
 
 const DEITY_IMAGES = {
-  'Ashwini':'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Lakshmi_by_Raja_Ravi_Varma.jpg/400px-Lakshmi_by_Raja_Ravi_Varma.jpg',
-  'default':'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Lakshmi_by_Raja_Ravi_Varma.jpg/400px-Lakshmi_by_Raja_Ravi_Varma.jpg',
+  'Ashwini':'images/deepavali_maha_lakshmi.jpg',
+  'default':'images/deepavali_maha_lakshmi.jpg',
 };
 
 function calculateNakshatra(dobStr, timeStr) {

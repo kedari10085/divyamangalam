@@ -175,7 +175,419 @@
     </div>
 
     <!-- Grid (built by JS) -->
-    <div class="shloka-grid" id="shlokaGrid"></div>
+    <div class="shloka-grid" id="shlokaGrid">
+
+    <article class="shloka-card" data-deity="Universal">
+      <div class="shloka-card-header">
+        <h3>☀️ Gayatri Mantra</h3>
+        <span class="deity-tag">Universal</span>
+      </div>
+      <div class="shloka-card-body">
+        <div class="sanskrit-text">ॐ भूर्भुवः स्वः<br/>तत्सवितुर्वरेण्यं<br/>भर्गो देवस्य धीमहि<br/>धियो यो नः प्रचोदयात् ॥</div>
+        <div class="transliteration">Oṃ bhūr bhuvaḥ svaḥ<br/>tatsaviturvareṇyaṃ<br/>bhargo devasya dhīmahi<br/>dhiyo yo naḥ pracodayāt</div>
+        <button class="meaning-toggle" onclick="toggleMeaning(1)">📖 Hide Meaning</button>
+        <div class="meaning-text" id="meaning-1" style="display:block;">We meditate upon the glorious spiritual light of the divine Creator (Savitr). May that divine light illuminate and guide our intellect and inspire us towards righteous action.</div>
+        <div class="shloka-actions">
+          <button class="play-btn play-tone-btn" onclick="playFreq(432)">🎵 Play 432Hz Tone</button>
+          <button class="play-btn chant-count-btn" onclick="toggleCounter(1)">📿 Japa Counter</button>
+        </div>
+        <div class="chant-counter-display" id="counter-1">
+          <span class="count-num" id="count-num-1">0</span>
+          <span class="count-label">of 108 chants</span>
+          <div class="mala-progress"><div class="mala-fill" id="mala-fill-1" style="width:0%"></div></div>
+          <div>
+            <button class="tap-btn" onclick="tapChant(1)">🙏 TAP TO CHANT</button>
+            <button class="reset-btn" onclick="resetChant(1)">Reset</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="shloka-card" data-deity="Shiva">
+      <div class="shloka-card-header">
+        <h3>🔱 Maha Mrityunjaya Mantra</h3>
+        <span class="deity-tag">Shiva</span>
+      </div>
+      <div class="shloka-card-body">
+        <div class="sanskrit-text">ॐ त्र्यम्बकं यजामहे<br/>सुगन्धिं पुष्टिवर्धनम्<br/>उर्वारुकमिव बन्धनान्<br/>मृत्योर्मुक्षीय माऽमृतात् ॥</div>
+        <div class="transliteration">Oṃ tryambakaṃ yajāmahe<br/>sugandhiṃ puṣṭivardhanam<br/>urvārukamiva bandhanān<br/>mṛtyormukṣīya māmṛtāt</div>
+        <button class="meaning-toggle" onclick="toggleMeaning(2)">📖 Hide Meaning</button>
+        <div class="meaning-text" id="meaning-2" style="display:block;">We worship the three-eyed Lord Shiva who is fragrant and who nourishes all beings. May He liberate us from death and grant us immortality, just as the cucumber is severed from its bondage to the vine.</div>
+        <div class="shloka-actions">
+          <button class="play-btn play-tone-btn" onclick="playFreq(417)">🎵 Play 417Hz Tone</button>
+          <button class="play-btn chant-count-btn" onclick="toggleCounter(2)">📿 Japa Counter</button>
+        </div>
+        <div class="chant-counter-display" id="counter-2">
+          <span class="count-num" id="count-num-2">0</span>
+          <span class="count-label">of 108 chants</span>
+          <div class="mala-progress"><div class="mala-fill" id="mala-fill-2" style="width:0%"></div></div>
+          <div>
+            <button class="tap-btn" onclick="tapChant(2)">🙏 TAP TO CHANT</button>
+            <button class="reset-btn" onclick="resetChant(2)">Reset</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="shloka-card" data-deity="Devi">
+      <div class="shloka-card-header">
+        <h3>🌺 Devi Mahatmyam – Aparajita Stuti</h3>
+        <span class="deity-tag">Devi</span>
+      </div>
+      <div class="shloka-card-body">
+        <div class="sanskrit-text">या देवी सर्वभूतेषु<br/>शक्तिरूपेण संस्थिता ।<br/>नमस्तस्यै नमस्तस्यै<br/>नमस्तस्यै नमो नमः ॥</div>
+        <div class="transliteration">Yā devī sarvabhūteṣu<br/>śaktirūpeṇa saṃsthitā<br/>namastasyai namastasyai<br/>namastasyai namo namaḥ</div>
+        <button class="meaning-toggle" onclick="toggleMeaning(3)">📖 Hide Meaning</button>
+        <div class="meaning-text" id="meaning-3" style="display:block;">To that Devi who abides in all beings in the form of Power (Shakti) — salutations to Her, salutations to Her, salutations to Her, again and again we bow.</div>
+        <div class="shloka-actions">
+          <button class="play-btn play-tone-btn" onclick="playFreq(528)">🎵 Play 528Hz Tone</button>
+          <button class="play-btn chant-count-btn" onclick="toggleCounter(3)">📿 Japa Counter</button>
+        </div>
+        <div class="chant-counter-display" id="counter-3">
+          <span class="count-num" id="count-num-3">0</span>
+          <span class="count-label">of 108 chants</span>
+          <div class="mala-progress"><div class="mala-fill" id="mala-fill-3" style="width:0%"></div></div>
+          <div>
+            <button class="tap-btn" onclick="tapChant(3)">🙏 TAP TO CHANT</button>
+            <button class="reset-btn" onclick="resetChant(3)">Reset</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="shloka-card" data-deity="Vishnu">
+      <div class="shloka-card-header">
+        <h3>🪷 Vishnu Sahasranama – Dhyana Shloka</h3>
+        <span class="deity-tag">Vishnu</span>
+      </div>
+      <div class="shloka-card-body">
+        <div class="sanskrit-text">शान्ताकारं भुजगशयनं<br/>पद्मनाभं सुरेशम् ।<br/>विश्वाधारं गगनसदृशं<br/>मेघवर्णं शुभाङ्गम् ॥</div>
+        <div class="transliteration">Śāntākāraṃ bhujaśayanaṃ<br/>padmanābhaṃ sureśam<br/>viśvādhāraṃ gaganasadṛśaṃ<br/>meghavarṇaṃ śubhāṅgam</div>
+        <button class="meaning-toggle" onclick="toggleMeaning(4)">📖 Hide Meaning</button>
+        <div class="meaning-text" id="meaning-4" style="display:block;">He who has a serene form, who reclines on the serpent (Adishesha), whose navel is the lotus (from which Brahma was born), who is the lord of the gods, who is the support of the universe, who is like the sky (omnipresent), who has the complexion of clouds and auspicious limbs.</div>
+        <div class="shloka-actions">
+          <button class="play-btn play-tone-btn" onclick="playFreq(639)">🎵 Play 639Hz Tone</button>
+          <button class="play-btn chant-count-btn" onclick="toggleCounter(4)">📿 Japa Counter</button>
+        </div>
+        <div class="chant-counter-display" id="counter-4">
+          <span class="count-num" id="count-num-4">0</span>
+          <span class="count-label">of 108 chants</span>
+          <div class="mala-progress"><div class="mala-fill" id="mala-fill-4" style="width:0%"></div></div>
+          <div>
+            <button class="tap-btn" onclick="tapChant(4)">🙏 TAP TO CHANT</button>
+            <button class="reset-btn" onclick="resetChant(4)">Reset</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="shloka-card" data-deity="Ganesha">
+      <div class="shloka-card-header">
+        <h3>🐘 Ganesha Pancharatnam</h3>
+        <span class="deity-tag">Ganesha</span>
+      </div>
+      <div class="shloka-card-body">
+        <div class="sanskrit-text">मुदाकरात्तमोदकं सदा विमुक्तिसाधकं<br/>कलाधरावतंसकं विलासिलोकरक्षकम् ।<br/>अनायकैकनायकं विनाशितेभदैत्यकं<br/>नताशुभाशुनाशकं नमामि तं विनायकम् ॥</div>
+        <div class="transliteration">Mudākarāttamodakaṃ sadā vimuktisādhakaṃ<br/>kalādharāvataṃsakaṃ vilāsilokarakṣakam<br/>anāyakaikānāyakaṃ vināśitebhadaityakaṃ<br/>natāśubhāśunāśakaṃ namāmi taṃ vināyakam</div>
+        <button class="meaning-toggle" onclick="toggleMeaning(5)">📖 Hide Meaning</button>
+        <div class="meaning-text" id="meaning-5" style="display:block;">I bow to Vinayaka (Ganesha) who holds the sweet Modaka in his raised hand, who is always a means to liberation, who wears the moon as ornament, who protects the world of the playful, who is the sole leader of the leaderless, who destroyed the demon Gajamukhasura, and who destroys all inauspiciousness of His devotees.</div>
+        <div class="shloka-actions">
+          <button class="play-btn play-tone-btn" onclick="playFreq(396)">🎵 Play 396Hz Tone</button>
+          <button class="play-btn chant-count-btn" onclick="toggleCounter(5)">📿 Japa Counter</button>
+        </div>
+        <div class="chant-counter-display" id="counter-5">
+          <span class="count-num" id="count-num-5">0</span>
+          <span class="count-label">of 108 chants</span>
+          <div class="mala-progress"><div class="mala-fill" id="mala-fill-5" style="width:0%"></div></div>
+          <div>
+            <button class="tap-btn" onclick="tapChant(5)">🙏 TAP TO CHANT</button>
+            <button class="reset-btn" onclick="resetChant(5)">Reset</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="shloka-card" data-deity="Shiva">
+      <div class="shloka-card-header">
+        <h3>🔱 Shiva Panchakshara Stotram</h3>
+        <span class="deity-tag">Shiva</span>
+      </div>
+      <div class="shloka-card-body">
+        <div class="sanskrit-text">नागेन्द्रहाराय त्रिलोचनाय<br/>भस्माङ्गरागाय महेश्वराय ।<br/>नित्याय शुद्धाय दिगम्बराय<br/>तस्मै नकाराय नमः शिवाय ॥</div>
+        <div class="transliteration">Nāgendrahārāya trilocanāya<br/>bhasmāṅgarāgāya maheśvarāya<br/>nityāya śuddhāya digambarāya<br/>tasmai nakārāya namaḥ śivāya</div>
+        <button class="meaning-toggle" onclick="toggleMeaning(6)">📖 Hide Meaning</button>
+        <div class="meaning-text" id="meaning-6" style="display:block;">Salutations to Shiva, represented by the syllable &quot;Na&quot; — who wears the king of serpents as a garland, who has three eyes, whose body is smeared with sacred ash, who is the great Lord, who is eternal, who is ever pure, and who is clad in the directions (the sky-clad one).</div>
+        <div class="shloka-actions">
+          <button class="play-btn play-tone-btn" onclick="playFreq(741)">🎵 Play 741Hz Tone</button>
+          <button class="play-btn chant-count-btn" onclick="toggleCounter(6)">📿 Japa Counter</button>
+        </div>
+        <div class="chant-counter-display" id="counter-6">
+          <span class="count-num" id="count-num-6">0</span>
+          <span class="count-label">of 108 chants</span>
+          <div class="mala-progress"><div class="mala-fill" id="mala-fill-6" style="width:0%"></div></div>
+          <div>
+            <button class="tap-btn" onclick="tapChant(6)">🙏 TAP TO CHANT</button>
+            <button class="reset-btn" onclick="resetChant(6)">Reset</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="shloka-card" data-deity="Devi">
+      <div class="shloka-card-header">
+        <h3>🌺 Mahishasura Mardini – Aigiri Nandini</h3>
+        <span class="deity-tag">Devi</span>
+      </div>
+      <div class="shloka-card-body">
+        <div class="sanskrit-text">अयि गिरिनन्दिनि नन्दितमेदिनि<br/>विश्वविनोदिनि नन्दिनुते ।<br/>गिरिवरविन्ध्यशिरोऽधिनिवासिनि<br/>विष्णुविलासिनि जिष्णुनुते ॥</div>
+        <div class="transliteration">Ayi girinandini nanditamedini<br/>viśvavinodini nandinute<br/>girivara vindhyaśiro'dhivāsini<br/>viṣṇu vilāsini jiṣṇunute</div>
+        <button class="meaning-toggle" onclick="toggleMeaning(7)">📖 Hide Meaning</button>
+        <div class="meaning-text" id="meaning-7" style="display:block;">O daughter of the mountain, who brings joy to the earth, who is the delight of the universe, who is praised by Nandi, who dwells on the great Vindhya mountain, who is the consort of Vishnu, who is praised by the victorious — we bow to you.</div>
+        <div class="shloka-actions">
+          <button class="play-btn play-tone-btn" onclick="playFreq(528)">🎵 Play 528Hz Tone</button>
+          <button class="play-btn chant-count-btn" onclick="toggleCounter(7)">📿 Japa Counter</button>
+        </div>
+        <div class="chant-counter-display" id="counter-7">
+          <span class="count-num" id="count-num-7">0</span>
+          <span class="count-label">of 108 chants</span>
+          <div class="mala-progress"><div class="mala-fill" id="mala-fill-7" style="width:0%"></div></div>
+          <div>
+            <button class="tap-btn" onclick="tapChant(7)">🙏 TAP TO CHANT</button>
+            <button class="reset-btn" onclick="resetChant(7)">Reset</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="shloka-card" data-deity="Surya">
+      <div class="shloka-card-header">
+        <h3>☀️ Aditya Hridayam – Opening Verse</h3>
+        <span class="deity-tag">Surya</span>
+      </div>
+      <div class="shloka-card-body">
+        <div class="sanskrit-text">ततो युद्धपरिश्रान्तं समरे चिन्तया स्थितम् ।<br/>रावणं चाग्रतो दृष्ट्वा युद्धाय समुपस्थितम् ॥<br/>दैवतैश्च समागम्य द्रष्टुमभ्यागतो रणम् ।<br/>उपागम्याब्रवीद् राममगस्त्यो भगवांस्तदा ॥</div>
+        <div class="transliteration">Tato yuddhaparichrāntaṃ samare cintayā sthitam<br/>Rāvaṇaṃ cāgrato dṛṣṭvā yuddhāya samupasthitam<br/>Daivataiśca samāgamya draṣṭumabhyāgato raṇam<br/>Upāgamyābravīd Rāmam agastyo bhagavāṃstadā</div>
+        <button class="meaning-toggle" onclick="toggleMeaning(8)">📖 Hide Meaning</button>
+        <div class="meaning-text" id="meaning-8" style="display:block;">Then the divine sage Agastya, who had come with the gods to witness the battle, approached Rama who stood exhausted and anxious in the battlefield, seeing Ravana ready to fight again — and spoke these words.</div>
+        <div class="shloka-actions">
+          <button class="play-btn play-tone-btn" onclick="playFreq(963)">🎵 Play 963Hz Tone</button>
+          <button class="play-btn chant-count-btn" onclick="toggleCounter(8)">📿 Japa Counter</button>
+        </div>
+        <div class="chant-counter-display" id="counter-8">
+          <span class="count-num" id="count-num-8">0</span>
+          <span class="count-label">of 108 chants</span>
+          <div class="mala-progress"><div class="mala-fill" id="mala-fill-8" style="width:0%"></div></div>
+          <div>
+            <button class="tap-btn" onclick="tapChant(8)">🙏 TAP TO CHANT</button>
+            <button class="reset-btn" onclick="resetChant(8)">Reset</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="shloka-card" data-deity="Universal">
+      <div class="shloka-card-header">
+        <h3>🕉️ Sarve Bhavantu Sukhinah</h3>
+        <span class="deity-tag">Universal</span>
+      </div>
+      <div class="shloka-card-body">
+        <div class="sanskrit-text">सर्वे भवन्तु सुखिनः<br/>सर्वे सन्तु निरामयाः ।<br/>सर्वे भद्राणि पश्यन्तु<br/>मा कश्चिद् दुःखभाग् भवेत् ॥</div>
+        <div class="transliteration">Sarve bhavantu sukhinaḥ<br/>sarve santu nirāmayāḥ<br/>sarve bhadrāṇi paśyantu<br/>mā kaścid duḥkhabhāg bhavet</div>
+        <button class="meaning-toggle" onclick="toggleMeaning(9)">📖 Hide Meaning</button>
+        <div class="meaning-text" id="meaning-9" style="display:block;">May all beings be happy. May all beings be free from disease. May all beings behold auspicious things. May no one experience suffering.</div>
+        <div class="shloka-actions">
+          <button class="play-btn play-tone-btn" onclick="playFreq(432)">🎵 Play 432Hz Tone</button>
+          <button class="play-btn chant-count-btn" onclick="toggleCounter(9)">📿 Japa Counter</button>
+        </div>
+        <div class="chant-counter-display" id="counter-9">
+          <span class="count-num" id="count-num-9">0</span>
+          <span class="count-label">of 108 chants</span>
+          <div class="mala-progress"><div class="mala-fill" id="mala-fill-9" style="width:0%"></div></div>
+          <div>
+            <button class="tap-btn" onclick="tapChant(9)">🙏 TAP TO CHANT</button>
+            <button class="reset-btn" onclick="resetChant(9)">Reset</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="shloka-card" data-deity="Vishnu">
+      <div class="shloka-card-header">
+        <h3>🪷 Om Namo Narayanaya</h3>
+        <span class="deity-tag">Vishnu</span>
+      </div>
+      <div class="shloka-card-body">
+        <div class="sanskrit-text">ॐ नमो नारायणाय<br/>नारायणाय नमः ।<br/>श्रीमन् नारायण नारायण<br/>नारायण हरि हरि ॥</div>
+        <div class="transliteration">Oṃ namo nārāyaṇāya<br/>nārāyaṇāya namaḥ<br/>śrīman nārāyaṇa nārāyaṇa<br/>nārāyaṇa hari hari</div>
+        <button class="meaning-toggle" onclick="toggleMeaning(10)">📖 Hide Meaning</button>
+        <div class="meaning-text" id="meaning-10" style="display:block;">Salutations to the Lord Narayana — the sustainer and protector of all creation. Hari, the remover of all sin and suffering, I bow to you again and again.</div>
+        <div class="shloka-actions">
+          <button class="play-btn play-tone-btn" onclick="playFreq(639)">🎵 Play 639Hz Tone</button>
+          <button class="play-btn chant-count-btn" onclick="toggleCounter(10)">📿 Japa Counter</button>
+        </div>
+        <div class="chant-counter-display" id="counter-10">
+          <span class="count-num" id="count-num-10">0</span>
+          <span class="count-label">of 108 chants</span>
+          <div class="mala-progress"><div class="mala-fill" id="mala-fill-10" style="width:0%"></div></div>
+          <div>
+            <button class="tap-btn" onclick="tapChant(10)">🙏 TAP TO CHANT</button>
+            <button class="reset-btn" onclick="resetChant(10)">Reset</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="shloka-card" data-deity="Ganesha">
+      <div class="shloka-card-header">
+        <h3>🐘 Vakratunda Mahakaya</h3>
+        <span class="deity-tag">Ganesha</span>
+      </div>
+      <div class="shloka-card-body">
+        <div class="sanskrit-text">वक्रतुण्ड महाकाय<br/>सूर्यकोटि समप्रभ ।<br/>निर्विघ्नं कुरु मे देव<br/>सर्वकार्येषु सर्वदा ॥</div>
+        <div class="transliteration">Vakratuṇḍa mahākāya<br/>sūryakoṭi samaprabha<br/>nirvighnaṃ kuru me deva<br/>sarvakāryeṣu sarvadā</div>
+        <button class="meaning-toggle" onclick="toggleMeaning(11)">📖 Hide Meaning</button>
+        <div class="meaning-text" id="meaning-11" style="display:block;">O Lord Ganesha of large body, curved trunk and with the brilliance of a million suns — please make all my works free of obstacles always.</div>
+        <div class="shloka-actions">
+          <button class="play-btn play-tone-btn" onclick="playFreq(396)">🎵 Play 396Hz Tone</button>
+          <button class="play-btn chant-count-btn" onclick="toggleCounter(11)">📿 Japa Counter</button>
+        </div>
+        <div class="chant-counter-display" id="counter-11">
+          <span class="count-num" id="count-num-11">0</span>
+          <span class="count-label">of 108 chants</span>
+          <div class="mala-progress"><div class="mala-fill" id="mala-fill-11" style="width:0%"></div></div>
+          <div>
+            <button class="tap-btn" onclick="tapChant(11)">🙏 TAP TO CHANT</button>
+            <button class="reset-btn" onclick="resetChant(11)">Reset</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="shloka-card" data-deity="Universal">
+      <div class="shloka-card-header">
+        <h3>🕉️ Asato Ma Sadgamaya</h3>
+        <span class="deity-tag">Universal</span>
+      </div>
+      <div class="shloka-card-body">
+        <div class="sanskrit-text">असतो मा सद्गमय ।<br/>तमसो मा ज्योतिर्गमय ।<br/>मृत्योर्माऽमृतं गमय ।<br/>ॐ शान्तिः शान्तिः शान्तिः ॥</div>
+        <div class="transliteration">Asato mā sadgamaya<br/>tamaso mā jyotirgamaya<br/>mṛtyormā amṛtaṃ gamaya<br/>Oṃ śāntiḥ śāntiḥ śāntiḥ</div>
+        <button class="meaning-toggle" onclick="toggleMeaning(12)">📖 Hide Meaning</button>
+        <div class="meaning-text" id="meaning-12" style="display:block;">Lead me from untruth to truth. Lead me from darkness to light. Lead me from death to immortality. Om Peace, Peace, Peace.</div>
+        <div class="shloka-actions">
+          <button class="play-btn play-tone-btn" onclick="playFreq(432)">🎵 Play 432Hz Tone</button>
+          <button class="play-btn chant-count-btn" onclick="toggleCounter(12)">📿 Japa Counter</button>
+        </div>
+        <div class="chant-counter-display" id="counter-12">
+          <span class="count-num" id="count-num-12">0</span>
+          <span class="count-label">of 108 chants</span>
+          <div class="mala-progress"><div class="mala-fill" id="mala-fill-12" style="width:0%"></div></div>
+          <div>
+            <button class="tap-btn" onclick="tapChant(12)">🙏 TAP TO CHANT</button>
+            <button class="reset-btn" onclick="resetChant(12)">Reset</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="shloka-card" data-deity="Vishnu">
+      <div class="shloka-card-header">
+        <h3>🪷 Sri Venkateswara Suprabhatam</h3>
+        <span class="deity-tag">Vishnu</span>
+      </div>
+      <div class="shloka-card-body">
+        <div class="sanskrit-text">कौसल्या सुप्रजा राम पूर्वा सन्ध्या प्रवर्तते ।<br/>उत्तिष्ठ नरशार्दूल कर्तव्यं दैवनिह्निकम् ॥<br/>उत्तिष्ठोत्तिष्ठ गोविन्द उत्तिष्ठ गरुडध्वज ।<br/>उत्तिष्ठ कमलाकान्त त्रैलोक्यं मङ्गलं कुरु ॥<br/>श्रियः कान्ताय कल्याणनिधये निधयेऽर्थिनाम् ।<br/>श्रीवेङ्कटनिवासाय श्रीनिवासाय मङ्गलम् ॥</div>
+        <div class="transliteration">Kausalyā suprajā Rāma pūrvā sandhyā pravartate<br/>Uttiṣṭha naraśārdūla kartavyaṃ daivamāhnikam<br/>Uttiṣṭhottiṣṭha Govinda uttiṣṭha Garuḍadhvaja<br/>Uttiṣṭha Kamalākānta trailokyaṃ maṅgalaṃ kuru<br/>Śriyaḥ kāntāya kalyāṇanidhaye nidhaye'rthinām<br/>Śrīveṅkaṭanivāsāya Śrīnivāsāya maṅgalam</div>
+        <button class="meaning-toggle" onclick="toggleMeaning(13)">📖 Hide Meaning</button>
+        <div class="meaning-text" id="meaning-13" style="display:block;">O Rama, blessed son of Kausalya! Auspicious dawn is breaking in the east; arise and perform the divine morning rites. Arise, O Govinda! Arise, O Lord of Garuda! Arise, O beloved Lord of Lakshmi, and grant auspicious grace unto all three worlds! Eternal Mangalam to Lord Venkateswara, the abode of Sri, the fountainhead of all auspiciousness and boundless bliss.</div>
+        <div class="shloka-actions">
+          <button class="play-btn play-tone-btn" onclick="playFreq(432)">🎵 Play 432Hz Tone</button>
+          <button class="play-btn chant-count-btn" onclick="toggleCounter(13)">📿 Japa Counter</button>
+        </div>
+        <div class="chant-counter-display" id="counter-13">
+          <span class="count-num" id="count-num-13">0</span>
+          <span class="count-label">of 108 chants</span>
+          <div class="mala-progress"><div class="mala-fill" id="mala-fill-13" style="width:0%"></div></div>
+          <div>
+            <button class="tap-btn" onclick="tapChant(13)">🙏 TAP TO CHANT</button>
+            <button class="reset-btn" onclick="resetChant(13)">Reset</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="shloka-card" data-deity="Ayyappa">
+      <div class="shloka-card-header">
+        <h3>🐅 Swamiye Saranam Ayyappa</h3>
+        <span class="deity-tag">Ayyappa</span>
+      </div>
+      <div class="shloka-card-body">
+        <div class="sanskrit-text">ॐ स्वामी शरणम् अय्यप्पा ।<br/>हरिवरासनम् विश्वमोहनम् हरिदधीश्वरम् आराध्यपादुकम् ।<br/>अरीविमर्दनम् नित्यनर्तनम् हरिवरासनम् शरणमस्तु ते ॥<br/>पल्लिकट्टु शबरिमलैक्कु कल्लुम् मुल्लुम् कालिर्कु मेत्तै ।<br/>स्वामिये अय्यप्पो ! अय्यप्पो स्वामिये !</div>
+        <div class="transliteration">Oṃ swāmiye śaraṇam ayyappā<br/>Harivarasanaṃ viśvamohanaṃ haridadhīśvaram ārādhyapādukam<br/>Arīvimardanaṃ nityanartanaṃ harivarasanaṃ śaraṇamastu te<br/>Pallikkaṭṭu śabarimalaikku kallum mullum kālirku mettai<br/>Swāmiye ayyappo! Ayyappo swāmiye!</div>
+        <button class="meaning-toggle" onclick="toggleMeaning(14)">📖 Hide Meaning</button>
+        <div class="meaning-text" id="meaning-14" style="display:block;">Swamiye Saranam Ayyappa! Repository of Hari's grace, enchanter of the universe, whose holy lotus feet are revered by all beings, eternal celestial dancer, protector of dharma. With the sacred Irumudi on our heads, climbing through stones and thorns which become soft like a mattress under our feet — Swamiye Saranam Ayyappa!</div>
+        <div class="shloka-actions">
+          <button class="play-btn play-tone-btn" onclick="playFreq(432)">🎵 Play 432Hz Tone</button>
+          <button class="play-btn chant-count-btn" onclick="toggleCounter(14)">📿 Japa Counter</button>
+        </div>
+        <div class="chant-counter-display" id="counter-14">
+          <span class="count-num" id="count-num-14">0</span>
+          <span class="count-label">of 108 chants</span>
+          <div class="mala-progress"><div class="mala-fill" id="mala-fill-14" style="width:0%"></div></div>
+          <div>
+            <button class="tap-btn" onclick="tapChant(14)">🙏 TAP TO CHANT</button>
+            <button class="reset-btn" onclick="resetChant(14)">Reset</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="shloka-card" data-deity="Devi">
+      <div class="shloka-card-header">
+        <h3>🪔 Shubh Deepavali • Maha Lakshmi &amp; Ganesha Deepotsav</h3>
+        <span class="deity-tag">Devi</span>
+      </div>
+      <div class="shloka-card-body">
+        <div class="sanskrit-text">ॐ श्रीं ह्रीं क्लीं महालक्ष्म्यै नमः ।<br/>दीपज्योतिः परब्रह्म दीपज्योतिर्जनार्दनः ।<br/>दीपो हरतु मे पापं दीपज्योतिर्नमोऽस्तु ते ॥<br/>असतो मा सद्गमय तमसो मा ज्योतिर्गमय । मृत्योर्माऽमृतं गमय ॥<br/>शुभ दीपावली !</div>
+        <div class="transliteration">Oṃ śrīṃ hrīṃ klīṃ mahālakṣmyai namaḥ<br/>Dīpajyotiḥ parabrahma dīpajyotirjanārdanaḥ<br/>Dīpo haratu me pāpaṃ dīpajyotirnamo'stu te<br/>Asato mā sadgamaya tamaso mā jyotirgamaya<br/>Mṛtyormā'mṛtaṃ gamaya<br/>Śubha dīpāvalī!</div>
+        <button class="meaning-toggle" onclick="toggleMeaning(15)">📖 Hide Meaning</button>
+        <div class="meaning-text" id="meaning-15" style="display:block;">Salutations to the Supreme Goddess Maha Lakshmi! The flame of the sacred lamp is the Supreme Brahman, the dispeller of all darkness and sin. Lead us from falsehood to truth, from spiritual darkness to eternal divine light, and from mortality to immortality. Wishing you a blessed, radiant and prosperous Deepavali!</div>
+        <div class="shloka-actions">
+          <button class="play-btn play-tone-btn" onclick="playFreq(528)">🎵 Play 528Hz Tone</button>
+          <button class="play-btn chant-count-btn" onclick="toggleCounter(15)">📿 Japa Counter</button>
+        </div>
+        <div class="chant-counter-display" id="counter-15">
+          <span class="count-num" id="count-num-15">0</span>
+          <span class="count-label">of 108 chants</span>
+          <div class="mala-progress"><div class="mala-fill" id="mala-fill-15" style="width:0%"></div></div>
+          <div>
+            <button class="tap-btn" onclick="tapChant(15)">🙏 TAP TO CHANT</button>
+            <button class="reset-btn" onclick="resetChant(15)">Reset</button>
+          </div>
+        </div>
+      </div>
+    </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EDITORIAL GUIDE: VEDIC MANTRA SADHANA & 108 JAPA ===== -->
+<section style="background:#FFF8EB; padding:4rem 1.5rem; border-top:1px solid rgba(212,160,23,0.3);">
+  <div class="section-inner" style="max-width:920px; margin:0 auto; line-height:1.85; color:var(--text-dark); font-size:1.02rem;">
+    <p class="section-label" style="color:var(--saffron);">Traditional Pronunciation &amp; Discipline</p>
+    <h2 class="section-title" style="color:var(--deep-red); margin-bottom:1.2rem;">How Vedic Mantras &amp; 108-Bead Japa Work</h2>
+    <p>
+      In Sanskrit epistemology (<em>Shabda Shastra</em>), a <strong>Mantra</strong> is defined classically by the root derivation <em>"Mananaat traayate iti mantrah"</em>—that which liberates and steadies the mind through attentive reflection. Classical Vedic mantras such as the <strong>Gayatri Mantra</strong> (<em>Rigveda 3.62.10</em>) and the <strong>Maha Mrityunjaya Mantra</strong> (<em>Rigveda 7.59.12</em>) follow strict prosodic meters (<em>Chandas</em>) like the 24-syllable Gayatri and the 32-syllable Anushtubh, while Puranic and Agamic stotras such as <em>Shiva Panchakshara</em> and <em>Ganesha Pancharatnam</em> blend melody with focused philosophical devotion.
+    </p>
+    <h3 style="font-family:'Playfair Display',Georgia,serif; color:var(--deep-red); margin:1.8rem 0 0.7rem; font-size:1.4rem;">Why 108 Repetitions Constitute One Full Mala</h3>
+    <p>
+      Sacred numerology across Indian astronomy, yoga, and temple architecture converges on the number <strong>108</strong>: classical Jyotisha divides the ecliptic into <strong>27 Nakshatras</strong> of <strong>4 Padas</strong> (quarters) each (27 × 4 = 108), matching the 9 planets across 12 zodiac rashis (9 × 12 = 108). Using the interactive Japa counter above mirrors the rhythm of a traditional Rudraksha or Tulsi <em>japamala</em>, cultivating patience without haste.
+    </p>
+    <h3 style="font-family:'Playfair Display',Georgia,serif; color:var(--deep-red); margin:1.8rem 0 0.7rem; font-size:1.4rem;">Three Authentic Guidelines for Daily Recitation</h3>
+    <ul style="margin:0.8rem 0 1.4rem 1.4rem;">
+      <li><strong>Clear Enunciation (Uchcharana):</strong> Speak Sanskrit syllables slowly with clean distinction between aspirated consonants (<em>bh</em>, <em>dh</em>, <em>gh</em>) and short versus long vowels. Reading the meaning first turns mechanical repetition into active mindfulness.</li>
+      <li><strong>Three Modes of Japa:</strong> Texts describe <em>Vachika</em> (aloud for beginners to focus awareness), <em>Upamshu</em> (soft whisper barely moving the lips), and <em>Manasika</em> (silent mental contemplation, held to be tenfold steadier when the mind matures).</li>
+      <li><strong>Favorable Timing:</strong> Dawn <em>Brahma Muhurta</em> or quiet evening twilight transitions offer minimal external distraction. Check live local timings anytime via the <a href="panchang-calendar.html" style="color:var(--saffron); font-weight:700;">Vedic Panchang Calendar</a>.</li>
+    </ul>
   </div>
 </section>
 
