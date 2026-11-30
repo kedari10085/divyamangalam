@@ -174,8 +174,11 @@ def interactive_oauth(port: int = 8080, open_browser: bool = True, print_url_onl
 
     if open_browser:
         try:
-            import webbrowser
-            webbrowser.open(auth_url)
+            if sys.platform == "win32":
+                os.startfile(auth_url)
+            else:
+                import webbrowser
+                webbrowser.open(auth_url)
         except Exception:
             pass
 
@@ -202,7 +205,7 @@ def interactive_oauth(port: int = 8080, open_browser: bool = True, print_url_onl
     return creds
 
 
-def verify_youtube_channel(creds):
+def verify_youtube_channel(creds, allow_any_channel: bool = False):
     from googleapiclient.discovery import build
 
     youtube = build("youtube", "v3", credentials=creds)
@@ -218,6 +221,13 @@ def verify_youtube_channel(creds):
     subs = ch.get("statistics", {}).get("subscriberCount", "?")
     vids = ch.get("statistics", {}).get("videoCount", "?")
     print(f"📺 Connected Channel: {title} ({custom_url}) | ID: {ch_id} | Subs: {subs} | Videos: {vids}", flush=True)
+    if not allow_any_channel and "divyamangalam" not in f"{title} {custom_url}".lower():
+        print(
+            f"❌ Connected channel '{title}' ({custom_url}) is NOT Divya Mangalam (@DivyamangalamInfo). "
+            "Re-run and select the Divya Mangalam / @DivyamangalamInfo brand channel (or pass --any-channel to override).",
+            flush=True,
+        )
+        return False
     return {"title": title, "id": ch_id, "customUrl": custom_url}
 
 
@@ -380,6 +390,7 @@ def main():
     parser.add_argument("--publish-only", action="store_true")
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--print-url-only", action="store_true")
+    parser.add_argument("--any-channel", action="store_true")
     args = parser.parse_args()
 
     if args.print_url_only:
@@ -393,7 +404,10 @@ def main():
             sys.exit(1)
         creds = interactive_oauth(port=args.port, open_browser=not args.no_browser)
 
-    verify_youtube_channel(creds)
+    ch_info = verify_youtube_channel(creds, allow_any_channel=args.any_channel)
+    if ch_info is False:
+        print("❌ Wrong channel authorized — re-run with --force-reauth and pick @DivyamangalamInfo.", flush=True)
+        sys.exit(1)
     sync_github_secret()
 
     if args.auth_only:
