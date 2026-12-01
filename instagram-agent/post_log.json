@@ -1,49 +1,65 @@
-{
-  "date": "2026-12-01",
-  "type": "puran",
-  "isCustom": false,
-  "imageUrl": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/puran_darshan.jpg",
-  "videoUrl": "",
-  "caption": "📜 Divya Mangalam — 18 Maha Puranas & Sacred Upasanas\n✦ ─────────────── ✦\n✨ “Immerse yourself in the timeless ocean of Vedic wisdom, divine stories, and sacred Upasanas.”\n\nCompiled by Bhagavan Veda Vyasa, the 18 Maha Puranas contain over 400,000 verses revealing cosmic creation, eternal dharma, deep spiritual truths, and practical guidance for life:\n\n🔱 THE THREE CLASSIFICATIONS (TRIMURTI UPASANAS):\n• 🌺 Satvik Puranas (Lord Vishnu Upasana):\n  Vishnu Purana, Bhagavata Purana, Naradiya, Garuda, Padma & Varaha Purana.\n  Focus: Preservation, selfless devotion (Bhakti), righteousness, and eternal peace.\n\n• 🕉️ Tamas/Nivritti Puranas (Lord Shiva Upasana):\n  Shiva Purana, Linga Purana, Skanda, Agni, Matsya & Kurma Purana.\n  Focus: Dissolution of ego, ascetic meditation, temple consecration, and spiritual liberation (Moksha).\n\n• 🔱 Rajas/Srishti Puranas (Lord Brahma / Shakti Upasana):\n  Brahma Purana, Brahmanda, Brahma Vaivarta, Markandeya, Bhavishya & Vamana Purana.\n  Focus: Cosmic architecture, genealogy of sages, Durga Saptashati & sacred rituals.\n\n✦ ─────────────── ✦\n📖 Explore the Sacred Portal:\nRead authentic summaries, chapters, and sacred mantras across the 18 Puranas & complete Mahabharata online:\n🔗 https://divyamangalam.com/puran.html\n🔗 https://divyamangalam.com/mahabharata.html\nInstagram: @divyamangalam.info\n\n#MahaPuranas #VedicWisdom #SanatanaDharma #ShivaPurana #BhagavataPurana #VishnuPurana #SkandaPurana #Upasana #VedaVyasa #DivyaMangalam #SacredTexts #HinduScriptures",
-  "panchang": {
+[
+  {
     "date": "2026-12-01",
-    "dayName": "Mangalavara (Tuesday)",
-    "tithi": "Ashtami (Krishna Paksha)",
-    "nakshatra": "Magha (Pada 4)",
-    "yoga": "Vaidhriti",
-    "moonRashi": "Simha (Leo)",
-    "moonRashiIdx": 4,
-    "rahuKaal": "2:49 PM – 4:14 PM",
-    "yamagandam": "9:08 AM – 10:33 AM",
-    "gulikaKalam": "11:58 AM – 1:24 PM",
-    "abhijit": "11:36 AM – 12:21 PM",
-    "brahmaMuhurta": "4:42 AM – 5:30 AM",
-    "source": "divyamangalam.com_live",
-    "city": "nellore",
-    "vijayaMuhurta": "1:52 PM – 2:37 PM",
-    "godhuliMuhurta": "5:15 PM – 6:03 PM",
-    "amritKaal": "10:33 AM – 11:58 AM (Amrit Choghadiya)",
-    "sunrise": "6:18 AM",
-    "sunset": "5:39 PM",
-    "speciality": {
-      "title": "Kalashtami — Bhairava & Shakti Protection",
-      "detail": "Star Nature: Fierce & Aggressive Stars",
-      "list": [
-        "Kalashtami — Bhairava & Shakti Protection"
-      ]
+    "type": "puran",
+    "isCustom": false,
+    "imageUrl": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/puran_darshan.jpg",
+    "videoUrl": "",
+    "caption": "📜 Divya Mangalam — 18 Maha Puranas & Sacred Upasanas\n✦ ─────────────── ✦\n✨ “Immerse yourself in the timeless ocean of Vedic wisdom, divine stories, and sacred Upasanas.”\n\nCompiled by Bhagavan Veda Vyasa, the 18 Maha Puranas contain over 400,000 verses revealing cosmic creation, eternal dharma, deep spiritual truths, and practical guidance for life:\n\n🔱 THE THREE CLASSIFICATIONS (TRIMURTI UPASANAS):\n• 🌺 Satvik Puranas (Lord Vishnu Upasana):\n  Vishnu Purana, Bhagavata Purana, Naradiya, Garuda, Padma & Varaha Purana.\n  Focus: Preservation, selfless devotion (Bhakti), righteousness, and eternal peace.\n\n• 🕉️ Tamas/Nivritti Puranas (Lord Shiva Upasana):\n  Shiva Purana, Linga Purana, Skanda, Agni, Matsya & Kurma Purana.\n  Focus: Dissolution of ego, ascetic meditation, temple consecration, and spiritual liberation (Moksha).\n\n• 🔱 Rajas/Srishti Puranas (Lord Brahma / Shakti Upasana):\n  Brahma Purana, Brahmanda, Brahma Vaivarta, Markandeya, Bhavishya & Vamana Purana.\n  Focus: Cosmic architecture, genealogy of sages, Durga Saptashati & sacred rituals.\n\n✦ ─────────────── ✦\n📖 Explore the Sacred Portal:\nRead authentic summaries, chapters, and sacred mantras across the 18 Puranas & complete Mahabharata online:\n🔗 https://divyamangalam.com/puran.html\n🔗 https://divyamangalam.com/mahabharata.html\nInstagram: @divyamangalam.info\n\n#MahaPuranas #VedicWisdom #SanatanaDharma #ShivaPurana #BhagavataPurana #VishnuPurana #SkandaPurana #Upasana #VedaVyasa #DivyaMangalam #SacredTexts #HinduScriptures",
+    "panchang": {
+      "date": "2026-12-01",
+      "dayName": "Mangalavara (Tuesday)",
+      "tithi": "Ashtami (Krishna Paksha)",
+      "nakshatra": "Magha (Pada 4)",
+      "yoga": "Vaidhriti",
+      "moonRashi": "Simha (Leo)",
+      "moonRashiIdx": 4,
+      "rahuKaal": "2:49 PM – 4:14 PM",
+      "yamagandam": "9:08 AM – 10:33 AM",
+      "gulikaKalam": "11:58 AM – 1:24 PM",
+      "abhijit": "11:36 AM – 12:21 PM",
+      "brahmaMuhurta": "4:42 AM – 5:30 AM",
+      "source": "divyamangalam.com_live",
+      "city": "nellore",
+      "vijayaMuhurta": "1:52 PM – 2:37 PM",
+      "godhuliMuhurta": "5:15 PM – 6:03 PM",
+      "amritKaal": "10:33 AM – 11:58 AM (Amrit Choghadiya)",
+      "sunrise": "6:18 AM",
+      "sunset": "5:39 PM",
+      "speciality": {
+        "title": "Kalashtami — Bhairava & Shakti Protection",
+        "detail": "Star Nature: Fierce & Aggressive Stars",
+        "list": [
+          "Kalashtami — Bhairava & Shakti Protection"
+        ]
+      },
+      "investment": {
+        "verdict": "Routine Only (Fierce & Aggressive Stars)",
+        "best_window": "Amrit (10:33 AM – 11:58 AM), Shubh (1:23 PM – 2:49 PM) | Abhijit: 11:36 AM – 12:21 PM",
+        "best_choghadiya": "Amrit (10:33 AM – 11:58 AM), Shubh (1:23 PM – 2:49 PM)",
+        "vijaya_muhurta": "1:52 PM – 2:37 PM",
+        "gold_rating": "Avoid (25/100)",
+        "property_rating": "Avoid (10/100)",
+        "business_rating": "Avoid (10/100)",
+        "card_line_1": "Gold: Avoid | Property: Avoid | Deals: Avoid",
+        "card_line_2": "Best Invest Window: Amrit (10:33 AM – 11:58 AM)",
+        "audio_advice": "For financial decisions and investments today: Gold purchase is rated Avoid, Property is Avoid, and Business deals are Avoid. The cleanest daytime investment windows are Amrit Choghadiya from 10:33 AM – 11:58 AM, and Abhijit Muhurta from 11:36 AM – 12:21 PM. Strictly avoid major financial commitments during Rahu Kaal from 2:49 PM – 4:14 PM."
+      }
     },
-    "investment": {
-      "verdict": "Routine Only (Fierce & Aggressive Stars)",
-      "best_window": "Amrit (10:33 AM – 11:58 AM), Shubh (1:23 PM – 2:49 PM) | Abhijit: 11:36 AM – 12:21 PM",
-      "best_choghadiya": "Amrit (10:33 AM – 11:58 AM), Shubh (1:23 PM – 2:49 PM)",
-      "vijaya_muhurta": "1:52 PM – 2:37 PM",
-      "gold_rating": "Avoid (25/100)",
-      "property_rating": "Avoid (10/100)",
-      "business_rating": "Avoid (10/100)",
-      "card_line_1": "Gold: Avoid | Property: Avoid | Deals: Avoid",
-      "card_line_2": "Best Invest Window: Amrit (10:33 AM – 11:58 AM)",
-      "audio_advice": "For financial decisions and investments today: Gold purchase is rated Avoid, Property is Avoid, and Business deals are Avoid. The cleanest daytime investment windows are Amrit Choghadiya from 10:33 AM – 11:58 AM, and Abhijit Muhurta from 11:36 AM – 12:21 PM. Strictly avoid major financial commitments during Rahu Kaal from 2:49 PM – 4:14 PM."
-    }
+    "timestamp": "2026-12-01T17:41:20.299Z"
   },
-  "timestamp": "2026-12-01T17:41:20.299Z"
-}
+  {
+    "id": "17920382043520847",
+    "type": "universal_reel",
+    "timestamp": "2026-12-01T18:25:46.725Z",
+    "permalink": "https://www.instagram.com/reel/DganhADhFOH/",
+    "video_url": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_hanuman_motion_shorts.mp4"
+  },
+  {
+    "id": "17875320201646353",
+    "type": "universal_reel",
+    "timestamp": "2026-12-01T18:27:32.893Z",
+    "permalink": "https://www.instagram.com/reel/DganwegirDM/",
+    "video_url": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/subh_muhurat_hanuman_2026-12-01.mp4"
+  }
+]
