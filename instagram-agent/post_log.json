@@ -1,63 +1,49 @@
-[
-  {
+{
+  "date": "2026-12-01",
+  "type": "puran",
+  "isCustom": false,
+  "imageUrl": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/puran_darshan.jpg",
+  "videoUrl": "",
+  "caption": "📜 Divya Mangalam — 18 Maha Puranas & Sacred Upasanas\n✦ ─────────────── ✦\n✨ “Immerse yourself in the timeless ocean of Vedic wisdom, divine stories, and sacred Upasanas.”\n\nCompiled by Bhagavan Veda Vyasa, the 18 Maha Puranas contain over 400,000 verses revealing cosmic creation, eternal dharma, deep spiritual truths, and practical guidance for life:\n\n🔱 THE THREE CLASSIFICATIONS (TRIMURTI UPASANAS):\n• 🌺 Satvik Puranas (Lord Vishnu Upasana):\n  Vishnu Purana, Bhagavata Purana, Naradiya, Garuda, Padma & Varaha Purana.\n  Focus: Preservation, selfless devotion (Bhakti), righteousness, and eternal peace.\n\n• 🕉️ Tamas/Nivritti Puranas (Lord Shiva Upasana):\n  Shiva Purana, Linga Purana, Skanda, Agni, Matsya & Kurma Purana.\n  Focus: Dissolution of ego, ascetic meditation, temple consecration, and spiritual liberation (Moksha).\n\n• 🔱 Rajas/Srishti Puranas (Lord Brahma / Shakti Upasana):\n  Brahma Purana, Brahmanda, Brahma Vaivarta, Markandeya, Bhavishya & Vamana Purana.\n  Focus: Cosmic architecture, genealogy of sages, Durga Saptashati & sacred rituals.\n\n✦ ─────────────── ✦\n📖 Explore the Sacred Portal:\nRead authentic summaries, chapters, and sacred mantras across the 18 Puranas & complete Mahabharata online:\n🔗 https://divyamangalam.com/puran.html\n🔗 https://divyamangalam.com/mahabharata.html\nInstagram: @divyamangalam.info\n\n#MahaPuranas #VedicWisdom #SanatanaDharma #ShivaPurana #BhagavataPurana #VishnuPurana #SkandaPurana #Upasana #VedaVyasa #DivyaMangalam #SacredTexts #HinduScriptures",
+  "panchang": {
     "date": "2026-12-01",
-    "type": "rashi",
-    "isCustom": false,
-    "imageUrl": "https://image.pollinations.ai/prompt/Vedic%20astrological%20golden%20celestial%20wheel%2C%2012%20illuminated%20golden%20rashi%20zodiac%20constellations%20glowing%20in%20cosmic%20indigo%20sky%2C%20ancient%20Sanskrit%20glyphs%2C%20sacred%20mandala%2C%20radiant%20starlight%2C%208k%20devotional%20masterpiece?width=1080&height=1080&nologo=true&model=flux",
-    "videoUrl": "",
-    "caption": "🌟 Divya Mangalam — Daily Rashi & Nakshatra Forecast\n✦ ─────────────── ✦\n📅 2026-12-01 • Mangalavara (Tuesday)\n🌙 Transit Moon: Simha (Leo) • ⭐ Nakshatra: Magha (Pada 4)\n\n⭐ HIGHLY BENEFITTED RASHIS TODAY (Chandrabalam Shubha):\nThese signs enjoy favorable lunar alignment today for career progress, financial decisions, and peaceful relationships:\n• ♉ Vrishabha (Taurus) — Family peace, comfort & vehicle happiness\n• ♍ Kanya (Virgo) — Meditation, restful sleep & spiritual growth\n• ♎ Tula (Libra) — High gains, networking & success\n• ♏ Vrischika (Scorpio) — Career leadership & milestone progress\n• ♐ Dhanu (Sagittarius) — Good fortune, spiritual joy & luck\n• ♑ Makara (Capricorn) — Research, mental depth & unexpected solutions\n• ♓ Meena (Pisces) — Victory over obstacles & renewed vitality\n\n⚠️ RASHIS TO PRACTICE MINDFULNESS & PATIENCE:\nSigns advised to pause on hasty financial speculation and avoid arguments today:\n• ♈ Mesha (Aries), ♊ Mithuna (Gemini), ♋ Karka (Cancer), ♌ Simha (Leo), ♒ Kumbha (Aquarius)\n💡 Sacred Remedy: Chant “ॐ नमः शिवाय” or light a ghee lamp at sunset for mental tranquility.\n\n✦ ─────────────── ✦\n🎨 TODAY'S COSMIC VIBRATIONS (Lord Mangala (Mars) / Hanuman):\n• 🎨 Lucky Colors: Bright Vermilion Red, Crimson, Coral\n• 🔢 Lucky Numbers: 9, 18, 27\n• 🧭 Auspicious Direction: South (Dakshina)\n\n✦ ─────────────── ✦\n🔮 Check your complete birth chart, Mangal Dosha & Sade Sati free:\n🔗 https://divyamangalam.com/dosha-check.html\nInstagram: @divyamangalam.info\n\n#RashiBhavishya #DailyHoroscope #VedicAstrology #Jyotish #ZodiacForecast #Chandrabalam #Nakshatra #DivyaMangalam #AstrologyToday #Horoscope2026 #SpiritualGuidance",
-    "panchang": {
-      "date": "2026-12-01",
-      "dayName": "Mangalavara (Tuesday)",
-      "tithi": "Ashtami (Krishna Paksha)",
-      "nakshatra": "Magha (Pada 4)",
-      "yoga": "Vaidhriti",
-      "moonRashi": "Simha (Leo)",
-      "moonRashiIdx": 4,
-      "rahuKaal": "2:51 PM – 4:17 PM",
-      "yamagandam": "9:10 AM – 10:35 AM",
-      "gulikaKalam": "12:00 PM – 1:26 PM",
-      "abhijit": "11:38 AM – 12:23 PM",
-      "brahmaMuhurta": "4:43 AM – 5:31 AM",
-      "source": "divyamangalam.com_live",
-      "vijayaMuhurta": "1:54 PM – 2:40 PM",
-      "amritKaal": "10:35 AM – 12:01 PM (Amrit Choghadiya)",
-      "sunrise": "6:19 AM",
-      "sunset": "5:42 PM",
-      "speciality": {
-        "title": "Kalashtami — Bhairava & Shakti Protection",
-        "detail": "Star Nature: Fierce & Aggressive Stars",
-        "list": [
-          "Kalashtami — Bhairava & Shakti Protection"
-        ]
-      },
-      "investment": {
-        "verdict": "Routine Only (Fierce & Aggressive Stars)",
-        "best_window": "Amrit (10:35 AM – 12:01 PM), Shubh (1:26 PM – 2:51 PM) | Abhijit: 11:38 AM – 12:23 PM",
-        "best_choghadiya": "Amrit (10:35 AM – 12:01 PM), Shubh (1:26 PM – 2:51 PM)",
-        "vijaya_muhurta": "1:54 PM – 2:40 PM",
-        "gold_rating": "Avoid (25/100)",
-        "property_rating": "Avoid (10/100)",
-        "business_rating": "Avoid (10/100)",
-        "card_line_1": "Gold: Avoid | Property: Avoid | Deals: Avoid",
-        "card_line_2": "Best Invest Window: Amrit (10:35 AM – 12:01 PM)",
-        "audio_advice": "For financial decisions and investments today: Gold purchase is rated Avoid, Property is Avoid, and Business deals are Avoid. The cleanest daytime investment windows are Amrit Choghadiya from 10:35 AM – 12:01 PM, and Abhijit Muhurta from 11:38 AM – 12:23 PM. Strictly avoid major financial commitments during Rahu Kaal from 2:51 PM – 4:17 PM."
-      }
+    "dayName": "Mangalavara (Tuesday)",
+    "tithi": "Ashtami (Krishna Paksha)",
+    "nakshatra": "Magha (Pada 4)",
+    "yoga": "Vaidhriti",
+    "moonRashi": "Simha (Leo)",
+    "moonRashiIdx": 4,
+    "rahuKaal": "2:49 PM – 4:14 PM",
+    "yamagandam": "9:08 AM – 10:33 AM",
+    "gulikaKalam": "11:58 AM – 1:24 PM",
+    "abhijit": "11:36 AM – 12:21 PM",
+    "brahmaMuhurta": "4:42 AM – 5:30 AM",
+    "source": "divyamangalam.com_live",
+    "city": "nellore",
+    "vijayaMuhurta": "1:52 PM – 2:37 PM",
+    "godhuliMuhurta": "5:15 PM – 6:03 PM",
+    "amritKaal": "10:33 AM – 11:58 AM (Amrit Choghadiya)",
+    "sunrise": "6:18 AM",
+    "sunset": "5:39 PM",
+    "speciality": {
+      "title": "Kalashtami — Bhairava & Shakti Protection",
+      "detail": "Star Nature: Fierce & Aggressive Stars",
+      "list": [
+        "Kalashtami — Bhairava & Shakti Protection"
+      ]
     },
-    "timestamp": "2026-12-01T06:18:12.916Z"
+    "investment": {
+      "verdict": "Routine Only (Fierce & Aggressive Stars)",
+      "best_window": "Amrit (10:33 AM – 11:58 AM), Shubh (1:23 PM – 2:49 PM) | Abhijit: 11:36 AM – 12:21 PM",
+      "best_choghadiya": "Amrit (10:33 AM – 11:58 AM), Shubh (1:23 PM – 2:49 PM)",
+      "vijaya_muhurta": "1:52 PM – 2:37 PM",
+      "gold_rating": "Avoid (25/100)",
+      "property_rating": "Avoid (10/100)",
+      "business_rating": "Avoid (10/100)",
+      "card_line_1": "Gold: Avoid | Property: Avoid | Deals: Avoid",
+      "card_line_2": "Best Invest Window: Amrit (10:33 AM – 11:58 AM)",
+      "audio_advice": "For financial decisions and investments today: Gold purchase is rated Avoid, Property is Avoid, and Business deals are Avoid. The cleanest daytime investment windows are Amrit Choghadiya from 10:33 AM – 11:58 AM, and Abhijit Muhurta from 11:36 AM – 12:21 PM. Strictly avoid major financial commitments during Rahu Kaal from 2:49 PM – 4:14 PM."
+    }
   },
-  {
-    "id": "18115288436247086",
-    "type": "universal_reel",
-    "timestamp": "2026-12-01T06:40:38.767Z",
-    "permalink": "https://www.instagram.com/reel/DgZW3oqsuif/",
-    "video_url": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/subh_muhurat_hanuman_2026-12-01.mp4"
-  },
-  {
-    "id": "18201404581400515",
-    "type": "universal_reel",
-    "timestamp": "2026-12-01T09:27:49.342Z",
-    "permalink": "https://www.instagram.com/reel/DgZp2YJBcVd/",
-    "video_url": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/brahmamokkate_annamayya_instagram_reel.mp4"
-  }
-]
+  "timestamp": "2026-12-01T17:41:20.299Z"
+}
