@@ -89,12 +89,12 @@ async function publishReel({ videoUrl, caption, coverUrl = null }) {
 
   // Step 2: Poll status
   let attempts = 0;
-  while (attempts < 35) {
+  while (attempts < 60) {
     await new Promise(r => setTimeout(r, 6000));
     attempts++;
-    const statusUrl = `https://graph.instagram.com/v20.0/${containerId}?fields=status_code&access_token=${token}`;
+    const statusUrl = `https://graph.instagram.com/v20.0/${containerId}?fields=status_code,status&access_token=${token}`;
     const statusRes = await req(statusUrl);
-    console.log(`[Poll ${attempts}/35] Status: ${statusRes.status_code || JSON.stringify(statusRes)}`);
+    console.log(`[Poll ${attempts}/60] Status: ${statusRes.status_code || JSON.stringify(statusRes)}`);
 
     if (statusRes.status_code === 'FINISHED') {
       console.log('3. Publishing container to feed...');
