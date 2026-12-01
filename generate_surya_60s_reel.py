@@ -140,6 +140,15 @@ def render_surya_60s_reel(target_date=None, output_mp4="images/surya_60s_reel.mp
         create_432hz_drone(temp_drone, duration=duration)
         temp_audio = temp_drone
 
+    try:
+        import fetch_live_panchang
+        _ist_d = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)).date()
+        _live = fetch_live_panchang.get_live_muhurat_data(_ist_d) or {}
+    except Exception:
+        _live = {}
+    _abhijit_str = _live.get("abhijit", "See divyamangalam.com")
+    _rahu_str = _live.get("rahu_kaal", "See divyamangalam.com")
+
     # 4. Load Base Image of Lord Surya
     surya_img_path = "images/surya_bhagavan.jpg"
     if os.path.exists(surya_img_path):
@@ -307,12 +316,12 @@ def render_surya_60s_reel(target_date=None, output_mp4="images/surya_60s_reel.mp
             draw.text((95, CARD_Y + 35), "TODAY'S 24-HOUR VEDIC TIMINGS", fill='#FFD700', font=f_card_title)
             # Abhijit Row
             draw.rounded_rectangle([(95, CARD_Y + 85), (W - 95, CARD_Y + 180)], radius=14, fill='#0B241A', outline='#10B981', width=2)
-            draw.text((120, CARD_Y + 100), "☀️ ABHIJIT MUHURTA (Midday Victory): 11:45 AM – 12:35 PM", fill='#34D399', font=f_body)
+            draw.text((120, CARD_Y + 100), f"☀️ ABHIJIT MUHURTA (Midday Victory): {_abhijit_str}", fill='#34D399', font=f_body)
             draw.text((120, CARD_Y + 138), "Supreme for business deals, investments & commencing new tasks.", fill='#A7F3D0', font=f_body)
 
             # Rahu Kaal Row
             draw.rounded_rectangle([(95, CARD_Y + 205), (W - 95, CARD_Y + 300)], radius=14, fill='#2B0E14', outline='#EF4444', width=2)
-            draw.text((120, CARD_Y + 220), "🚫 RAHU KAAL (Strictly Avoid): 04:30 PM – 06:00 PM", fill='#F87171', font=f_body)
+            draw.text((120, CARD_Y + 220), f"🚫 RAHU KAAL (Strictly Avoid): {_rahu_str}", fill='#F87171', font=f_body)
             draw.text((120, CARD_Y + 258), "Avoid signing agreements, financial risks, or starting travels.", fill='#FCA5A5', font=f_body)
 
         else:

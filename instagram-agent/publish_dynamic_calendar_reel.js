@@ -80,10 +80,10 @@ function buildDynamicCaption(targetDateStr) {
     }
   } catch (e) {}
 
-  if (!livePanchang || !livePanchang.investment || !livePanchang.speciality) {
+  if (!livePanchang || livePanchang.city !== 'nellore' || !livePanchang.investment || !livePanchang.speciality) {
     try {
       const bridge = path.join(__dirname, '../scripts/fetch_divyamangalam_panchang.js');
-      const raw = execFileSync('node', [bridge, targetDateStr, 'tirupati'], { encoding: 'utf8', timeout: 15000 });
+      const raw = execFileSync('node', [bridge, targetDateStr, 'nellore'], { encoding: 'utf8', timeout: 15000 });
       const siteData = JSON.parse(raw);
       livePanchang = { ...(livePanchang || {}), ...siteData };
       if (siteData.tithi_live) livePanchang.tithi = siteData.tithi_live;
@@ -92,13 +92,13 @@ function buildDynamicCaption(targetDateStr) {
     } catch (e) {}
   }
 
-  const abhijit = livePanchang?.abhijit || '11:38 AM – 12:23 PM';
-  const brahma = livePanchang?.brahma_muhurta || '04:43 AM – 05:31 AM';
-  const vijaya = livePanchang?.vijaya_muhurta || '01:54 PM – 02:40 PM';
-  const amrit = livePanchang?.amrit_kaal || '10:35 AM – 12:00 PM';
+  const abhijit = livePanchang?.abhijit || 'Check divyamangalam.com';
+  const brahma = livePanchang?.brahma_muhurta || 'Check divyamangalam.com';
+  const vijaya = livePanchang?.vijaya_muhurta || 'Check divyamangalam.com';
+  const amrit = livePanchang?.amrit_kaal || 'Check divyamangalam.com';
   const rahu = livePanchang?.rahu_kaal || cfg.rahu;
   const yama = livePanchang?.yamagandam || cfg.yama;
-  const gulika = livePanchang?.gulika || '01:26 PM – 02:51 PM';
+  const gulika = livePanchang?.gulika || 'Check divyamangalam.com';
   const sr = livePanchang?.sunrise ? ` | 🌅 Sunrise: ${livePanchang.sunrise} | 🌇 Sunset: ${livePanchang.sunset}` : '';
   const tithi = livePanchang?.tithi ? `\n📜 Tithi: ${livePanchang.tithi}` : '';
   const nakshatra = livePanchang?.nakshatra ? `\n⭐ Nakshatra: ${livePanchang.nakshatra}` : '';

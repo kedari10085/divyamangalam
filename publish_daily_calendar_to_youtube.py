@@ -49,17 +49,21 @@ def build_daily_calendar_metadata(panchang_path: str, meta_path: str) -> dict:
         f"✨ Day Speciality: {speciality}\n"
         f"🙏 Presiding Deity: {deity_name}\n\n"
         f"📅 LIVE PANCHANG TIMINGS (divyamangalam.com):\n"
+        f"• Sunrise: {p.get('sunrise', 'See site')} | Sunset: {p.get('sunset', 'See site')}\n"
         f"• Tithi: {p.get('tithi', 'Today')}\n"
         f"• Nakshatra: {p.get('nakshatra', 'Today')}\n"
         f"• Yoga: {p.get('yoga', 'Auspicious')}\n"
         f"• Brahma Muhurta: {p.get('brahma_muhurta', 'Early Morning')}\n"
         f"• Abhijit Muhurta: {p.get('abhijit', 'Noon')}\n"
-        f"• Rahu Kaal (Avoid): {p.get('rahu_kaal', 'Check App')}\n\n"
+        f"• Vijaya Muhurta: {p.get('vijaya_muhurta', 'Afternoon')}\n"
+        f"• Rahu Kaal (Avoid): {p.get('rahu_kaal', 'Check App')}\n"
+        f"• Yamagandam (Avoid): {p.get('yamagandam', 'Check App')}\n"
+        f"• Gulika Kalam: {p.get('gulika', 'Check App')}\n\n"
         f"💰 DAILY INVESTMENT & AUSPICIOUS TIMINGS:\n"
         f"• Best Window: {best_invest}\n"
         f"• Guidance: {invest_verdict}\n\n"
         f"🌐 Live Clock, Full Panchang & Free Kundli: https://divyamangalam.com\n"
-        f"📲 Instagram: @divyamangalam.info\n\n"
+        f"📲 Instagram: @divyamangalam.info • YouTube: @divyamangalaminfo\n\n"
         f"#Shorts #VedicCalendar #DailyPanchang #ShubhMuhurat #BestTimeToInvest "
         f"#HinduCalendar #DivyaMangalam #SanatanaDharma"
     )
@@ -95,7 +99,8 @@ def main():
     if not needs_regen and os.path.exists(panchang_path):
         try:
             with open(panchang_path, "r", encoding="utf-8") as f:
-                if json.load(f).get("date_str") != today:
+                loaded_p = json.load(f)
+                if loaded_p.get("date_str") != today or loaded_p.get("city") != "nellore":
                     needs_regen = True
         except Exception:
             needs_regen = True

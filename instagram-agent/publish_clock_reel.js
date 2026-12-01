@@ -45,34 +45,52 @@ function req(url, method = 'GET', data = null) {
   });
 }
 
-function buildClockCaption(dateStr) {
+const { execFileSync } = require('child_process');
+
+function getISTDateISO() {
+  const now = new Date();
+  const ist = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + 5.5 * 3600000);
+  return `${ist.getFullYear()}-${String(ist.getMonth() + 1).padStart(2, '0')}-${String(ist.getDate()).padStart(2, '0')}`;
+}
+
+function buildClockCaption(dateStr, targetISO) {
+  let live = {};
+  try {
+    const bridge = path.join(__dirname, '../scripts/fetch_divyamangalam_panchang.js');
+    const raw = execFileSync('node', [bridge, targetISO, 'nellore'], { encoding: 'utf8', timeout: 15000 });
+    live = JSON.parse(raw);
+  } catch (e) {
+    console.warn('[publish_clock_reel] Live fetch warning:', e.message);
+  }
+  const travelAction = (live.actions || []).find(a => a.id === 'travel');
+  const travelNote = travelAction ? travelAction.note : 'Check DivyaMangalam.com for today\'s Disha Shool advisory.';
+  const varaLine = live.sanskrit_vara || live.day_en || 'Vedic Day';
+
   return `⏰ 24-HOUR SACRED VEDIC MUHURAT CLOCK • ${dateStr} 🚩
 ✦ ──────────────────────── ✦
-Align your daily actions with cosmic rhythms! Here is your complete astronomical 24-hour Muhurat breakdown for today:
+Align your daily actions with cosmic rhythms! Here is your complete live astronomical 24-hour Muhurat breakdown from divyamangalam.com:
 
-🌅 SOLAR DIAL:
-• Sunrise: 06:07 AM
-• Sunset: 05:41 PM
-• Day Ruler: Brihaspati (Jupiter) • Guruvara
+🌅 SOLAR DIAL (${varaLine}):
+• Sunrise: ${live.sunrise || 'See divyamangalam.com'}
+• Sunset: ${live.sunset || 'See divyamangalam.com'}
 
 🌟 SHUBH MUHURAT (AUSPICIOUS GOLDEN WINDOWS):
-• 🌟 Abhijit Muhurta: 11:31 AM – 12:17 PM (The most potent window of the day to start business, signing deals, travel & investments)
-• 🪔 Brahma Muhurta: 04:31 AM – 05:19 AM (Sacred time for meditation & spiritual sadhana)
-• ⚔️ Vijaya Muhurta: 01:50 PM – 02:36 PM (Auspicious for conquering obstacles & competitions)
+• 🌟 Abhijit Muhurta: ${live.abhijit || 'See divyamangalam.com'} (The most potent window of the day to start business, signing deals, travel & investments)
+• 🪔 Brahma Muhurta: ${live.brahma_muhurta || 'See divyamangalam.com'} (Sacred time for meditation & spiritual sadhana)
+• ⚔️ Vijaya Muhurta: ${live.vijaya_muhurta || 'See divyamangalam.com'} (Auspicious for conquering obstacles & competitions)
 
 ⚠️ ASHUBH KAAL (CAUTION PERIODS - AVOID NEW BEGINNINGS):
-• ⛔ Rahu Kaal: 01:21 PM – 02:47 PM (Pause on contracts & material starts)
-• ⏳ Yamagandam: 06:07 AM – 07:33 AM
-• 🛑 Gulika Kalam: 09:00 AM – 10:27 AM
+• ⛔ Rahu Kaal: ${live.rahu_kaal || 'See divyamangalam.com'} (Pause on contracts & material starts)
+• ⏳ Yamagandam: ${live.yamagandam || 'See divyamangalam.com'}
+• 🛑 Gulika Kalam: ${live.gulika || 'See divyamangalam.com'}
 
 🧭 DISHA SHOOL (TRAVEL ADVISORY):
-• Caution Direction: South
-• Sacred Remedy: Consume yellow mustard or curd before commencing journey
+• ${travelNote}
 
 ✦ ──────────────────────── ✦
 ✨ Interactive 24-Hour Live Vedic Clock, Kundli & Daily Panchang:
 🌐 https://divyamangalam.com
-🔔 Follow @divyamangalam.info for your daily 9:00 AM sacred Muhurat updates!
+🔔 Follow @divyamangalam.info • YouTube: @divyamangalaminfo for daily sacred Muhurat updates!
 
 #VedicClock #Muhurat #Panchang #RahuKaal #AbhijitMuhurta #SanatanaDharma #DailyAstrology #DivyaMangalam #HinduCalendar #AuspiciousTime #DailyReels #SpiritualReels`;
 }
@@ -95,7 +113,7 @@ async function publishClockReel() {
 
   const now = new Date();
   const dateStr = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Kolkata' });
-  const caption = buildClockCaption(dateStr);
+  const caption = buildClockCaption(dateStr, getISTDateISO());
 
   // Step 1: Create Reel Container
   console.log("\n1. Creating Reel container...");

@@ -143,6 +143,25 @@ def render_subh_muhurat_reel(target_date=None, deity_key=None, duration=30.0, ou
     date_str = target_date.strftime("%Y-%m-%d")
     date_formatted = target_date.strftime("%A, %B %d, %Y")
 
+    # Fetch canonical Nellore timings from divyamangalam.com
+    brahma_str = "Check divyamangalam.com"
+    abhijit_str = "Check divyamangalam.com"
+    amrit_str = "Check divyamangalam.com"
+    rahu_str = "Check divyamangalam.com"
+    try:
+        if BASE_DIR not in sys.path:
+            sys.path.insert(0, BASE_DIR)
+        import fetch_live_panchang
+        live_muhurat = fetch_live_panchang.get_live_muhurat_data(target_date)
+        if live_muhurat:
+            brahma_str = live_muhurat.get("brahma_muhurta") or brahma_str
+            abhijit_str = live_muhurat.get("abhijit") or abhijit_str
+            amrit_raw = live_muhurat.get("amrit_kaal") or amrit_str
+            amrit_str = str(amrit_raw).split("(")[0].strip()
+            rahu_str = live_muhurat.get("rahu_kaal") or rahu_str
+    except Exception as e:
+        print(f"[SUBH MUHURAT ENGINE] Live timing lookup warning: {e}")
+
     if output_mp4 is None:
         output_mp4 = os.path.join(BASE_DIR, "images", f"subh_muhurat_{deity_key}_{date_str}.mp4")
 
@@ -263,38 +282,51 @@ def render_subh_muhurat_reel(target_date=None, deity_key=None, duration=30.0, ou
         frame.paste(art_resized, (ax, ay), circle_mask)
 
         # 4. Header Banner: Subh Muhurat & Temple Call
-        draw.rounded_rectangle([60, 50, W - 60, 160], radius=20, fill=(15, 23, 42, 230), outline=dinfo["accent"], width=2)
-        draw.text((CX, 85), "DIVYA MANGALAM", fill=dinfo["accent"], font=f_title, anchor='mm')
-        draw.text((CX, 125), f"🌅 SHUBH MUHURAT MORNING DARSHAN • {target_date.strftime('%A').upper()}", fill='#FDE68A', font=f_sub, anchor='mm')
+        draw.rounded_rectangle([60, 50, W - 60, 165], radius=20, fill=(15, 23, 42, 230), outline=dinfo["accent"], width=2)
+        draw.text((92, 86), "DIVYA MANGALAM", fill=dinfo["accent"], font=f_title, anchor='lm')
+        draw.text((92, 130), f"SHUBH MUHURAT MORNING DARSHAN • {target_date.strftime('%A').upper()}", fill='#FDE68A', font=f_sub, anchor='lm')
 
-        # 5. Anti-Theft Watermark Badge (Prominent Brand Protection)
-        wm_box = [W - 410, 60, W - 75, 115]
+        # 5. Anti-Theft Watermark Badge (Prominent Brand Protection, zero header overlap)
+        wm_box = [W - 395, 62, W - 80, 110]
         draw.rounded_rectangle(wm_box, radius=14, fill=(10, 15, 30, 235), outline='#F59E0B', width=2)
-        draw.text(((wm_box[0] + wm_box[2]) // 2, (wm_box[1] + wm_box[3]) // 2), "🕉️ DIVYAMANGALAM.COM", fill='#FDE68A', font=f_badge, anchor='mm')
+        draw.text(((wm_box[0] + wm_box[2]) // 2, (wm_box[1] + wm_box[3]) // 2), "DIVYAMANGALAM.COM", fill='#FDE68A', font=f_badge, anchor='mm')
 
         # 6. Sacred Timings Card (Middle-Bottom)
         CARD_Y = CENTER_Y + ART_SZ // 2 + 50
-        draw.rounded_rectangle([60, CARD_Y, W - 60, CARD_Y + 410], radius=22, fill=(15, 23, 42, 240), outline=dinfo["fire"], width=2)
+        draw.rounded_rectangle([60, CARD_Y, W - 60, CARD_Y + 470], radius=22, fill=(15, 23, 42, 240), outline=dinfo["fire"], width=2)
 
-        draw.text((CX, CARD_Y + 40), f"✦ {dinfo['title']} ✦", fill=dinfo["accent"], font=f_title, anchor='mm')
+        draw.text((CX, CARD_Y + 40), f"* {dinfo['title']} *", fill=dinfo["accent"], font=f_title, anchor='mm')
         draw.text((CX, CARD_Y + 95), dinfo["mantra"], fill='#FEF08A', font=f_mantra, anchor='mm')
         draw.text((CX, CARD_Y + 145), f"Chant: {dinfo['mantra_translit']}", fill='#CBD5E1', font=f_body, anchor='mm')
 
-        # Auspicious Timings Section
-        draw.rounded_rectangle([90, CARD_Y + 185, W - 90, CARD_Y + 310], radius=16, fill=(10, 15, 30, 200), outline='#10B981', width=2)
-        draw.text((120, CARD_Y + 215), "✨ Brahma Muhurta:", fill='#34D399', font=f_body, anchor='lm')
-        draw.text((W - 120, CARD_Y + 215), "04:30 AM – 05:20 AM", fill='#FFFFFF', font=f_body, anchor='rm')
-        draw.text((120, CARD_Y + 250), "🌟 Abhijit Muhurta:", fill='#FBBF24', font=f_body, anchor='lm')
-        draw.text((W - 120, CARD_Y + 250), "11:45 AM – 12:35 PM", fill='#FFFFFF', font=f_body, anchor='rm')
-        draw.text((120, CARD_Y + 285), "🌸 Amrit Kaal:", fill='#60A5FA', font=f_body, anchor='lm')
-        draw.text((W - 120, CARD_Y + 285), "08:15 AM – 09:45 AM", fill='#FFFFFF', font=f_body, anchor='rm')
+        # Auspicious & Caution Timings Section (Live from divyamangalam.com Nellore)
+        draw.rounded_rectangle([90, CARD_Y + 185, W - 90, CARD_Y + 350], radius=16, fill=(10, 15, 30, 200), outline='#10B981', width=2)
+        draw.text((120, CARD_Y + 215), "• Brahma Muhurta:", fill='#34D399', font=f_body, anchor='lm')
+        draw.text((W - 120, CARD_Y + 215), brahma_str, fill='#FFFFFF', font=f_body, anchor='rm')
+        draw.text((120, CARD_Y + 250), "• Abhijit Muhurta:", fill='#FBBF24', font=f_body, anchor='lm')
+        draw.text((W - 120, CARD_Y + 250), abhijit_str, fill='#FFFFFF', font=f_body, anchor='rm')
+        draw.text((120, CARD_Y + 285), "• Amrit Kaal:", fill='#60A5FA', font=f_body, anchor='lm')
+        draw.text((W - 120, CARD_Y + 285), amrit_str, fill='#FFFFFF', font=f_body, anchor='rm')
+        draw.text((120, CARD_Y + 320), "• Rahu Kaal (Avoid):", fill='#FCA5A5', font=f_body, anchor='lm')
+        draw.text((W - 120, CARD_Y + 320), rahu_str, fill='#FCA5A5', font=f_body, anchor='rm')
 
-        # Morning Blessing Text
-        draw.text((CX, CARD_Y + 360), f"\"{dinfo['blessing']}\"", fill='#E2E8F0', font=f_body, anchor='mm')
+        # Morning Blessing Text (wrapped cleanly inside card bounds)
+        b_words = f"\"{dinfo['blessing']}\"".split()
+        b_lines, cur_b = [], []
+        for bw in b_words:
+            cur_b.append(bw)
+            if len(" ".join(cur_b)) > 64:
+                cur_b.pop()
+                b_lines.append(" ".join(cur_b))
+                cur_b = [bw]
+        if cur_b:
+            b_lines.append(" ".join(cur_b))
+        for bi, bl in enumerate(b_lines[:2]):
+            draw.text((CX, CARD_Y + 392 + bi * 34), bl, fill='#E2E8F0', font=f_body, anchor='mm')
 
         # 7. Permanent Professional Footer
-        draw.text((CX, H - 90), f"✦ {date_formatted} • divyamangalam.com ✦", fill=dinfo["accent"], font=f_sub, anchor='mm')
-        draw.text((CX, H - 45), "Follow @divyamangalam.info • YouTube: @DivyaMangalam", fill='#94A3B8', font=f_body, anchor='mm')
+        draw.text((CX, H - 90), f"* {date_formatted} • divyamangalam.com *", fill=dinfo["accent"], font=f_sub, anchor='mm')
+        draw.text((CX, H - 45), "Follow @divyamangalam.info • YouTube: @divyamangalaminfo", fill='#94A3B8', font=f_body, anchor='mm')
 
         # Send frame
         proc.stdin.write(frame.tobytes())

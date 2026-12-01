@@ -277,4 +277,5 @@ def render_calendar_reel(output_mp4=None):
     return output_mp4
 
 if __name__ == '__main__':
-    render_calendar_reel()
+    from generate_dynamic_daily_calendar_reel import generate_daily_panchang_reel
+    generate_daily_panchang_reel()

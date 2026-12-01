@@ -56,7 +56,7 @@ async def synthesize_routine_voiceover(text, output_mp3):
 
 def render_routine_reel(target_date=None, output_mp4="images/routine_reel.mp4", duration=14.0):
     if target_date is None:
-        target_date = datetime.date.today()
+        target_date = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)).date()
 
     data = calculate_clock_data(target_date)
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
@@ -124,7 +124,7 @@ def render_routine_reel(target_date=None, output_mp4="images/routine_reel.mp4", 
     stages = [
         {
             'name': 'STAGE 1: DAWN AWAKENING',
-            'title': 'Brahma Muhurta (ब्रह्म मुहूर्त)',
+            'title': 'Brahma Muhurta (Sacred Dawn)',
             'time': data['brahma'][2],
             'action': 'AWAKEN, MEDITATE & YOGA',
             'detail': 'Sattva is at cosmic peak. Supreme for Gayatri Japa, prayer, pranayama, and planning your day with stillness.',
@@ -135,7 +135,7 @@ def render_routine_reel(target_date=None, output_mp4="images/routine_reel.mp4", 
         },
         {
             'name': 'STAGE 2: MORNING CAUTION',
-            'title': 'Rahu Kaal Alert (राहुकाल)',
+            'title': 'Rahu Kaal Alert (Avoid Starts)',
             'time': data['rahu'][2],
             'action': 'STICK TO ROUTINE WORK ONLY',
             'detail': 'Shadow planet Rahu agitates momentum. Strictly avoid signing contracts, money transfers, buying vehicles, or starting travel.',
@@ -146,7 +146,7 @@ def render_routine_reel(target_date=None, output_mp4="images/routine_reel.mp4", 
         },
         {
             'name': 'STAGE 3: MIDDAY VICTORY',
-            'title': 'Abhijit Muhurta (अभिजित् मुहूर्त)',
+            'title': 'Abhijit Muhurta (Peak Shubha)',
             'time': data['abhijit'][2],
             'action': 'THE GOLDEN WINDOW OF SUCCESS',
             'detail': 'Cosmic high-energy midday window. Best for launching ventures, key meetings, purchasing gold, real estate, and agreements.',
@@ -157,7 +157,7 @@ def render_routine_reel(target_date=None, output_mp4="images/routine_reel.mp4", 
         },
         {
             'name': 'STAGE 4: DUSK PEACE',
-            'title': 'Godhuli Sandhya (गोधूलि वेला)',
+            'title': 'Godhuli Sandhya (Sunset)',
             'time': f"{data['sunset_str']} (Twilight Hour)",
             'action': 'LIGHT GHEE LAMP & EVENING PRAYER',
             'detail': 'Sunset twilight transition. Light a ghee lamp at your altar, chant Om, and invite Goddess Lakshmi into your home.',

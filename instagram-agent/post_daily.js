@@ -339,11 +339,12 @@ function enrichPanchangFromSite(dateStr, fallbackPanchang) {
   try {
     const bridge = path.join(__dirname, '..', 'scripts', 'fetch_divyamangalam_panchang.js');
     if (fs.existsSync(bridge)) {
-      const raw = execFileSync('node', [bridge, dateStr, 'tirupati'], { encoding: 'utf8', timeout: 15000 });
+      const raw = execFileSync('node', [bridge, dateStr, 'nellore'], { encoding: 'utf8', timeout: 15000 });
       const live = JSON.parse(raw);
       return {
         ...fallbackPanchang,
         source: live.source || 'divyamangalam.com_live',
+        city: live.city || 'nellore',
         tithi: live.tithi_live || fallbackPanchang.tithi,
         nakshatra: live.nakshatra_live || fallbackPanchang.nakshatra,
         yoga: live.yoga_live || fallbackPanchang.yoga,
@@ -354,7 +355,8 @@ function enrichPanchangFromSite(dateStr, fallbackPanchang) {
         gulikaKalam: live.gulika || fallbackPanchang.gulikaKalam,
         abhijit: live.abhijit || fallbackPanchang.abhijit,
         brahmaMuhurta: live.brahma_muhurta || fallbackPanchang.brahmaMuhurta,
-        vijayaMuhurta: live.vijaya_muhurta || '01:54 PM – 02:40 PM',
+        vijayaMuhurta: live.vijaya_muhurta || fallbackPanchang.vijayaMuhurta,
+        godhuliMuhurta: live.godhuli_muhurta || fallbackPanchang.godhuliMuhurta,
         amritKaal: live.amrit_kaal || fallbackPanchang.abhijit,
         sunrise: live.sunrise || '',
         sunset: live.sunset || '',
@@ -961,10 +963,10 @@ async function main() {
 
 When your actions align with cosmic rhythms, your effort reduces and spiritual protection multiplies:
 
-• 🌅 04:30 AM – Brahma Muhurta: Wake up, meditate, yoga & Gayatri Japa. Sattva is at its peak.
-• 🚫 09:00 AM – 10:30 AM – Rahu Kaal Alert: Heavy planetary friction. Strictly avoid signing contracts, new beginnings, or financial commitments! Stick to routine tasks.
-• ☀️ 11:45 AM – 12:35 PM – Abhijit Muhurta: The golden window! Optimal for business deals, investments, taking delivery of vehicles & starting key milestones.
-• 🌇 05:48 PM – Godhuli Sandhya: Sunset twilight. Light a ghee lamp at your altar to welcome Goddess Lakshmi.
+• 🌅 ${panchang.brahmaMuhurta} – Brahma Muhurta: Wake up, meditate, yoga & Gayatri Japa. Sattva is at its peak.
+• 🚫 ${panchang.rahuKaal} – Rahu Kaal Alert: Heavy planetary friction. Strictly avoid signing contracts, new beginnings, or financial commitments! Stick to routine tasks.
+• ☀️ ${panchang.abhijit} – Abhijit Muhurta: The golden window! Optimal for business deals, investments, taking delivery of vehicles & starting key milestones.
+• 🌇 ${panchang.sunset || 'Sunset'} (${panchang.godhuliMuhurta || 'Twilight'}) – Godhuli Sandhya: Sunset twilight. Light a ghee lamp at your altar to welcome Goddess Lakshmi.
 
 ✦ ─────────────── ✦
 🧭 Discover your personalized 24-Hour Vedic Clock & Daily Muhurats online:

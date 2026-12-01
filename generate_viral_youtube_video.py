@@ -43,6 +43,15 @@ def render_viral_video(output_mp4="images/divyamangalam_surya_blessing_viral.mp4
     temp_video = os.path.join(BASE_DIR, "temp_viral_video.mp4")
     master_audio = os.path.join(BASE_DIR, "audio", "viral_master_audio.wav")
 
+    try:
+        import fetch_live_panchang
+        _ist_d = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)).date()
+        _live_viral = fetch_live_panchang.get_live_muhurat_data(_ist_d) or {}
+    except Exception:
+        _live_viral = {}
+    _abhijit_str = _live_viral.get("abhijit", "See divyamangalam.com")
+    _rahu_str = _live_viral.get("rahu_kaal", "See divyamangalam.com")
+
     # Load Base Image of Lord Surya
     surya_img_path = os.path.join(BASE_DIR, "images", "surya_bhagavan.jpg")
     if os.path.exists(surya_img_path):
@@ -177,11 +186,11 @@ def render_viral_video(output_mp4="images/divyamangalam_surya_blessing_viral.mp4
             draw.text((95, CARD_Y + 35), "TODAY'S 24-HOUR VEDIC TIMINGS", fill='#FFD700', font=f_card_title)
             # Abhijit Muhurta Card (Green)
             draw.rounded_rectangle([95, CARD_Y + 85, W - 95, CARD_Y + 185], radius=14, fill=(6, 78, 59, 230), outline='#10B981', width=2)
-            draw.text((125, CARD_Y + 118), "★ ABHIJIT MUHURTA: 11:45 AM – 12:35 PM", fill='#A7F3D0', font=f_highlight, anchor='lm')
+            draw.text((125, CARD_Y + 118), f"★ ABHIJIT MUHURTA: {_abhijit_str}", fill='#A7F3D0', font=f_highlight, anchor='lm')
             draw.text((125, CARD_Y + 155), "Most auspicious window for new beginnings & prayer", fill='#D1FAE5', font=f_body, anchor='lm')
             # Rahu Kaal Card (Red)
             draw.rounded_rectangle([95, CARD_Y + 205, W - 95, CARD_Y + 305], radius=14, fill=(127, 29, 29, 230), outline='#EF4444', width=2)
-            draw.text((125, CARD_Y + 238), "⚠ RAHU KAAL: 04:30 PM – 06:00 PM", fill='#FECACA', font=f_highlight, anchor='lm')
+            draw.text((125, CARD_Y + 238), f"⚠ RAHU KAAL: {_rahu_str}", fill='#FECACA', font=f_highlight, anchor='lm')
             draw.text((125, CARD_Y + 275), "Inauspicious window — avoid new ventures, chant Gayatri", fill='#FEE2E2', font=f_body, anchor='lm')
             draw.text((CX, CARD_Y + 360), "✦ Align your daily actions with cosmic timing ✦", fill='#FEF08A', font=f_highlight, anchor='mm')
 
@@ -201,7 +210,7 @@ def render_viral_video(output_mp4="images/divyamangalam_surya_blessing_viral.mp4
             draw.text((CX, CARD_Y + 190), "Daily 24h Vedic Clock & Free AI Palmistry:", fill='#E2E8F0', font=f_body, anchor='mm')
             draw.text((CX, CARD_Y + 240), "👉 https://divyamangalam.com 👈", fill='#FFD700', font=f_card_title, anchor='mm')
             draw.text((CX, CARD_Y + 310), "🔔 Like & Subscribe for Daily Sacred Darshan", fill='#67E8F9', font=f_highlight, anchor='mm')
-            draw.text((CX, CARD_Y + 360), "Instagram: @divyamangalam.info • YouTube: @DivyaMangalam", fill='#FEF08A', font=f_body, anchor='mm')
+            draw.text((CX, CARD_Y + 360), "Instagram: @divyamangalam.info • YouTube: @divyamangalaminfo", fill='#FEF08A', font=f_body, anchor='mm')
 
         # 7. Permanent Professional Footer CTA
         draw_star(draw, 90, H - 90, 8, '#FFD700')
@@ -249,7 +258,7 @@ Om Suryaya Namah! Let the golden rays of Lord Surya Narayana illuminate your sou
 ✨ SACRED STORY & PANCHANG TIMINGS:
 • 00:00 - Opening Invocation & Divine Darshan
 • 00:12 - Sacred Arghya & Aditya Hridaya Stotram
-• 00:25 - Abhijit Muhurta (11:45 AM – 12:35 PM) & Rahu Kaal Guidance
+• 00:25 - Abhijit Muhurta ({_abhijit_str}) & Rahu Kaal ({_rahu_str}) Guidance
 • 00:40 - Surrendering Fear & Receiving Solar Immunity
 • 00:52 - Shubham Bhavatu & Divine Blessings
 
@@ -257,7 +266,7 @@ Om Suryaya Namah! Let the golden rays of Lord Surya Narayana illuminate your sou
 👉 Website: https://divyamangalam.com
 👉 Instagram: https://instagram.com/divyamangalam.info
 
-🔔 Subscribe to @DivyaMangalam for daily sacred darshan, panchang timings, and Vedic wisdom!
+🔔 Subscribe to @divyamangalaminfo for daily sacred darshan, panchang timings, and Vedic wisdom!
 
 #Shorts #YouTubeShorts #OmSuryayaNamah #SuryaNarayana #AdityaHridayaStotram #SundayBlessings #SuryaDev #Panchang #AbhijitMuhurta #SanatanaDharma #DivyaMangalam #VedicAstrology #DailyDarshan #SpiritualShorts""",
         "tags": [

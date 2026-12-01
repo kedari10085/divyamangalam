@@ -85,8 +85,15 @@ def draw_star(draw, x, y, r, fill):
 
 def render_youtube_video(mode="shorts", duration=60.0, output_file=None):
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
-    today = datetime.date(2026, 11, 1) # Sunday
+    today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)).date()
     cfg = DEITY_CONFIG.get(today.weekday(), DEITY_CONFIG[6])
+    try:
+        import fetch_live_panchang
+        _live_yt = fetch_live_panchang.get_live_muhurat_data(today) or {}
+    except Exception:
+        _live_yt = {}
+    _abhijit_str = _live_yt.get("abhijit", "See divyamangalam.com")
+    _rahu_str = _live_yt.get("rahu_kaal", "See divyamangalam.com")
 
     if mode == "shorts":
         W, H = 1080, 1920
@@ -130,9 +137,9 @@ def render_youtube_video(mode="shorts", duration=60.0, output_file=None):
         "Welcome to Divya Mangalam. Om Suryaya Namah. "
         "On this sacred Sunday, Ravivara, we seek the divine grace of Bhagavan Surya Narayana, "
         "the eternal source of health, vitality, and spiritual enlightenment. "
-        "According to today's Vedic Panchang, the highly auspicious Abhijit Muhurta begins at 11:45 AM and concludes at 12:35 PM, "
+        f"According to today's Vedic Panchang from divyamangalam.com, the highly auspicious Abhijit Muhurta is from {_abhijit_str}, "
         "making it the golden time for success, worship, and new beginnings. "
-        "During Rahu Kaal, from 4:30 PM to 6:00 PM, pause and chant the sacred Aditya Hridaya or Gayatri Mantra. "
+        f"During Rahu Kaal, from {_rahu_str}, pause and chant the sacred Aditya Hridaya or Gayatri Mantra. "
         "May Lord Surya bless your life with boundless light, courage, and radiant peace. "
         "Subscribe to Divya Mangalam for daily Vedic darshan and sacred timings."
     )
@@ -275,11 +282,11 @@ def render_youtube_video(mode="shorts", duration=60.0, output_file=None):
             draw.text((100, CARD_Y + 180), "Bhagavan Surya awakens health, vitality, and removes darkness.", fill='#CBD5E1', font=f_body)
             draw.text((100, CARD_Y + 240), "✦ Auspicious Deity Mantra: Om Suryaya Namah ✦", fill='#FDE68A', font=f_body)
         elif phase == 1:
-            draw.text((100, CARD_Y + 35), "TODAY'S SACRED TIMINGS (SUNDAY)", fill='#FFD700', font=f_card_title)
+            draw.text((100, CARD_Y + 35), "TODAY'S SACRED TIMINGS", fill='#FFD700', font=f_card_title)
             draw.rounded_rectangle([100, CARD_Y + 80, W - 100, CARD_Y + 155], radius=12, fill=(6, 78, 59, 210), outline='#10B981', width=2)
-            draw.text((120, CARD_Y + 115), "★ ABHIJIT MUHURTA: 11:45 AM – 12:35 PM (Most Auspicious)", fill='#6EE7B7', font=f_highlight, anchor='lm')
+            draw.text((120, CARD_Y + 115), f"★ ABHIJIT MUHURTA: {_abhijit_str} (Most Auspicious)", fill='#6EE7B7', font=f_highlight, anchor='lm')
             draw.rounded_rectangle([100, CARD_Y + 175, W - 100, CARD_Y + 250], radius=12, fill=(127, 29, 29, 210), outline='#EF4444', width=2)
-            draw.text((120, CARD_Y + 210), "⚠ RAHU KAAL: 04:30 PM – 06:00 PM (Inauspicious Window)", fill='#FCA5A5', font=f_highlight, anchor='lm')
+            draw.text((120, CARD_Y + 210), f"⚠ RAHU KAAL: {_rahu_str} (Inauspicious Window)", fill='#FCA5A5', font=f_highlight, anchor='lm')
         elif phase == 2:
             draw.text((100, CARD_Y + 35), "VEDIC DAILY RITUAL (DINACHARYA)", fill='#FFD700', font=f_card_title)
             draw.text((100, CARD_Y + 80), "Surya Namaskar & Gayatri Meditation", fill='#FFFFFF', font=f_highlight)
@@ -297,7 +304,7 @@ def render_youtube_video(mode="shorts", duration=60.0, output_file=None):
         draw_star(draw, 100, H - 90, 8, '#FFD700')
         draw.text((CX, H - 90), "✦ Divya Mangalam • YouTube Shorts & Daily Darshan ✦", fill='#FFD700', font=f_url, anchor='mm')
         draw_star(draw, W - 100, H - 90, 8, '#FFD700')
-        draw.text((CX, H - 45), "Visit: https://divyamangalam.com • YouTube: @DivyaMangalam", fill='#E2E8F0', font=f_sub, anchor='mm')
+        draw.text((CX, H - 45), "Visit: https://divyamangalam.com • YouTube: @divyamangalaminfo", fill='#E2E8F0', font=f_sub, anchor='mm')
 
         # Push frame
         proc.stdin.write(frame.tobytes())
@@ -339,8 +346,8 @@ Experience sacred peace with the divine Aditya Hridaya Stotram, Surya Gayatri, a
 
 ✨ TODAY'S AUSPICIOUS TIMINGS:
 • 00:00 - Sacred Aditya Hridaya Stotram
-• 00:15 - Sunday Abhijit Muhurta (11:45 AM – 12:35 PM)
-• 00:30 - Rahu Kaal Guidance (04:30 PM – 06:00 PM)
+• 00:15 - Abhijit Muhurta ({_abhijit_str})
+• 00:30 - Rahu Kaal Guidance ({_rahu_str})
 • 00:45 - Surya Gayatri Meditation & Divine Blessings
 
 🌿 Explore 10-Year Interactive Vedic Clock & Free AI Palmistry:

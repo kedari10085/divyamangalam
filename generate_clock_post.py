@@ -68,6 +68,31 @@ def format_h(dec_h):
     if dh == 0: dh = 12
     return f"{dh}:{m:02d} {ampm}"
 
+def _parse_time_dec_h(t_str):
+    import re
+    m = re.match(r"^\s*(\d{1,2}):(\d{2})\s*(AM|PM)\s*$", str(t_str).strip(), re.I)
+    if not m:
+        return None
+    h, mins, ampm = int(m.group(1)), int(m.group(2)), m.group(3).upper()
+    if ampm == "PM" and h != 12:
+        h += 12
+    elif ampm == "AM" and h == 12:
+        h = 0
+    return h + mins / 60.0
+
+def _parse_window_tuple(w_str, fallback):
+    if not w_str:
+        return fallback
+    clean = str(w_str).split("(")[0].strip()
+    sep = "–" if "–" in clean else "-"
+    parts = [p.strip() for p in clean.split(sep)]
+    if len(parts) == 2:
+        s_h = _parse_time_dec_h(parts[0])
+        e_h = _parse_time_dec_h(parts[1])
+        if s_h is not None and e_h is not None:
+            return (s_h, e_h, clean)
+    return fallback
+
 def calculate_clock_data(target_date):
     day_idx = target_date.weekday()
     # Python weekday(): Monday is 0, Sunday is 6
@@ -103,7 +128,7 @@ def calculate_clock_data(target_date):
 
     disha_day, disha_dir, disha_rem = DISHA_SHOOL[sun_idx]
 
-    return {
+    result = {
         'date_str': target_date.strftime('%A, %d %B %Y'),
         'date_iso': target_date.strftime('%Y-%m-%d'),
         'weekday': weekday_en,
@@ -122,6 +147,33 @@ def calculate_clock_data(target_date):
         'disha_shool': disha_dir,
         'disha_remedy': disha_rem
     }
+
+    # Override with canonical live Nellore data from divyamangalam.com so dials match 100%
+    try:
+        import fetch_live_panchang
+        live = fetch_live_panchang.get_live_muhurat_data(target_date)
+        if live:
+            if live.get('sunrise'):
+                sr_h = _parse_time_dec_h(live['sunrise'])
+                if sr_h is not None:
+                    result['sunrise_h'] = sr_h
+                    result['sunrise_str'] = live['sunrise']
+            if live.get('sunset'):
+                ss_h = _parse_time_dec_h(live['sunset'])
+                if ss_h is not None:
+                    result['sunset_h'] = ss_h
+                    result['sunset_str'] = live['sunset']
+            result['rahu'] = _parse_window_tuple(live.get('rahu_kaal'), result['rahu'])
+            result['yama'] = _parse_window_tuple(live.get('yamagandam'), result['yama'])
+            result['gulika'] = _parse_window_tuple(live.get('gulika'), result['gulika'])
+            result['abhijit'] = _parse_window_tuple(live.get('abhijit'), result['abhijit'])
+            result['brahma'] = _parse_window_tuple(live.get('brahma_muhurta'), result['brahma'])
+            result['vijaya'] = _parse_window_tuple(live.get('vijaya_muhurta'), result['vijaya'])
+            result['godhuli'] = live.get('godhuli_muhurta')
+    except Exception as e:
+        print(f"[CLOCK] Using astronomical Nellore calculation (live sync skipped: {e})")
+
+    return result
 
 def draw_vector_star(draw, cx, cy, radius, color):
     points = []
@@ -158,7 +210,7 @@ def draw_moon_icon(draw, cx, cy, radius, color):
 
 def generate_clock_post_image(output_path, target_date=None):
     if target_date is None:
-        target_date = datetime.date.today()
+        target_date = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)).date()
 
     data = calculate_clock_data(target_date)
 

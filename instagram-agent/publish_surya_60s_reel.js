@@ -22,21 +22,31 @@ if (fs.existsSync(envPath)) {
 const token = process.env.META_ACCESS_TOKEN;
 const videoUrl = 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/surya_60s_reel.mp4';
 
+const { execFileSync } = require('child_process');
+let _liveSurya = {};
+try {
+  const now = new Date();
+  const ist = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + 5.5 * 3600000);
+  const dStr = `${ist.getFullYear()}-${String(ist.getMonth() + 1).padStart(2, '0')}-${String(ist.getDate()).padStart(2, '0')}`;
+  const raw = execFileSync('node', [path.join(__dirname, '../scripts/fetch_divyamangalam_panchang.js'), dStr, 'nellore'], { encoding: 'utf8', timeout: 15000 });
+  _liveSurya = JSON.parse(raw);
+} catch (e) {}
+
 const caption = `☀️ Divya Mangalam — Sacred Surya Narayana Darshan & 24h Cosmic Timings (Ravivara)
 ✦ ──────────────────────── ✦
 🚩 Om Suryaya Namah • Om Ghrinih Suryaya Namah
 
 Golden dawn unfolds as Bhagavan Surya Narayana rides His celestial chariot drawn by seven radiant horses. He is the eternal giver of health, vitality, truth, and spiritual illumination.
 
-✨ TODAY'S SACRED TIMINGS (Sunday, 1 Nov):
-• Abhijit Muhurta: 11:45 AM – 12:35 PM (Most auspicious window for starting new endeavors)
-• Rahu Kaal: 04:30 PM – 06:00 PM (Inauspicious period, pause and recite Gayatri Mantra)
+✨ TODAY'S SACRED TIMINGS (Live from divyamangalam.com):
+• Abhijit Muhurta: ${_liveSurya.abhijit || 'See divyamangalam.com'} (Most auspicious window for starting new endeavors)
+• Rahu Kaal: ${_liveSurya.rahu_kaal || 'See divyamangalam.com'} (Inauspicious period, pause and recite Gayatri Mantra)
 
 🔊 Sacred Sound: Traditional Aditya Hridaya Stotram Chanting & Devotional Guidance
 ✦ ──────────────────────── ✦
 🌿 Explore your 24-hour Vedic Clock & Free Kundli / Palmistry:
 🔗 https://divyamangalam.com
-Instagram: @divyamangalam.info
+Instagram: @divyamangalam.info • YouTube: @divyamangalaminfo
 
 #LordSurya #SuryaNarayana #AdityaHridayaStotra #SundayBlessings #SuryaNamaskar #DivyaMangalam #VedicAstrology #Panchang #AbhijitMuhurta #RahuKaal #SanatanaDharma #DailyReels #SpiritualReels`;
 

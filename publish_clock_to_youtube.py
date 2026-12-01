@@ -20,7 +20,7 @@ meta_file = os.path.join(BASE_DIR, "images", "clock_reel_youtube_metadata.json")
 
 def generate_youtube_clock_metadata(target_date=None):
     if target_date is None:
-        target_date = datetime.date.today()
+        target_date = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)).date()
     data = calculate_clock_data(target_date)
 
     title = f"⏰ 24-Hour Vedic Muhurat Clock • {data['date_str']} | Shubh vs Ashubh Kaal #Shorts"

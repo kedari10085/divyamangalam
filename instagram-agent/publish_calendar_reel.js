@@ -22,43 +22,15 @@ if (fs.existsSync(envPath)) {
 const token = process.env.META_ACCESS_TOKEN;
 const videoUrl = 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_calendar_reel_today.mp4';
 
-const caption = `🕉️ Divya Mangalam — Daily Vedic Calendar & Panchang
-📅 2026-11-02 • Somavara (Monday)
-✦ ──────────────────────── ✦
+const { buildDynamicCaption } = require('./publish_dynamic_calendar_reel');
 
-🙏 DEITY OF THE DAY:
-Lord Shiva (Someshwara)
-Theme: Mental clarity, inner peace & spiritual liberation
-Mantra: ॐ नमः शिवाय (Om Namah Shivaya)
+function getISTDateISO() {
+  const now = new Date();
+  const ist = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + 5.5 * 3600000);
+  return `${ist.getFullYear()}-${String(ist.getMonth() + 1).padStart(2, '0')}-${String(ist.getDate()).padStart(2, '0')}`;
+}
 
-📜 TODAY'S PANCHANG:
-• 🌙 Tithi: Saptami (Krishna Paksha)
-• ⭐ Nakshatra: Magha (Pitru Devata)
-• 🔮 Yoga: Indra (Auspicious for leadership & learning)
-• 🦁 Moon Sign: Simha (Leo)
-
-✦ ──────────────────────── ✦
-⏰ TIMING GUIDE (SHUBH VS ASHUBH):
-
-🌟 SHUBH MUHURAT (AUSPICIOUS WINDOWS):
-• 🌟 Abhijit Muhurta: 11:45 AM – 12:35 PM (Today's most powerful golden window to start new endeavors, investments & meetings)
-• 🪔 Brahma Muhurta: 04:30 AM – 05:18 AM (Ideal for meditation & sadhana)
-• 🌸 Amrit Kaal: Evening Pradosha (Shiva Puja & Peace)
-
-⚠️ ASHUBH KAAL (CAUTION PERIODS - AVOID NEW BEGINNINGS):
-• ⛔ Rahu Kaal: 07:30 AM – 09:00 AM (Refrain from major material/contractual starts)
-• ⏳ Yamagandam: 10:30 AM – 12:00 PM
-• 🛑 Gulika Kalam: 01:30 PM – 03:00 PM
-
-🌿 MONDAY REMEDY & GUIDANCE:
-Chant 'Om Namah Shivaya' 108 times and offer pure water or milk to Lord Shiva to calm lunar emotions and invite mental harmony.
-
-✦ ──────────────────────── ✦
-✨ Explore complete free Vedic tools, 24h Vedic Clock & AI Palm Reading:
-🔗 https://divyamangalam.com
-Instagram: @divyamangalam.info
-
-#DivyaMangalam #DailyPanchang #VedicCalendar #ShubhMuhurat #AbhijitMuhurta #RahuKaal #LordShiva #Somavara #OmNamahShivaya #HinduCalendar #SpiritualReels #VedicAstrology #Jyotish #Bhakti #ReelsIndia #Panchangam`;
+const caption = buildDynamicCaption(getISTDateISO());
 
 function req(url, method = 'GET', data = null) {
   return new Promise((resolve, reject) => {

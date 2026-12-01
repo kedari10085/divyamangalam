@@ -398,7 +398,7 @@ def render_dance_video(deity="shiva", mode="shorts", duration=60.0, output_mp4=N
 
         # 7. Permanent Professional Footer CTA
         draw.text((CX, H - 90), "✦ Sanatana Dharma • Pure Devotional Chanting • divyamangalam.com ✦", fill=theme_accent, font=f_url, anchor='mm')
-        draw.text((CX, H - 45), "Follow @divyamangalam.info • YouTube: @DivyaMangalam", fill='#E2E8F0', font=f_sub, anchor='mm')
+        draw.text((CX, H - 45), "Follow @divyamangalam.info • YouTube: @divyamangalaminfo", fill='#E2E8F0', font=f_sub, anchor='mm')
 
         # 8. Anti-Theft Watermark Badge (Prominent Brand Protection)
         wm_box = [W - 400, 60, W - 70, 115] if mode == "shorts" else [W - 360, 40, W - 60, 90]

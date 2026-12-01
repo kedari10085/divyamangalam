@@ -170,7 +170,7 @@ function summarizeInvestmentGuidance(evalSwarna, evalSampatti, evalVyapar, goodC
   };
 }
 
-async function computeFromDivyaMangalam(dateStr, cityKey = 'tirupati') {
+async function computeFromDivyaMangalam(dateStr, cityKey = 'nellore') {
   const [astroSrc, panchangSrc, clockSrc, muhuratSrc] = await Promise.all([
     loadModuleSource('astronomy.browser.min.js'),
     loadModuleSource('panchang.js'),
@@ -342,7 +342,7 @@ async function computeFromDivyaMangalam(dateStr, cityKey = 'tirupati') {
 
 if (require.main === module) {
   const dateArg = process.argv[2] || getISTDateString();
-  const cityArg = process.argv[3] || 'tirupati';
+  const cityArg = process.argv[3] || 'nellore';
   computeFromDivyaMangalam(dateArg, cityArg)
     .then((res) => {
       process.stdout.write(JSON.stringify(res, null, 2) + '\n');

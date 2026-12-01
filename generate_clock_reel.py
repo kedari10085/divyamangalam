@@ -57,7 +57,7 @@ async def synthesize_clock_voiceover(text, output_mp3):
 
 def render_clock_reel(target_date=None, output_mp4="images/clock_reel.mp4", duration=10.0):
     if target_date is None:
-        target_date = datetime.date.today()
+        target_date = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)).date()
 
     data = calculate_clock_data(target_date)
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()

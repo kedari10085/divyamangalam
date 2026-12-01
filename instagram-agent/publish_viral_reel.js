@@ -22,6 +22,16 @@ if (fs.existsSync(envPath)) {
 const token = process.env.META_ACCESS_TOKEN;
 const videoUrl = 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/divyamangalam_surya_blessing_viral.mp4';
 
+const { execFileSync } = require('child_process');
+let _liveTimes = {};
+try {
+  const now = new Date();
+  const ist = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + 5.5 * 3600000);
+  const dStr = `${ist.getFullYear()}-${String(ist.getMonth() + 1).padStart(2, '0')}-${String(ist.getDate()).padStart(2, '0')}`;
+  const raw = execFileSync('node', [path.join(__dirname, '../scripts/fetch_divyamangalam_panchang.js'), dStr, 'nellore'], { encoding: 'utf8', timeout: 15000 });
+  _liveTimes = JSON.parse(raw);
+} catch (e) {}
+
 const caption = `॥ ॐ सूर्याय नमः ॥
 ✦ ──────────────────────── ✦
 आदित्यहृदयं पुण्यं सर्वशत्रुविनाशनम् ।
@@ -32,15 +42,15 @@ const caption = `॥ ॐ सूर्याय नमः ॥
 ☀️ Significance:
 Ravivara is consecrated to Lord Surya Narayana—the Pratyaksha Devata, the visible divine presence who sustains all prana (life force). Connecting with the Sun today removes lethargy, restores inner vitality, sharpens intellect, and invites radiance into our daily path. Reciting the Aditya Hridaya Stotram infuses the mind with unshakeable courage and spiritual triumph.
 
-✨ Vedic Timing Guide for Today:
-• Auspicious Surya Arghya: Morning sunrise window
-• Abhijit Muhurta (Most Auspicious): 11:45 AM – 12:35 PM (Ideal for sacred prayers, japa, and beginning new tasks)
-• Rahu Kaal (Caution Period): 04:30 PM – 06:00 PM (Refrain from major material beginnings; best suited for internal reflection and mantra remembrance)
+✨ Vedic Timing Guide for Today (Live from divyamangalam.com):
+• Auspicious Surya Arghya: Morning sunrise window (${_liveTimes.sunrise || 'Sunrise'})
+• Abhijit Muhurta (Most Auspicious): ${_liveTimes.abhijit || 'See divyamangalam.com'} (Ideal for sacred prayers, japa, and beginning new tasks)
+• Rahu Kaal (Caution Period): ${_liveTimes.rahu_kaal || 'See divyamangalam.com'} (Refrain from major material beginnings; best suited for internal reflection and mantra remembrance)
 
 ✦ ──────────────────────── ✦
 Invoke divine grace and explore sacred Vedic remedies, 24h clock & daily panchang at:
 🔗 https://divyamangalam.com
-Instagram: @divyamangalam.info • YouTube: @DivyaMangalam
+Instagram: @divyamangalam.info • YouTube: @divyamangalaminfo
 
 #SuryaNarayana #AdityaHridayaStotram #Ravivara #OmSuryayaNamah #SuryaDev #VedicWisdom #SanatanaDharma #HinduDevotion #DailyPuja #AbhijitMuhurta #SpiritualAwakening #DivyaMangalam #DailyReels #SpiritualReels`;
 

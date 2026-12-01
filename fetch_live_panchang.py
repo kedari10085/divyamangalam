@@ -32,13 +32,13 @@ from zoneinfo import ZoneInfo
 from astral import LocationInfo
 from astral.sun import sun
 
-# ── Location: Tirupati, AP (also good for pan-India Vedic panchang)
+# ── Location: Nellore, AP (canonical default matching divyamangalam.com vedic-clock.js)
 IST = ZoneInfo("Asia/Kolkata")
-LOCATION = LocationInfo("Tirupati", "India", "Asia/Kolkata", 13.6288, 79.4192)
+LOCATION = LocationInfo("Nellore", "India", "Asia/Kolkata", 14.4426, 79.9865)
 
-# ── Fallback static tables (0=Sun, 1=Mon, …, 6=Sat)
-RAHU_KAAL_SLOTS = [7, 1, 6, 5, 6, 4, 3]   # slot index (0-based, each 1.5h of day)
-YAMAGANDAM_SLOTS = [4, 3, 2, 1, 5, 6, 7]
+# ── Fallback static tables matching vedic-clock.js (0=Sun, 1=Mon, …, 6=Sat)
+RAHU_KAAL_SLOTS = [7, 1, 6, 4, 5, 3, 2]
+YAMAGANDAM_SLOTS = [4, 3, 2, 1, 0, 6, 5]
 GULIKA_SLOTS = [6, 5, 4, 3, 2, 1, 0]
 
 HEADERS = {
@@ -68,7 +68,7 @@ def _window(start: datetime.datetime, minutes: int) -> str:
 def compute_from_sunrise(target_date: datetime.date) -> dict:
     """
     Derive all muhurat windows from accurate astronomical sunrise/sunset.
-    Uses the 'astral' library with IST timezone (Tirupati coordinates).
+    Uses the 'astral' library with IST timezone (Nellore coordinates).
     """
     s = sun(LOCATION.observer, date=target_date, tzinfo=IST)
     sunrise = s["sunrise"]
@@ -221,7 +221,7 @@ def _scrape_drikpanchang(target_date: datetime.date) -> dict | None:
 # DIVYAMANGALAM.COM PARENT WEBSITE ENGINE (PRIMARY SOURCE)
 # ────────────────────────────────────────────────────────────────────────────
 
-def _fetch_from_divyamangalam_site(target_date: datetime.date, city: str = "tirupati") -> dict | None:
+def _fetch_from_divyamangalam_site(target_date: datetime.date, city: str = "nellore") -> dict | None:
     """Fetch canonical Panchang, Vedic Clock, Investment & Speciality directly from divyamangalam.com."""
     import json, os
     bridge = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts", "fetch_divyamangalam_panchang.js")
@@ -289,7 +289,7 @@ def enrich_panchang(pdata: dict) -> dict:
 
         # Overwrite timing fields with live/computed values
         for key in [
-            "brahma_muhurta", "abhijit", "amrit_kaal", "vijaya_muhurta", "godhuli_muhurta",
+            "city", "brahma_muhurta", "abhijit", "amrit_kaal", "vijaya_muhurta", "godhuli_muhurta",
             "rahu_kaal", "yamagandam", "gulika", "sunrise", "sunset",
             "moon_rashi", "moon_rashi_idx", "karana", "choghadiya_good",
             "festivals", "speciality", "investment",

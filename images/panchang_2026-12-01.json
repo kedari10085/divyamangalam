@@ -25,27 +25,28 @@
   "nakshatra": "Magha (Pada 4)",
   "yoga": "Vaidhriti",
   "moon_rashi": "Simha (Leo)",
-  "rahu_kaal": "2:51 PM – 4:17 PM",
-  "yamagandam": "9:10 AM – 10:35 AM",
-  "gulika": "12:00 PM – 1:26 PM",
-  "abhijit": "11:38 AM – 12:23 PM",
-  "brahma_muhurta": "4:43 AM – 5:31 AM",
-  "amrit_kaal": "10:35 AM – 12:01 PM (Amrit Choghadiya)",
-  "sunrise": "6:19 AM",
-  "sunset": "5:42 PM",
+  "rahu_kaal": "2:49 PM – 4:14 PM",
+  "yamagandam": "9:08 AM – 10:33 AM",
+  "gulika": "11:58 AM – 1:24 PM",
+  "abhijit": "11:36 AM – 12:21 PM",
+  "brahma_muhurta": "4:42 AM – 5:30 AM",
+  "amrit_kaal": "10:33 AM – 11:58 AM (Amrit Choghadiya)",
+  "sunrise": "6:18 AM",
+  "sunset": "5:39 PM",
   "panchang_source": "divyamangalam.com_live",
-  "vijaya_muhurta": "1:54 PM – 2:40 PM",
-  "godhuli_muhurta": "5:18 PM – 6:06 PM",
+  "city": "nellore",
+  "vijaya_muhurta": "1:52 PM – 2:37 PM",
+  "godhuli_muhurta": "5:15 PM – 6:03 PM",
   "moon_rashi_idx": 4,
   "karana": "Bava",
   "choghadiya_good": [
     {
       "label": "Amrit",
-      "range": "10:35 AM – 12:01 PM"
+      "range": "10:33 AM – 11:58 AM"
     },
     {
       "label": "Shubh",
-      "range": "1:26 PM – 2:51 PM"
+      "range": "1:23 PM – 2:49 PM"
     }
   ],
   "festivals": [],
@@ -58,14 +59,14 @@
   },
   "investment": {
     "verdict": "Routine Only (Fierce & Aggressive Stars)",
-    "best_window": "Amrit (10:35 AM – 12:01 PM), Shubh (1:26 PM – 2:51 PM) | Abhijit: 11:38 AM – 12:23 PM",
-    "best_choghadiya": "Amrit (10:35 AM – 12:01 PM), Shubh (1:26 PM – 2:51 PM)",
-    "vijaya_muhurta": "1:54 PM – 2:40 PM",
+    "best_window": "Amrit (10:33 AM – 11:58 AM), Shubh (1:23 PM – 2:49 PM) | Abhijit: 11:36 AM – 12:21 PM",
+    "best_choghadiya": "Amrit (10:33 AM – 11:58 AM), Shubh (1:23 PM – 2:49 PM)",
+    "vijaya_muhurta": "1:52 PM – 2:37 PM",
     "gold_rating": "Avoid (25/100)",
     "property_rating": "Avoid (10/100)",
     "business_rating": "Avoid (10/100)",
     "card_line_1": "Gold: Avoid | Property: Avoid | Deals: Avoid",
-    "card_line_2": "Best Invest Window: Amrit (10:35 AM – 12:01 PM)",
-    "audio_advice": "For financial decisions and investments today: Gold purchase is rated Avoid, Property is Avoid, and Business deals are Avoid. The cleanest daytime investment windows are Amrit Choghadiya from 10:35 AM – 12:01 PM, and Abhijit Muhurta from 11:38 AM – 12:23 PM. Strictly avoid major financial commitments during Rahu Kaal from 2:51 PM – 4:17 PM."
+    "card_line_2": "Best Invest Window: Amrit (10:33 AM – 11:58 AM)",
+    "audio_advice": "For financial decisions and investments today: Gold purchase is rated Avoid, Property is Avoid, and Business deals are Avoid. The cleanest daytime investment windows are Amrit Choghadiya from 10:33 AM – 11:58 AM, and Abhijit Muhurta from 11:36 AM – 12:21 PM. Strictly avoid major financial commitments during Rahu Kaal from 2:49 PM – 4:14 PM."
   }
 }
