@@ -1,65 +1,49 @@
-[
-  {
+{
+  "date": "2026-12-02",
+  "type": "deity",
+  "isCustom": false,
+  "imageUrl": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/shiva_kailash.jpg",
+  "videoUrl": "",
+  "caption": "🕉️ Divya Mangalam — Daily Vedic Blessings (Live from divyamangalam.com)\n✦ ─────────────── ✦\n📅 2026-12-02 • Budhavara (Wednesday)\n\n🙏 DEITY OF THE DAY:\nLord Ganesha & Sage Vyasa\nTheme: Wisdom, sharp intellect, communication & fresh starts\n🌟 Today's Speciality: Budhavara (Ganesha Wisdom & Trade)\n\n✨ SACRED MANTRA:\nॐ गं गणपतये नमः\n“Salutations to the lord of beginnings and remover of all hurdles.”\n\n✦ ─────────────── ✦\n📜 TODAY'S PANCHANG (DivyaMangalam Lahiri Ephemeris):\n• 🌙 Tithi: Navami (Krishna Paksha)\n• ⭐ Nakshatra: Purva Phalguni (Pada 4)\n• 🔮 Yoga: Vishkamba\n• ⚠️ Rahu Kaal: 11:59 AM – 1:24 PM (avoid new beginnings)\n• ☀️ Abhijit Muhurta: 11:36 AM – 12:22 PM (Optimal window for auspicious beginnings)\n💰 Best Time to Invest: Labh (9:09 AM – 10:34 AM), Amrit (10:34 AM – 11:59 AM) | Abhijit: 11:36 AM – 12:22 PM (Routine Only (Fierce & Aggressive Stars))\n\n💬 SPIRITUAL REFLECTION:\n“May today's Purva Phalguni (Pada 4) nakshatra and Lord Ganesha & Sage Vyasa's divine blessings illuminate your path with clarity and inner peace.”\n\n✦ ─────────────── ✦\n🌿 Explore free Vedic tools, AI Palm Reading, Dosha analysis & complete scriptures:\n🔗 https://divyamangalam.com\nInstagram: @divyamangalam.info\n\n#DivyaMangalam #VedicAstrology #DailyPanchang #SanatanaDharma #HinduCalendar #Nakshatra #Tithi #RahuKaal #SpiritualWisdom #Jyotish #Bhakti #IndianTradition",
+  "panchang": {
     "date": "2026-12-02",
-    "type": "rashi",
-    "isCustom": false,
-    "imageUrl": "https://image.pollinations.ai/prompt/Vedic%20astrological%20golden%20celestial%20wheel%2C%2012%20illuminated%20golden%20rashi%20zodiac%20constellations%20glowing%20in%20cosmic%20indigo%20sky%2C%20ancient%20Sanskrit%20glyphs%2C%20sacred%20mandala%2C%20radiant%20starlight%2C%208k%20devotional%20masterpiece?width=1080&height=1080&nologo=true&model=flux",
-    "videoUrl": "",
-    "caption": "🌟 Divya Mangalam — Daily Rashi & Nakshatra Forecast\n✦ ─────────────── ✦\n📅 2026-12-02 • Budhavara (Wednesday)\n🌙 Transit Moon: Simha (Leo) • ⭐ Nakshatra: Purva Phalguni (Pada 4)\n\n⭐ HIGHLY BENEFITTED RASHIS TODAY (Chandrabalam Shubha):\nThese signs enjoy favorable lunar alignment today for career progress, financial decisions, and peaceful relationships:\n• ♉ Vrishabha (Taurus) — Family peace, comfort & vehicle happiness\n• ♍ Kanya (Virgo) — Meditation, restful sleep & spiritual growth\n• ♎ Tula (Libra) — High gains, networking & success\n• ♏ Vrischika (Scorpio) — Career leadership & milestone progress\n• ♐ Dhanu (Sagittarius) — Good fortune, spiritual joy & luck\n• ♑ Makara (Capricorn) — Research, mental depth & unexpected solutions\n• ♓ Meena (Pisces) — Victory over obstacles & renewed vitality\n\n⚠️ RASHIS TO PRACTICE MINDFULNESS & PATIENCE:\nSigns advised to pause on hasty financial speculation and avoid arguments today:\n• ♈ Mesha (Aries), ♊ Mithuna (Gemini), ♋ Karka (Cancer), ♌ Simha (Leo), ♒ Kumbha (Aquarius)\n💡 Sacred Remedy: Chant “ॐ नमः शिवाय” or light a ghee lamp at sunset for mental tranquility.\n\n✦ ─────────────── ✦\n🎨 TODAY'S COSMIC VIBRATIONS (Lord Budha (Mercury) / Ganesha):\n• 🎨 Lucky Colors: Emerald Green, Mint, Jade\n• 🔢 Lucky Numbers: 5, 14, 23\n• 🧭 Auspicious Direction: North (Uttara)\n\n✦ ─────────────── ✦\n🔮 Check your complete birth chart, Mangal Dosha & Sade Sati free:\n🔗 https://divyamangalam.com/dosha-check.html\nInstagram: @divyamangalam.info\n\n#RashiBhavishya #DailyHoroscope #VedicAstrology #Jyotish #ZodiacForecast #Chandrabalam #Nakshatra #DivyaMangalam #AstrologyToday #Horoscope2026 #SpiritualGuidance",
-    "panchang": {
-      "date": "2026-12-02",
-      "dayName": "Budhavara (Wednesday)",
-      "tithi": "Navami (Krishna Paksha)",
-      "nakshatra": "Purva Phalguni (Pada 4)",
-      "yoga": "Vishkamba",
-      "moonRashi": "Simha (Leo)",
-      "moonRashiIdx": 4,
-      "rahuKaal": "11:59 AM – 1:24 PM",
-      "yamagandam": "7:44 AM – 9:09 AM",
-      "gulikaKalam": "10:34 AM – 11:59 AM",
-      "abhijit": "11:36 AM – 12:22 PM",
-      "brahmaMuhurta": "4:43 AM – 5:31 AM",
-      "source": "divyamangalam.com_live",
-      "city": "nellore",
-      "vijayaMuhurta": "1:52 PM – 2:38 PM",
-      "godhuliMuhurta": "5:15 PM – 6:03 PM",
-      "amritKaal": "10:34 AM – 11:59 AM (Amrit Choghadiya)",
-      "sunrise": "6:19 AM",
-      "sunset": "5:39 PM",
-      "speciality": {
-        "title": "Budhavara (Ganesha Wisdom & Trade)",
-        "detail": "Star Nature: Fierce & Aggressive Stars",
-        "list": [
-          "Budhavara (Ganesha Wisdom & Trade)"
-        ]
-      },
-      "investment": {
-        "verdict": "Routine Only (Fierce & Aggressive Stars)",
-        "best_window": "Labh (9:09 AM – 10:34 AM), Amrit (10:34 AM – 11:59 AM) | Abhijit: 11:36 AM – 12:22 PM",
-        "best_choghadiya": "Labh (9:09 AM – 10:34 AM), Amrit (10:34 AM – 11:59 AM)",
-        "vijaya_muhurta": "1:52 PM – 2:38 PM",
-        "gold_rating": "Avoid (15/100)",
-        "property_rating": "Avoid (15/100)",
-        "business_rating": "Avoid (40/100)",
-        "card_line_1": "Gold: Avoid | Property: Avoid | Deals: Avoid",
-        "card_line_2": "Best Invest Window: Labh (9:09 AM – 10:34 AM)",
-        "audio_advice": "For financial decisions and investments today: Gold purchase is rated Avoid, Property is Avoid, and Business deals are Avoid. The cleanest daytime investment windows are Labh Choghadiya from 9:09 AM – 10:34 AM, and Abhijit Muhurta from 11:36 AM – 12:22 PM. Strictly avoid major financial commitments during Rahu Kaal from 11:59 AM – 1:24 PM."
-      }
+    "dayName": "Budhavara (Wednesday)",
+    "tithi": "Navami (Krishna Paksha)",
+    "nakshatra": "Purva Phalguni (Pada 4)",
+    "yoga": "Vishkamba",
+    "moonRashi": "Simha (Leo)",
+    "moonRashiIdx": 4,
+    "rahuKaal": "11:59 AM – 1:24 PM",
+    "yamagandam": "7:44 AM – 9:09 AM",
+    "gulikaKalam": "10:34 AM – 11:59 AM",
+    "abhijit": "11:36 AM – 12:22 PM",
+    "brahmaMuhurta": "4:43 AM – 5:31 AM",
+    "source": "divyamangalam.com_live",
+    "city": "nellore",
+    "vijayaMuhurta": "1:52 PM – 2:38 PM",
+    "godhuliMuhurta": "5:15 PM – 6:03 PM",
+    "amritKaal": "10:34 AM – 11:59 AM (Amrit Choghadiya)",
+    "sunrise": "6:19 AM",
+    "sunset": "5:39 PM",
+    "speciality": {
+      "title": "Budhavara (Ganesha Wisdom & Trade)",
+      "detail": "Star Nature: Fierce & Aggressive Stars",
+      "list": [
+        "Budhavara (Ganesha Wisdom & Trade)"
+      ]
     },
-    "timestamp": "2026-12-02T07:31:18.310Z"
+    "investment": {
+      "verdict": "Routine Only (Fierce & Aggressive Stars)",
+      "best_window": "Labh (9:09 AM – 10:34 AM), Amrit (10:34 AM – 11:59 AM) | Abhijit: 11:36 AM – 12:22 PM",
+      "best_choghadiya": "Labh (9:09 AM – 10:34 AM), Amrit (10:34 AM – 11:59 AM)",
+      "vijaya_muhurta": "1:52 PM – 2:38 PM",
+      "gold_rating": "Avoid (15/100)",
+      "property_rating": "Avoid (15/100)",
+      "business_rating": "Avoid (40/100)",
+      "card_line_1": "Gold: Avoid | Property: Avoid | Deals: Avoid",
+      "card_line_2": "Best Invest Window: Labh (9:09 AM – 10:34 AM)",
+      "audio_advice": "For financial decisions and investments today: Gold purchase is rated Avoid, Property is Avoid, and Business deals are Avoid. The cleanest daytime investment windows are Labh Choghadiya from 9:09 AM – 10:34 AM, and Abhijit Muhurta from 11:36 AM – 12:22 PM. Strictly avoid major financial commitments during Rahu Kaal from 11:59 AM – 1:24 PM."
+    }
   },
-  {
-    "id": "18390412702236001",
-    "type": "universal_reel",
-    "timestamp": "2026-12-02T11:09:53.245Z",
-    "permalink": "https://www.instagram.com/reel/DgcaeEWzuRr/",
-    "video_url": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_ganesha_motion_shorts.mp4"
-  },
-  {
-    "id": "17981904717137840",
-    "type": "universal_reel",
-    "timestamp": "2026-12-02T11:10:48.134Z",
-    "permalink": "https://www.instagram.com/reel/DgcalMdO4xU/",
-    "video_url": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/subh_muhurat_ganesha_2026-12-02.mp4"
-  }
-]
+  "timestamp": "2026-12-02T12:04:51.716Z"
+}
