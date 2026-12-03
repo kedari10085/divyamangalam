@@ -1,449 +1,846 @@
 #!/usr/bin/env python3
 """
-Divya Mangalam — Pure Music & Divine Motion Dance Video Generator
-Features:
-- 100% PURE SACRED MUSIC (Zero voiceover, zero description audio)
-- Dynamic Cosmic Dance / Motion (Rhythmic bass pulsation, lateral dance sway, rotating Agni ring of fire, radiating energy sparks)
-- High-definition typography for Sanskrit Stotrams
-- Supports 60s (Shorts) and up to 5 minutes (Full YouTube Video)
+Divya Mangalam — Multi-Song Humanoid Motion Devotional Video Engine
+====================================================================
+Replaces static circular artwork with full-bleed 3D/CGI humanoid devotional
+motion clips (`ai_clips/`), rotating daily/weekly across curated devotional
+stotrams per deity, paired with OpenType DirectWrite Sanskrit/Telugu lyrics
+and crisp non-overlapping layout.
+
+Supports both vertical 9:16 Reels/Shorts (`--mode shorts`) and widescreen
+16:9 YouTube Master (`--mode landscape`).
 """
 
-import os
-import sys
-import math
-import struct
+from __future__ import annotations
+
 import argparse
 import datetime
-import subprocess
 import json
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
-import imageio_ffmpeg
+import math
+import os
+import subprocess
+import sys
+import tempfile
+from typing import Any
 
-if hasattr(sys.stdout, 'reconfigure'):
-    sys.stdout.reconfigure(encoding='utf-8')
+for _mod, _pkg in [("cv2", "opencv-python-headless"), ("numpy", "numpy")]:
+    try:
+        __import__(_mod)
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", _pkg], check=False)
+
+import cv2
+import imageio_ffmpeg
+import numpy as np
+from PIL import Image, ImageDraw
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
 
-DURGA_SHLOKAS = [
-    ("अयि गिरिनन्दिनि नन्दितमेदिनि विश्वविनोदिनि नन्दसुते", "गिरिवरविन्ध्यशिरोऽधिनिवासिनि विष्णुविलासिनि जिष्णुनुते ।", "भगवति हे शितिकण्ठकुटुम्बिनि भूरिकुटुम्बिनि भूरिकृते", "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ १ ॥"),
-    ("सुरवरवर्षिणि दुर्धरधर्षिणि दुर्मुखमर्षिणि हर्षरते", "त्रिभुवनपोषिणि शङ्करतोषिणि किल्बिषमोषिणि घोषरते ।", "दनुजनिरोषिणि दितिसुतरोषिणि दुर्मदशोषिणि सिन्धुसुते", "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ २ ॥"),
-    ("अयि जगदम्ब मदम्ब कदम्बवनप्रियवासिनि हासरते", "शिखरिशिरोमणितुङ्गहिमालयशृङ्गनिजालयमध्यगते ।", "मधुमधुरे मधुकैटभगञ्जिनि कैटभभञ्जिनि रासरते", "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ ३ ॥"),
-    ("अयि शतखण्डविखण्डितरुण्डवितुण्डितशुण्डगजाधिपते", "रिपुगजगण्डविदारणचण्डपराक्रमशुण्डमृगाधिपते ।", "निजभुजदण्डनिपातितखण्डविपातितमुण्डभटाधिपते", "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ ४ ॥"),
-    ("धनुग्गृहसङ्गरनिर्गदशङ्गपरिश्रुतमौलिधृतोज्ज्वलिते", "निनदति नूपुरमञ्जुमणीगणमण्डितपादपयोरुहते ।", "कमलदलामलकोमलमन्दितपादपयोरुहशोभियुते", "जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते ॥ ५ ॥")
-]
+import ui_canvas_helper as _uch
 
-KRISHNA_SHLOKAS = [
-    ("अधरं मधुरं वदनं मधुरं नयनं मधुरं हसितं मधुरम् ।", "हृदयं मधुरं गमनं मधुरं मधुराधिपतेरखिलं मधुरम् ॥ १ ॥", "वचनं मधुरं चरितं मधुरं वसनं मधुरं वलितं मधुरम् ।", "चलितं मधुरं भ्रमितं मधुरं मधुराधिपतेरखिलं मधुरम् ॥ २ ॥"),
-    ("वेणुर्मधुरो रेणुर्मधुरः पाणिर्मधुरः पादौ मधुरौ ।", "नृत्यं मधुरं सख्यं मधुरं मधुराधिपतेरखिलं मधुरम् ॥ ३ ॥", "गीतं मधुरं पीतं मधुरं भुक्तं मधुरं सुप्तं मधुरम् ।", "रूपं मधुरं तिलकं मधुरं मधुराधिपतेरखिलं मधुरम् ॥ ४ ॥"),
-    ("करणं मधुरं तरणं मधुरं हरणं मधुरं रमणं मधुरम् ।", "वमितं मधुरं शमितं मधुरं मधुराधिपतेरखिलं मधुरम् ॥ ५ ॥", "गुञ्जा मधुरा माला मधुरा यमुना मधुरा वीची मधुरा ।", "सलिलं मधुरं कमलं मधुरं मधुराधिपतेरखिलं मधुरम् ॥ ६ ॥")
-]
+try:
+    from cinema_engine import detect_best_video_encoder
+except Exception:
+    def detect_best_video_encoder(ffmpeg_exe: str) -> list[str]:
+        return ["-c:v", "libx264", "-preset", "medium", "-crf", "20"]
 
-HANUMAN_SHLOKAS = [
-    ("जय हनुमान ज्ञान गुन सागर ।", "जय कपीस तिहुँ लोक उजागर ॥", "राम दूत अतुलित बल धामा ।", "अञ्जनि-पुत्र पवनसुत नामा ॥ १ ॥"),
-    ("महाबीर बिक्रम बजरङ्गी ।", "कुमति निवार सुमति के सङ्गी ॥", "कञ्चन बरन बिराज सुबेसा ।", "कानन कुण्डल कुञ्चित केसा ॥ २ ॥"),
-    ("हाथ बज्र औ ध्वजा बिराजै ।", "काँधे मूँज जनेऊ साजै ॥", "सङ्कर सुवन केसरीनन्दन ।", "तेज प्रताप महा जग बन्दन ॥ ३ ॥"),
-    ("बिद्यावान गुनी अति चातुर ।", "राम काज करिबे को आतुर ॥", "प्रभु चरित्र सुनिबे को रसिया ।", "राम लखन सीता मन बसिया ॥ ४ ॥")
-]
 
-SHIVA_SHLOKAS = [
-    ("जटाटवीगलज्जलप्रवाहपावितस्थले", "गलेऽवलम्ब्य लम्बितां भुजङ्गतुङ्गमालिकाम् ।", "डमड्डमड्डमड्डमन्निनादवड्डमर्वयं", "चकार चण्डताण्डवं तनोतु नः शिवः शिवम् ॥"),
-    ("जटाकटाहसम्भ्रमभ्रमन्निलिम्पनिर्झरी-", "विलोलवीचिवल्लरीविराजमानमूर्धनि ।", "धगद्धगद्धगज्ज्वलल्ललाटपट्टपावके", "किशोरचन्द्रशेखरे रतिः प्रतिक्षणं मम ॥"),
-    ("धराधरेन्द्रनन्दिनीविलासबन्धुबन्धुर-", "स्फुरद्दिगन्तसन्ततिप्रमोदमानमानसे ।", "कृपाकटाक्षधोरणीनिरुद्धदुर्धरापदि", "क्वचिद्दिगम्बरे मनो विनोदमेतु वस्तुनि ॥"),
-    ("सहस्रलोचनप्रभृत्यशेषलेखशेखर-", "प्रसूनधूलिधोरणीविधूसराङ्घ्रिपीठभूः ।", "भुजङ्गराजमालया निबद्धजाटजूटकः", "श्रियै चिराय जायतां चकोरबन्धुशेखरः ॥"),
-    ("ललाटचत्वरज्वलद्धनञ्जयस्फुलिङ्गभा-", "निपीतपञ्चसायकं नमन्निलिम्पनायकम् ।", "सुधामयूखलेखया विराजमानशेखरं", "महाकपालिसम्पदेशिरोजटालमस्तु नः ॥")
-]
+# ---------------------------------------------------------------------------
+# Multi-Song Rotating Catalog with Humanoid Motion Clip Pairing
+# ---------------------------------------------------------------------------
+DEITY_CATALOG: dict[str, dict[str, Any]] = {
+    "shiva": {
+        "name": "Lord Shiva (Someshwara)",
+        "vara": "SOMAVARA • LORD SHIVA",
+        "accent": [56, 189, 248, 255],
+        "accent_soft": [186, 230, 253, 255],
+        "particle_rgb": (140, 220, 255),
+        "fallback_art": "shiva_kailash.jpg",
+        "songs": [
+            {
+                "id": "shiva_tandava",
+                "title": "SHIVA TANDAVA STOTRAM",
+                "stotram_native": "॥ श्री शिव ताण्डव स्तोत्रम् ॥",
+                "music": "shiva_tandava.mp3",
+                "yt_fallback": "",
+                "motion_clips": ["shiva_motion_1.mp4", "shiva_motion_2.mp4"],
+                "verses": [
+                    ("जटाटवीगलज्जलप्रवाहपावितस्थले", "Jatatavi galajjala pravaha pavita sthale", "Whose sacred neck is consecrated by flowing Ganga waters"),
+                    ("गलेऽवलम्ब्य लम्बितां भुजङ्गतुङ्गमालिकाम्", "Gale avalambya lambitam bhujanga tunga malikam", "Adorned with the divine serpent garland Vasuki around His neck"),
+                    ("डमड्डमड्डमड्डमन्निनादवड्डमर्वयं", "Damad damad damad daman ninada vad damarvayam", "Sounding the cosmic damaru beat across all three worlds"),
+                    ("चकार चण्डताण्डवं तनोतु नः शिवः शिवम्", "Chakara chanda tandavam tanotu nah Shivah Shivam", "May Lord Shiva of cosmic Tandava bestow supreme peace upon us"),
+                ],
+            },
+            {
+                "id": "lingashtakam",
+                "title": "SRI LINGASHTAKAM",
+                "stotram_native": "॥ श्री लिङ्गाष्टकम् ॥",
+                "music": "karthika_lingashtakam_hq.mp3",
+                "yt_fallback": "",
+                "motion_clips": ["shiva_motion_2.mp4", "shiva_motion_1.mp4"],
+                "verses": [
+                    ("ब्रह्ममुरारिसुरार्चितलिङ्गम्", "Brahma Murari Surarchita Lingam", "Adored by Brahma, Vishnu, and all celestial Devas"),
+                    ("निर्मलभासितशोभितलिङ्गम्", "Nirmala Bhasita Shobhita Lingam", "Radiant with pure white vibhuti and divine serenity"),
+                    ("जन्मजदुःखविनाशकलिङ्गम्", "Janmaja Duhkha Vinashaka Lingam", "Dissolver of the sorrows of countless worldly births"),
+                    ("तत्प्रणमामि सदाशिवलिङ्गम्", "Tat Pranamami Sadashiva Lingam", "To that Eternal auspicious Sadashiva Lingam I bow in devotion"),
+                ],
+            },
+            {
+                "id": "karpoora_gauram",
+                "title": "KARPOORA GAURAM KARUNAVATARAM",
+                "stotram_native": "॥ कर्पूरगौरं करुणावतारम् ॥",
+                "music": "shiva_karpoora_gauram.mp3",
+                "yt_fallback": "-TA75qHlyK4",
+                "motion_clips": ["shiva_motion_2.mp4", "shiva_motion_1.mp4"],
+                "verses": [
+                    ("कर्पूरगौरं करुणावतारम्", "Karpoora Gauram Karunavataram", "Pure white like camphor, the very incarnation of compassion"),
+                    ("संसारसारं भुजगेन्द्रहारम्", "Samsara Saram Bhujagendra Haram", "Essence of the universe wearing the serpent king as garland"),
+                    ("सदा वसन्तं हृदयारविन्दे", "Sada Vasantam Hridayaravinde", "Ever dwelling joyfully within the lotus of every heart"),
+                    ("भवं भवानीसहितं नमामि", "Bhavam Bhavani Sahitam Namami", "Together with Mother Parvati, I bow to Lord Shankara"),
+                ],
+            },
+            {
+                "id": "bilvashtakam",
+                "title": "SRI BILVASHTAKAM",
+                "stotram_native": "॥ श्री बिल्वाष्टकम् ॥",
+                "music": "shiva_bilvashtakam.mp3",
+                "yt_fallback": "6rJExE8HGVg",
+                "motion_clips": ["shiva_motion_1.mp4", "shiva_motion_2.mp4"],
+                "verses": [
+                    ("त्रिदलं त्रिगुणाकारं त्रिनेत्रं च त्रियायुधम्", "Tridalam Trigunakaram Trinetram cha Triyayudham", "Sacred three-leafed Bilva embodying three gunas and Shiva's three eyes"),
+                    ("त्रिजन्मपापसंहारं एकबिल्वं शिवार्पणम्", "Trijanma Papa Samharam Ekabilvam Shivarpanam", "Destroying three lifetimes of karma — one Bilva offered to Shiva"),
+                    ("अखण्डबिल्वपत्रेण पूजिते नन्दिकेश्वरे", "Akhanda Bilva Patrena Pujite Nandikeshvare", "By worshipping Nandikeshvara with unbroken Bilva leaves"),
+                    ("शुद्ध्यन्ति सर्वपापेभ्यो एकबिल्वं शिवार्पणम्", "Shuddhyanti Sarva Papebhyo Ekabilvam Shivarpanam", "All inner impurities are cleansed through devotion to Mahadev"),
+                ],
+            },
+        ],
+    },
+    "hanuman": {
+        "name": "Lord Hanuman (Bajrangbali)",
+        "vara": "MANGALAVARA • LORD HANUMAN",
+        "accent": [249, 115, 22, 255],
+        "accent_soft": [254, 215, 170, 255],
+        "particle_rgb": (255, 185, 95),
+        "fallback_art": "hanuman_ji.jpg",
+        "songs": [
+            {
+                "id": "hanuman_chalisa",
+                "title": "SRI HANUMAN CHALISA",
+                "stotram_native": "॥ श्री हनुमान चालीसा ॥",
+                "music": "hanuman_tandav_dance.mp3",
+                "yt_fallback": "",
+                "motion_clips": ["hanuman_motion_1.mp4"],
+                "verses": [
+                    ("जय हनुमान ज्ञान गुन सागर", "Jaya Hanuman Jnana Guna Sagara", "Victory to Lord Hanuman, ocean of wisdom and supreme virtue"),
+                    ("जय कपीस तिहुँ लोक उजागर", "Jaya Kapisa Tihun Loka Ujagara", "Illuminator of all three worlds with fearless radiance"),
+                    ("संकट कटे मिटे सब पीरा", "Sankata Kate Mite Sab Peera", "Every crisis and suffering dissolves upon remembering Mahavir"),
+                    ("जो सुमिरै हनुमत बलबीरा", "Jo Sumirai Hanumat Balabira", "For all who meditate upon mighty Bajrangbali with pure heart"),
+                ],
+            },
+            {
+                "id": "sankatmochan",
+                "title": "SANKAT MOCHAN HANUMAN ASHTAK",
+                "stotram_native": "॥ सङ्कटमोचन हनुमानाष्टकम् ॥",
+                "music": "hanuman_sankatmochan.mp3",
+                "yt_fallback": "mUbi7EK6fu4",
+                "motion_clips": ["hanuman_motion_1.mp4"],
+                "verses": [
+                    ("बाल समय रवि भक्षि लियो तब", "Bal Samay Ravi Bhakshi Liyo Tab", "As a child You leaped to catch the glowing Sun itself"),
+                    ("तीनहुँ लोक भयो अँधियारो", "Teenahun Loka Bhayo Andhiyaro", "Leaving all three worlds in awe before Your boundless strength"),
+                    ("को नहिं जानत है जग में कपि", "Ko Nahin Janat Hai Jag Mein Kapi", "Who in this entire universe does not know Your grace"),
+                    ("संकटमोचन नाम तिहारो", "Sankat Mochan Naam Tiharo", "Remover of all fear and adversity — Your sacred Name"),
+                ],
+            },
+            {
+                "id": "maruti_stotram",
+                "title": "BHIMARUPI MAHARUDRA MARUTI",
+                "stotram_native": "॥ भीमरूपी महारुद्र मारुती स्तोत्रम् ॥",
+                "music": "hanuman_maruti_stotram.mp3",
+                "yt_fallback": "kK7Mc012FCk",
+                "motion_clips": ["hanuman_motion_1.mp4"],
+                "verses": [
+                    ("भीमरूपी महारुद्रा वज्रहनुमान मारुती", "Bhimarupi Maharudra Vajra Hanuman Maruti", "Mighty Rudra-incarnate whose body shines stronger than diamond"),
+                    ("वनारी अंजनीसूता रामदूता प्रभंजना", "Vanari Anjanisuta Ramaduta Prabhanjana", "Son of Anjani and the Wind, devoted messenger of Sri Rama"),
+                    ("महाबली प्राणदाता सकळां उठवी बळे", "Mahabali Pranadata Sakalam Uthavi Bale", "Bestower of life-force who uplifts devotees in every trial"),
+                    ("भूतप्रेतसमंधादी रोगव्याधी समस्तही", "Bhuta Preta Samandhadi Roga Vyadhi Samastahi", "May all fear, illness, and obstacles flee at Thy remembrance"),
+                ],
+            },
+        ],
+    },
+    "ganesha": {
+        "name": "Lord Ganesha (Vighnaharta)",
+        "vara": "BUDHAVARA • LORD GANESHA",
+        "accent": [16, 185, 129, 255],
+        "accent_soft": [167, 243, 208, 255],
+        "particle_rgb": (170, 250, 205),
+        "fallback_art": "ganesha_ji.jpg",
+        "songs": [
+            {
+                "id": "ganapati_atharvashirsha",
+                "title": "SRI GANAPATI ATHARVASHIRSHA",
+                "stotram_native": "॥ श्री गणपति अथर्वशीर्षम् ॥",
+                "music": "ganesha_atharvashirsha.mp3",
+                "yt_fallback": "",
+                "motion_clips": ["ganesha_motion_1.mp4", "ganesha_motion_2.mp4"],
+                "verses": [
+                    ("त्वमेव केवलं कर्तासि त्वमेव केवलं धर्तासि", "Tvameva Kevalam Kartasi Tvameva Kevalam Dhartasi", "You alone are the cosmic Creator and Sustainer of existence"),
+                    ("त्वमेव सर्वं खल्विदं ब्रह्मासि", "Tvameva Sarvam Khalvidam Brahmasi", "Verily You alone are the manifest Supreme Brahman"),
+                    ("वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ", "Vakratunda Mahakaya Suryakoti Samaprabha", "Curved-trunked Lord radiant with the brilliance of a crore suns"),
+                    ("निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा", "Nirvighnam Kuru Me Deva Sarva Karyeshu Sarvada", "Clear all obstacles from every noble undertaking always"),
+                ],
+            },
+            {
+                "id": "ganesha_pancharatnam",
+                "title": "SRI GANESHA PANCHARATNAM",
+                "stotram_native": "॥ श्री गणेश पञ्चरत्नम् ॥",
+                "music": "ganesha_pancharatnam.mp3",
+                "yt_fallback": "guZR2_MS5ec",
+                "motion_clips": ["ganesha_motion_1.mp4", "ganesha_motion_2.mp4"],
+                "verses": [
+                    ("मुदाकरात्तमोदकं सदा विमुक्तिसाधकम्", "Mudakaratta Modakam Sada Vimukti Sadhakam", "Holding the sweet Modak with joy, grantor of inner liberation"),
+                    ("कलाधरावतंसकं विलासिलोकरक्षकम्", "Kaladharavatamsakam Vilasiloka Rakshakam", "Crowned by the crescent moon, protector of every realm"),
+                    ("अनायकैकनायकं विनाशितेभदैत्यकम्", "Anayakaika Nayakam Vinasitebha Daityakam", "Supreme leader of the unguided, vanquisher of darkness"),
+                    ("नताशुभाशुनाशकं नमामि तं विनायकम्", "Natashubhashu Nashakam Namami Tam Vinayakam", "Destroyer of inauspiciousness — I bow to Sri Vinayaka"),
+                ],
+            },
+            {
+                "id": "sukhakarta_dukhaharta",
+                "title": "SUKHAKARTA DUKHAHARTA AARTI",
+                "stotram_native": "॥ सुखकर्ता दुखहर्ता आरती ॥",
+                "music": "ganesha_sukhakarta.mp3",
+                "yt_fallback": "If8nktZ1hqM",
+                "motion_clips": ["ganesha_motion_2.mp4", "ganesha_motion_1.mp4"],
+                "verses": [
+                    ("सुखकर्ता दुखहर्ता वार्ता विघ्नाची", "Sukhakarta Dukhaharta Varta Vighnachi", "Giver of joy, remover of sorrow and every obstacle"),
+                    ("नुरवी पुरवी प्रेम कृपा जयाची", "Nuravi Puravi Prema Kripa Jayachi", "Whose boundless love and grace fills every home completely"),
+                    ("लंबोदर पीतांबर फणिवरबंधना", "Lambodara Pitambara Phanivarabandhana", "Robed in auspicious yellow silk, crowned with divine glory"),
+                    ("जय देव जय देव जय मंगलमूर्ती", "Jaya Deva Jaya Deva Jaya Mangalamurti", "Victory to the embodiment of auspiciousness — Ganpati Bappa Morya"),
+                ],
+            },
+        ],
+    },
+    "venkateswara": {
+        "name": "Lord Venkateswara (Govinda)",
+        "vara": "GURUVARA • LORD VENKATESWARA",
+        "accent": [251, 191, 36, 255],
+        "accent_soft": [254, 240, 138, 255],
+        "particle_rgb": (255, 226, 130),
+        "fallback_art": "venkateswara_swamy.jpg",
+        "songs": [
+            {
+                "id": "venkateswara_suprabhatam",
+                "title": "SRI VENKATESWARA SUPRABHATAM",
+                "stotram_native": "॥ श्री वेङ्कटेश्वर सुप्रभातम् ॥",
+                "music": "venkateswara_suprabhatam_5min.mp3",
+                "yt_fallback": "",
+                "motion_clips": ["venkateswara_motion_1.mp4", "venkateswara_motion_2.mp4"],
+                "verses": [
+                    ("कौसल्या सुप्रजा राम पूर्वा सन्ध्या प्रवर्तते", "Kausalya Supraja Rama Purva Sandhya Pravartate", "Awake, O Lord of Tirumala, cosmic dawn rises over the sacred hills"),
+                    ("उत्तिष्ठ नरशार्दूल कर्तव्यं दैवमाह्निकम्", "Uttishtha Narashardula Kartavyam Daivamahnikam", "Arise O Supreme Protector to bless devotees with auspicious order"),
+                    ("कमलाकुचचूचुककुङ्कुमतो नियतारुणितातुलनीलतनो", "Kamalakucha Chuchuka Kunkumato", "Lord Srinivasa whose sacred heart bears Goddess Lakshmi's grace"),
+                    ("कमलायतलोचन लोकपते विजयी भव वेङ्कटशैलपते", "Kamalayata Lochana Lokapate Vijayi Bhava", "May the Lord of Venkata Hills bestow prosperity upon the world"),
+                ],
+            },
+            {
+                "id": "om_namo_venkatesaya",
+                "title": "OM NAMO VENKATESAYA CHANT",
+                "stotram_native": "॥ ॐ नमो वेङ्कटेशाय ॥",
+                "music": "venkateswara_om_namo.mp3",
+                "yt_fallback": "SHjQb9nVvRM",
+                "motion_clips": ["venkateswara_motion_2.mp4", "venkateswara_motion_1.mp4"],
+                "verses": [
+                    ("ॐ नमो वेङ्कटेशाय तिरुमल वासाय", "Om Namo Venkatesaya Tirumala Vasaya", "Salutations to Lord Venkateswara dwelling upon Saptagiri hills"),
+                    ("श्रीनिवासाय गोविन्दाय नमो नमः", "Srinivasaya Govindaya Namo Namah", "Abode of Goddess Sri, eternal protector Govinda"),
+                    ("सप्तगिरि नाथाय सकल वरदाय", "Saptagiri Nathaya Sakala Varadaya", "Lord of the Seven Hills, grantor of every noble blessing"),
+                    ("कलिदोष निवारणाय कृष्णाय नमः", "Kalidosha Nivaranaya Krishnaya Namah", "Dispeller of Kaliyuga's shadows — Govinda Govinda"),
+                ],
+            },
+            {
+                "id": "govinda_namalu",
+                "title": "SRINIVASA GOVINDA NAMALU",
+                "stotram_native": "॥ श्री गोविन्द नामालु ॥",
+                "music": "venkateswara_govinda_namalu.mp3",
+                "yt_fallback": "KQO22EmHZ2U",
+                "motion_clips": ["venkateswara_motion_1.mp4", "venkateswara_motion_2.mp4"],
+                "verses": [
+                    ("श्रीनिवासा गोविन्दा श्री वेङ्कटेशा गोविन्दा", "Srinivasa Govinda Sri Venkatesa Govinda", "Chant the liberating name of Srinivasa Govinda"),
+                    ("भक्तवत्सला गोविन्दा भागवतप्रिया गोविन्दा", "Bhaktavatsala Govinda Bhagavatapriya Govinda", "Compassionate toward devotees and beloved of the wise"),
+                    ("आनन्दनिलया गोविन्दा अनाथरक्षका गोविन्दा", "Anandanilaya Govinda Anatharakshaka Govinda", "Residing in Ananda Nilayam, refuge for every seeking soul"),
+                    ("गोविन्द हरि गोविन्द वेङ्कटरमणा गोविन्दा", "Govinda Hari Govinda Venkataramana Govinda", "Glory to Sri Hari, Lord of the Seven Sacred Hills"),
+                ],
+            },
+            {
+                "id": "brahmamokkate_veena",
+                "title": "ANNAMAYYA BRAHMAMOKKATE",
+                "stotram_native": "॥ బ్రహ్మమొక్కటే పరబ్రహ్మమొక్కటే ॥",
+                "music": "brahmamokkate_veena.mp3",
+                "yt_fallback": "DsghHxf5FdE",
+                "motion_clips": ["krishna_motion_1.mp4", "venkateswara_motion_1.mp4"],
+                "verses": [
+                    ("బ్రహ్మమొక్కటే పరబ్రహ్మమొక్కటే", "Brahmamokkate Parabrahmamokkate", "The Supreme Reality dwelling in every being is One alone"),
+                    ("కందువగు హీనాధికము లిందు లేవు", "Kanduvagu Heenadhikamulindu Levu", "No high or low exists here — Sri Hari is the inner soul of all"),
+                    ("అందరికి శ్రీహరే అంతరాత్మ", "Andariki Srihare Antaratma", "One Supreme Lord shines equally inside king and humble worker"),
+                    ("అదియు శ్రీ వేంకటేశ్వరుని నామమొక్కటే", "Adiyu Sri Venkateswaruni Namamokkate", "Equally liberating all souls is Sri Venkateswara's sacred Name"),
+                ],
+            },
+        ],
+    },
+    "krishna": {
+        "name": "Lord Sri Krishna",
+        "vara": "DIVINE FLUTE • SRI KRISHNA",
+        "accent": [59, 130, 246, 255],
+        "accent_soft": [191, 219, 254, 255],
+        "particle_rgb": (175, 220, 255),
+        "fallback_art": "krishna_ji.jpg",
+        "songs": [
+            {
+                "id": "krishna_flute",
+                "title": "SRI KRISHNA MAHA MANTRA",
+                "stotram_native": "॥ ॐ नमो भगवते वासुदेवाय ॥",
+                "music": "krishna_divine_flute.mp3",
+                "yt_fallback": "",
+                "motion_clips": ["krishna_motion_1.mp4"],
+                "verses": [
+                    ("कस्तूरी तिलकं ललाटपटले वक्षःस्थले कौस्तुभम्", "Kasturi Tilakam Lalata Patale", "With musk tilak on His forehead and radiant Kaustubha gem"),
+                    ("वसुदेवसुतं देवं कंसचाणूरमर्दनम्", "Vasudevasutam Devam Kamsa Chanura Mardanam", "Beloved Son of Vasudeva, vanquisher of dark forces"),
+                    ("देवकीपरमानन्दं कृष्णं वन्दे जगद्गुरुम्", "Devaki Paramanandam Krishnam Vande Jagadgurum", "Supreme Teacher of the Gita — I bow to Sri Krishna"),
+                    ("हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे", "Hare Krishna Hare Krishna Krishna Krishna Hare Hare", "May Vrindavan's sacred flute fill our lives with eternal joy"),
+                ],
+            },
+            {
+                "id": "brahmamokkate_krishna",
+                "title": "ANNAMAYYA BRAHMAMOKKATE VEENA",
+                "stotram_native": "॥ బ్రహ్మమొక్కటే పరబ్రహ్మమొక్కటే ॥",
+                "music": "brahmamokkate_veena.mp3",
+                "yt_fallback": "",
+                "motion_clips": ["krishna_motion_1.mp4"],
+                "verses": [
+                    ("బ్రహ్మమొక్కటే పరబ్రహ్మమొక్కటే", "Brahmamokkate Parabrahmamokkate", "The Supreme Reality dwelling in every being is One alone"),
+                    ("అందరికి శ్రీహరే అంతరాత్మ", "Andariki Srihare Antaratma", "One Inner Spirit illuminates every creature across creation"),
+                    ("వరుస పరిమళముపై వాయువునొకటే", "Varusa Parimalamupai Vayuvunokkate", "The same gentle breeze embraces earth and fragrant blossoms alike"),
+                    ("కడపటికి శ్రీ వేంకటేశ్వరుని నామమొక్కటే", "Sri Venkateswaruni Namamokkate", "Through devotion and equality we realize the Divine within"),
+                ],
+            },
+        ],
+    },
+    "durga": {
+        "name": "Maa Durga & Mahalakshmi",
+        "vara": "SHUKRAVARA • MAA DURGA & LAKSHMI",
+        "accent": [244, 114, 182, 255],
+        "accent_soft": [251, 207, 232, 255],
+        "particle_rgb": (255, 195, 225),
+        "fallback_art": "durga_mata.jpg",
+        "songs": [
+            {
+                "id": "aigiri_nandini",
+                "title": "MAHISHASURA MARDINI STOTRAM",
+                "stotram_native": "॥ श्री महिषासुरमर्दिनी स्तोत्रम् ॥",
+                "music": "aigiri_nandini_dance.mp3",
+                "yt_fallback": "",
+                "motion_clips": ["durga_motion_1.mp4"],
+                "verses": [
+                    ("अयि गिरिनन्दिनि नन्दितमेदिनि विश्वविनोदिनि नन्दिनुते", "Aigiri Nandini Nandita Medini Vishvavinodini Nandinute", "O Daughter of the Mountain, bringer of joy to the entire universe"),
+                    ("गिरिवरविन्ध्यशिरोऽधिनिवासिनि विष्णुविलासिनि जिष्णुनुते", "Girivara Vindhya Shirodhini Vasini Vishnuvilasini Jishnunute", "Residing gracefully on Vindhya peaks, worshipped by celestials"),
+                    ("भगवति हे शितिकण्ठकुटुम्बिनि भूरिकुटुम्बिनि भूरिकृते", "Bhagavati He Shitikantha Kutumbini", "Supreme Mother whose vast family encompasses all creation"),
+                    ("जय जय हे महिषासुरमर्दिनि रम्यकपर्दिनि शैलसुते", "Jaya Jaya He Mahishasura Mardini", "Victory to the fearless Mother Durga — dispeller of all darkness"),
+                ],
+            },
+            {
+                "id": "mahalakshmi_ashtakam",
+                "title": "SRI MAHALAKSHMI ASHTAKAM",
+                "stotram_native": "॥ श्री महालक्ष्म्यष्टकम् ॥",
+                "music": "durga_mahalakshmi_ashtakam.mp3",
+                "yt_fallback": "FrUa0ovoZJQ",
+                "motion_clips": ["durga_motion_1.mp4"],
+                "verses": [
+                    ("नमस्तेऽस्तु महामाये श्रीपीठे सुरपूजिते", "Namastestu Mahamaye Sripithe Surapujite", "Salutations to Goddess Mahalakshmi enthroned in sacred radiance"),
+                    ("शङ्खचक्रगदाहस्ते महालक्ष्मि नमोऽस्तु ते", "Shankha Chakra Gada Haste Mahalakshmi Namostu Te", "Holding conch, discus, and mace — we bow to Mother of Abundance"),
+                    ("सिद्धिबुद्धिप्रदे देवि भुक्तिमुक्तिप्रदायिनि", "Siddhi Buddhi Prade Devi Bhukti Mukti Pradayini", "Bestower of wisdom, prosperity, and ultimate spiritual freedom"),
+                    ("सर्वज्ञे सर्ववरदे सर्वदुष्टभयङ्करि", "Sarvajne Sarva Varade Mahalakshmi Namostu Te", "May Goddess Mahalakshmi bless our household with peace & grace"),
+                ],
+            },
+            {
+                "id": "ya_devi_sarvabhuteshu",
+                "title": "DEVI SUKTAM (YA DEVI)",
+                "stotram_native": "॥ या देवी सर्वभूतेषु ॥",
+                "music": "durga_ya_devi.mp3",
+                "yt_fallback": "rGVjz_bKLT8",
+                "motion_clips": ["durga_motion_1.mp4"],
+                "verses": [
+                    ("या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता", "Ya Devi Sarvabhuteshu Shakti Rupena Samsthita", "To the Divine Mother abiding in all beings as pure Strength"),
+                    ("या देवी सर्वभूतेषु लक्ष्मीरूपेण संस्थिता", "Ya Devi Sarvabhuteshu Lakshmi Rupena Samsthita", "Who dwells everywhere as abundance, harmony, and fortune"),
+                    ("या देवी सर्वभूतेषु बुद्धिरूपेण संस्थिता", "Ya Devi Sarvabhuteshu Buddhi Rupena Samsthita", "Who shines within every heart as clear discerning wisdom"),
+                    ("नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः", "Namastasyai Namastasyai Namastasyai Namo Namah", "Salutations again and again to Adi Parashakti"),
+                ],
+            },
+        ],
+    },
+    "ayyappa": {
+        "name": "Lord Ayyappa (Manikandan)",
+        "vara": "SHANIVARA • LORD AYYAPPA",
+        "accent": [245, 158, 11, 255],
+        "accent_soft": [253, 230, 138, 255],
+        "particle_rgb": (255, 210, 120),
+        "fallback_art": "ayyappa_swamy.jpg",
+        "songs": [
+            {
+                "id": "harivarasanam",
+                "title": "SRI HARIVARASANAM",
+                "stotram_native": "॥ श्री हरिहरासनम् ॥",
+                "music": "harivarasanam_ayyappa_5min.mp3",
+                "yt_fallback": "",
+                "motion_clips": ["ayyappa_motion_1.mp4", "ayyappa_motion_2.mp4"],
+                "verses": [
+                    ("हरिवरासनं विश्वमोहनम्", "Harivarasanam Vishvamohanam", "Enthroned in Hari's grace, enchanting all the universe"),
+                    ("हरिदधीश्वरं आराध्यपादुकम्", "Haridadhishvaram Aradhyapadukam", "Worshipped by Devas at the sacred Eighteen Steps"),
+                    ("अरिविमर्दनं नित्यनर्तनम्", "Arivimardanam Nityanartanam", "Vanquisher of inner ego, eternal serene dancer of Dharma"),
+                    ("हरिहरात्मजं देवमाश्रये", "Hariharatmajam Devamashraye", "I take complete refuge in Lord Ayyappa, Son of Hari & Hara"),
+                ],
+            },
+            {
+                "id": "swamiye_saranam",
+                "title": "SWAMIYE SARANAM AYYAPPA",
+                "stotram_native": "॥ स्वामिये शरणम्यप्पा ॥",
+                "music": "swamiye_saranam_ayyappa_5min.mp3",
+                "yt_fallback": "",
+                "motion_clips": ["ayyappa_motion_2.mp4", "ayyappa_motion_1.mp4"],
+                "verses": [
+                    ("स्वामिये शरणम् अय्यप्पा", "Swamiye Saranam Ayyappa", "O Lord Ayyappa of Sabarimala, Thou art our sole refuge"),
+                    ("कलिदोष निवारण शबरीगिरीशा", "Kalidosha Nivarana Shabarigirisha", "Dispeller of trials, shining atop sacred Sabari hills"),
+                    ("भक्तजन रक्षक मणिकण्ठ देवा", "Bhaktajana Rakshaka Manikanta Deva", "Protector of disciplined seekers, beloved Manikanda"),
+                    ("शरणम् शरणम् अय्यप्पा स्वामी", "Saranam Saranam Ayyappa Swami", "Lead us forward with courage, purity, and inner stillness"),
+                ],
+            },
+            {
+                "id": "ayyappa_suprabhatam",
+                "title": "SRI AYYAPPA SUPRABHATAM",
+                "stotram_native": "॥ श्री अय्यप्प सुप्रभातम् ॥",
+                "music": "ayyappa_suprabhatam.mp3",
+                "yt_fallback": "pi4dXl2qduM",
+                "motion_clips": ["ayyappa_motion_1.mp4", "ayyappa_motion_2.mp4"],
+                "verses": [
+                    ("उत्तिष्ठोत्तिष्ठ हे स्वामिन् उत्तिष्ठ करुणानिधे", "Uttishtottishtha He Swamin Uttishtha Karunanidhe", "Awake O Ocean of Compassion upon Sabari Malai"),
+                    ("पम्पातीर निवासिनं शबरीशं भजाम्यहम्", "Pampatira Nivasinam Shabarisham Bhajamyaham", "Dwelling by sacred Pampa river, bestower of Dharmic strength"),
+                    ("शान्तिप्रदं सत्त्वगुणं धर्मशास्तारमाश्रये", "Shantipradam Sattvagunam Dharmashastaram Ashraye", "Grantor of peace and self-mastery — Dharma Shastha"),
+                    ("स्वामिये शरणम् अय्यप्पा", "Swamiye Saranam Ayyappa", "Bless all devotees with protection, health, and harmony"),
+                ],
+            },
+        ],
+    },
+    "surya": {
+        "name": "Bhagavan Surya Narayana",
+        "vara": "RAVIVARA • BHAGAVAN SURYA",
+        "accent": [245, 158, 11, 255],
+        "accent_soft": [254, 240, 138, 255],
+        "particle_rgb": (255, 215, 115),
+        "fallback_art": "surya_bhagavan.jpg",
+        "songs": [
+            {
+                "id": "aditya_hrudayam",
+                "title": "SRI ADITYA HRUDAYAM STOTRAM",
+                "stotram_native": "॥ श्री आदित्यहृदय स्तोत्रम् ॥",
+                "music": "aditya_hrudayam.mp3",
+                "yt_fallback": "",
+                "motion_clips": ["surya_motion_1.mp4"],
+                "verses": [
+                    ("आदित्यहृदयं पुण्यं सर्वशत्रुविनाशनम्", "Aditya Hrudayam Punyam Sarva Shatru Vinashanam", "Sacred hymn illuminating the Sun of invincible vitality"),
+                    ("जयावहं जपेन्नित्यमक्षय्यं परमं शिवम्", "Jayavaham Japen Nityam Akshayyam Paramam Shivam", "Chanted daily to conquer doubt and awaken fearless triumph"),
+                    ("रश्मिमन्तं समुद्यन्तं देवासुरनमस्कृतम्", "Rashmimantam Samudyantam Devasura Namaskrutam", "Rising radiant across cosmic horizons, revered by all realms"),
+                    ("नमः सवित्रे जगदेकचक्षुषे", "Namah Savitre Jagadeka Chakshushe", "Salutations to Surya Narayana, eternal Eye of the Universe"),
+                ],
+            },
+            {
+                "id": "surya_ashtakam",
+                "title": "SRI SURYA ASHTAKAM",
+                "stotram_native": "॥ श्री सूर्याष्टकम् ॥",
+                "music": "surya_ashtakam.mp3",
+                "yt_fallback": "Aqj_43BYhOc",
+                "motion_clips": ["surya_motion_1.mp4"],
+                "verses": [
+                    ("आदिदेव नमस्तुभ्यं प्रसीद मम भास्कर", "Adideva Namastubhyam Prasida Mama Bhaskara", "O Primal Light Bhaskara, shine grace upon our lives"),
+                    ("दिवाकर नमस्तुभ्यं प्रभाकर नमोऽस्तु ते", "Divakara Namastubhyam Prabhakara Namostu Te", "Maker of day and boundless brilliance, salutations to Thee"),
+                    ("सप्ताश्वरथमारूढं प्रचण्डं कश्यपात्मजम्", "Saptashva Ratha Marudham Prachandam Kashyapatmajam", "Riding the golden chariot drawn by seven cosmic horses"),
+                    ("लोहितं सर्वलोकैकचक्षुः सूर्य नमोऽस्तु ते", "Sarva Lokaika Chakshuh Surya Namostu Te", "Bestower of clear vision, vitality, and radiant health"),
+                ],
+            },
+            {
+                "id": "surya_gayatri",
+                "title": "SRI SURYA GAYATRI MANTRA",
+                "stotram_native": "॥ श्री सूर्य गायत्री मन्त्रः ॥",
+                "music": "surya_gayatri_sunrise.mp3",
+                "yt_fallback": "1rka7b5NMMA",
+                "motion_clips": ["surya_motion_1.mp4"],
+                "verses": [
+                    ("ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यम्", "Om Bhur Bhuvah Svah Tat Savitur Varenyam", "We meditate upon the supreme spiritual splendor of Savitur"),
+                    ("भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात्", "Bhargo Devasya Dhimahi Dhiyo Yo Nah Prachodayat", "May That Cosmic Sun illuminate and inspire our intellect"),
+                    ("ॐ भास्कराय विद्महे महाद्युतिकराय धीमहि", "Om Bhaskaraya Vidmahe Mahadyutikaraya Dhimahi", "Seeking the boundless golden brilliance of Aditya"),
+                    ("तन्नो आदित्यः प्रचोदयात्", "Tanno Adityah Prachodayat", "Awaken inner clarity, energy, and auspiciousness every dawn"),
+                ],
+            },
+        ],
+    },
+}
 
-SURYA_SHLOKAS = [
-    ("ततो युद्धपरिश्रान्तं समरे चिन्तया स्थितम् ।", "रावणं चाग्रतो दृष्ट्वा युद्धाय समुपस्थितम् ॥", "दैवतैश्च समागम्य द्रष्टुमभ्यागतो रणम् ।", "उपागम्याब्रवीद्राममगस्त्यो भगवानृषिः ॥"),
-    ("राम राम महाबाहो शृणु गुह्यं सनातनम् ।", "येन सर्वानरीन् वत्स समरे विजयिष्यसि ॥", "आदित्यहृदयं पुण्यं सर्वशत्रुविनाशनम् ।", "जयावहं जपेन्नित्यमक्षयं परमं शिवम् ॥"),
-    ("सर्वमङ्गलमाङ्गल्यं सर्वपापप्रणाशनम् ।", "चिन्ताशोकप्रशमनमायुर्वर्धनमुत्तमम् ॥", "रश्मिमन्तं समुद्यन्तं देवासुरनमस्कृतम् ।", "पूजयस्व विवस्वन्तं भास्करं भुवनेश्वरम् ॥"),
-    ("सर्वदेवात्मको ह्येष तेजस्वी रश्मिभावनः ।", "एष देवासुरगणांल्लोकान् पाति गभस्तिभिः ॥", "एष ब्रह्मा च विष्णुश्च शिवः स्कन्दः प्रजापतिः ।", "महेन्द्रो धनदः कालो यमः सोमो ह्यपां पतिः ॥"),
-    ("नमः पूर्वाय गिरये पश्चिमायाद्रये नमः ।", "ज्योतिर्गणानां पतये दिनाधिपतये नमः ॥", "जयाय जयभद्राय हर्यश्वाय नमो नमः ।", "नमो नमः सहस्रांशो आदित्याय नमो नमः ॥")
-]
 
-GANESHA_SHLOKAS = [
-    ("प्रणम्य शिरसा देवं गौरीपुत्रं विनायकम् ।", "भक्तावासं स्मरेन्नित्यमायुःकामार्थसिद्धये ॥ १ ॥", "प्रथमं वक्रतुण्डं च एकदन्तं द्वितीयकम् ।", "तृतीयं कृष्णपिङ्गाक्षं गजवक्त्रं चतुर्थकम् ॥ २ ॥"),
-    ("लम्बोदरं पञ्चमं च षष्ठं विकटमेव च ।", "सप्तमं विघ्नराजेन्द्रं धूम्रवर्णं तथाष्टमम् ॥ ३ ॥", "नवमं भालचन्द्रं च दशमं तु विनायकम् ।", "एकादशं गणपतिं द्वादशं तु गजाननम् ॥ ४ ॥"),
-    ("द्वादशैतानि नामानि त्रिसन्ध्यं यः पठेन्नरः ।", "न च विघ्नभयं तस्य सर्वसिद्धिकरं प्रभो ॥ ५ ॥", "विद्यार्थी लभते विद्यां धनार्थी लभते धनम् ।", "पुत्रार्थी लभते पुत्रान् मोक्षार्थी लभते गतिम् ॥ ६ ॥")
-]
+def select_song_for_deity(deity_key: str, target_date: datetime.date, song_index: int | None = None) -> tuple[dict[str, Any], dict[str, Any], int]:
+    """Deterministically rotate songs across weeks/dates unless song_index is explicitly pinned."""
+    cfg = DEITY_CATALOG.get(deity_key.lower(), DEITY_CATALOG["shiva"])
+    songs = cfg["songs"]
+    if song_index is not None:
+        idx = int(song_index) % len(songs)
+    else:
+        # iso_week rotates sequentially for each weekday recurrence (Week 48 -> 0, Week 49 -> 1, ...)
+        idx = (target_date.isocalendar().week) % len(songs)
+    return cfg, songs[idx], idx
 
-VENKATESWARA_SHLOKAS = [
-    ("कौसल्या सुप्रजा राम पूर्वा सन्ध्या प्रवर्तते ।", "उत्तिष्ठ नरशार्दूल कर्तव्यं दैवनिह्निकम् ॥ १ ॥", "उत्तिष्ठोत्तिष्ठ गोविन्द उत्तिष्ठ गरुडध्वज ।", "उत्तिष्ठ कमलाकान्त त्रैलोक्यं मङ्गलं कुरु ॥ २ ॥"),
-    ("मातस्समस्तजगतां मधुकैटभारेः", "वक्षोविहारिणि मनोहरदिव्यरूपे ।", "श्रीपद्मवासिनि महोन्नतदीप्तिधाम्ने", "श्रीवेङ्कटेशदयिते तव सुप्रभातम् ॥ ३ ॥"),
-    ("तव सुप्रभातमरविन्दलोचने", "भवतु प्रसन्नमुखचन्द्रमण्डले ।", "विधिशङ्करेन्द्रवनिताभिरर्चिते", "वृषशैलेशदयिते दयानिधे ॥ ४ ॥")
-]
 
-AYYAPPA_SHLOKAS = [
-    ("हरिवरासनं विश्वमोहनम् ।", "हरिदधीश्वरम् आराध्यपादुकम् ।", "अरिविमर्दनं नित्यनर्तनम् ।", "हरिवरात्मजं देवमाश्रये ॥ १ ॥"),
-    ("शरणकीर्तनं शक्तमानसम् ।", "भरणलोलुपं नर्तनालसम् ।", "अरुणभासुरं भूतनायकम् ।", "हरिवरात्मजं देवमाश्रये ॥ २ ॥"),
-    ("प्रणयसत्यकं प्राणनायकम् ।", "प्रणतरक्षकं पन्नगाभरणम् ।", "प्रणवदर्पणं भद्रमोहनम् ।", "हरिवरात्मजं देवमाश्रये ॥ ३ ॥"),
-    ("तुरगवाहनं सुन्दराननम् ।", "वरगदाधरं वेदवर्णितम् ।", "गुरुकृपाकरं कीर्तनप्रियम् ।", "हरिवरात्मजं देवमाश्रये ॥ ४ ॥")
-]
+def _ensure_music_file(song: dict[str, Any], ffmpeg_exe: str, out_wav: str, duration: float) -> str:
+    audio_dir = os.path.join(BASE_DIR, "audio")
+    os.makedirs(audio_dir, exist_ok=True)
+    mp3_path = os.path.join(audio_dir, song["music"])
 
-def render_dance_video(deity="shiva", mode="shorts", duration=60.0, output_mp4=None):
+    if not os.path.exists(mp3_path) or os.path.getsize(mp3_path) < 50_000:
+        yt_id = song.get("yt_fallback", "")
+        if yt_id:
+            print(f"[AUDIO] Fetching missing track from YT ({yt_id}) -> {song['music']}...")
+            raw_m4a = mp3_path + ".tmp.m4a"
+            subprocess.run(
+                [sys.executable, "-m", "yt_dlp", "--no-warnings", "--ffmpeg-location", ffmpeg_exe,
+                 "-f", "ba[ext=m4a]/ba/best", "--download-sections", "*00:10-01:40", "-o", raw_m4a,
+                 f"https://www.youtube.com/watch?v={yt_id}"],
+                check=False,
+            )
+            if os.path.exists(raw_m4a):
+                subprocess.run(
+                    [ffmpeg_exe, "-y", "-i", raw_m4a, "-t", "90", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11",
+                     "-c:a", "libmp3lame", "-b:a", "160k", "-ar", "44100", "-ac", "2", mp3_path],
+                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False,
+                )
+                try:
+                    os.remove(raw_m4a)
+                except Exception:
+                    pass
+
+    if os.path.exists(mp3_path) and os.path.getsize(mp3_path) > 20_000:
+        # Loop audio cleanly if shorter than duration + fade cleanly
+        subprocess.run(
+            [
+                ffmpeg_exe, "-y", "-stream_loop", "-1", "-i", mp3_path,
+                "-t", str(duration),
+                "-af", f"afade=t=in:ss=0:d=1.2,afade=t=out:st={max(1.0, duration - 2.2)}:d=2.2,loudnorm=I=-14:TP=-1.5:LRA=10",
+                "-ar", "44100", "-ac", "2", out_wav,
+            ],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True,
+        )
+        return out_wav
+
+    print("[AUDIO] Fallback: synthesizing 432Hz sacred drone bed...")
+    subprocess.run(
+        [
+            ffmpeg_exe, "-y", "-f", "lavfi", "-i", f"sine=frequency=432:duration={duration}",
+            "-af", f"afade=t=in:ss=0:d=1.5,afade=t=out:st={max(1.0, duration - 2.0)}:d=2.0,volume=0.25",
+            "-ar", "44100", "-ac", "2", out_wav,
+        ],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True,
+    )
+    return out_wav
+
+
+class SeamlessVideoLooper:
+    """Streams ai_clips/ with smooth crossfade looping & Ken Burns fallback if missing."""
+
+    def __init__(self, clip_paths: list[str], fallback_art: str, W: int, H: int):
+        self.W = W
+        self.H = H
+        self.frames: list[np.ndarray] = []
+        valid_path = next((p for p in clip_paths if os.path.exists(p) and os.path.getsize(p) > 50_000), None)
+
+        if valid_path:
+            cap = cv2.VideoCapture(valid_path)
+            raw_frames: list[np.ndarray] = []
+            while len(raw_frames) < 480:
+                ok, bgr = cap.read()
+                if not ok:
+                    break
+                rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+                ch, cw = rgb.shape[:2]
+                target_ar = W / float(H)
+                src_ar = cw / float(ch)
+                if src_ar > target_ar:
+                    crop_w = int(ch * target_ar)
+                    x0 = (cw - crop_w) // 2
+                    rgb = rgb[:, x0:x0 + crop_w]
+                elif src_ar < target_ar:
+                    crop_h = int(cw / target_ar)
+                    y0 = max(0, (ch - crop_h) // 4)
+                    rgb = rgb[y0:y0 + crop_h, :]
+                resized = cv2.resize(rgb, (W, H), interpolation=cv2.INTER_CUBIC)
+                raw_frames.append(resized)
+            cap.release()
+
+            if len(raw_frames) > 24:
+                # Apply 12-frame crossfade across tail -> head for invisible loop seam
+                blend_n = min(12, len(raw_frames) // 4)
+                head = [f.copy() for f in raw_frames[:blend_n]]
+                tail = raw_frames[-blend_n:]
+                trimmed = raw_frames[:-blend_n]
+                for i in range(blend_n):
+                    alpha = (i + 1) / float(blend_n + 1)
+                    blended = cv2.addWeighted(tail[i], 1.0 - alpha, head[i], alpha, 0.0)
+                    trimmed[i] = blended
+                self.frames = trimmed
+                print(f"[MOTION] Loaded seamless humanoid clip: {os.path.basename(valid_path)} ({len(self.frames)} loop frames)")
+
+        self.fallback_rgb: np.ndarray | None = None
+        if not self.frames:
+            im = Image.open(fallback_art).convert("RGB") if os.path.exists(fallback_art) else Image.new("RGB", (W, H), (22, 16, 40))
+            self.fallback_rgb = np.array(im.resize((W, H), Image.Resampling.LANCZOS))
+            print(f"[MOTION] Using animated Ken Burns fallback: {os.path.basename(fallback_art)}")
+
+    def get_frame(self, idx: int, t: float) -> Image.Image:
+        if self.frames:
+            arr = self.frames[idx % len(self.frames)]
+            return Image.fromarray(arr).convert("RGBA")
+        zoom = 1.0 + 0.06 * math.sin(t * 0.45) ** 2
+        zw, zh = int(self.W * zoom), int(self.H * zoom)
+        base = Image.fromarray(self.fallback_rgb).resize((zw, zh), Image.Resampling.BILINEAR)
+        x0 = (zw - self.W) // 2
+        y0 = (zh - self.H) // 2
+        return base.crop((x0, y0, x0 + self.W, y0 + self.H)).convert("RGBA")
+
+
+def _build_ui_overlays(cfg: dict[str, Any], song: dict[str, Any], W: int, H: int, tmp_dir: str) -> list[Image.Image]:
+    """
+    Render clean non-overlapping header + synced 4-verse floating cards via OpenType DirectWrite.
+    """
+    acc = cfg["accent"]
+    acc_soft = cfg["accent_soft"]
+    white = [248, 250, 255, 255]
+    muted = [205, 215, 235, 255]
+    glass = [10, 14, 28, 188]
+    glass_header = [8, 12, 24, 196]
+
+    verses = song["verses"]
+    layers: list[dict[str, Any]] = []
+    is_shorts = H > W
+
+    for v_idx, (native_line, translit_line, meaning_line) in enumerate(verses):
+        dots: list[dict[str, Any]] = []
+        if is_shorts:
+            for k in range(len(verses)):
+                dots.append({
+                    "cx": 495 + k * 30,
+                    "cy": 1480,
+                    "rx": 7 if k == v_idx else 4.5,
+                    "ry": 7 if k == v_idx else 4.5,
+                    "fill": acc if k == v_idx else [150, 165, 190, 145],
+                })
+            layers.append({
+                "rects": [
+                    # Single unified top header banner (zero badge collisions!)
+                    {"x": 42, "y": 44, "w": W - 84, "h": 134, "radius": 24, "fill": glass_header, "stroke": acc, "stroke_w": 2.0},
+                    # Bottom verse glass pill leaving center full-screen humanoid motion completely clear!
+                    {"x": 42, "y": 1448, "w": W - 84, "h": 318, "radius": 28, "fill": glass, "stroke": acc, "stroke_w": 2.0},
+                    # Crisp footer CTA inside safe margin (never clipped!)
+                    {"x": 64, "y": 1790, "w": W - 128, "h": 72, "radius": 20, "fill": [8, 12, 24, 215], "stroke": acc, "stroke_w": 1.6},
+                ],
+                "circles": dots,
+                "lines": [
+                    {"x1": 90, "y1": 94, "x2": W - 90, "y2": 94, "w": 1.0, "color": [255, 255, 255, 48]},
+                ],
+                "texts": [
+                    {"text": cfg["vara"], "script": "ui", "bold": True, "size": 19, "color": acc_soft, "x": 72, "y": 58, "align": "left"},
+                    {"text": "DIVYAMANGALAM.COM", "script": "ui", "bold": True, "size": 19, "color": acc, "x": W - 72, "y": 58, "align": "right"},
+                    {"text": song["stotram_native"], "script": "indic", "bold": True, "size": 36, "color": [255, 236, 158, 255], "x": 58, "y": 106, "max_w": W - 116, "align": "center"},
+                    {"text": native_line, "script": "indic", "bold": True, "size": 36, "color": [255, 240, 175, 255], "x": 68, "y": 1506, "max_w": W - 136, "align": "center"},
+                    {"text": translit_line, "script": "ui", "bold": True, "size": 25, "color": white, "x": 68, "y": 1612, "max_w": W - 136, "align": "center"},
+                    {"text": meaning_line, "script": "ui", "bold": False, "size": 22, "color": muted, "x": 76, "y": 1662, "max_w": W - 152, "align": "center"},
+                    {"text": f"{song['title']}   •   DIVYAMANGALAM.COM", "script": "ui", "bold": True, "size": 21, "color": acc_soft, "x": 64, "y": 1826, "max_w": W - 128, "align": "center", "valign": "middle"},
+                ],
+            })
+        else:
+            # 1920x1080 Widescreen layout
+            for k in range(len(verses)):
+                dots.append({
+                    "cx": W // 2 - 45 + k * 30,
+                    "cy": 844,
+                    "rx": 6 if k == v_idx else 4,
+                    "ry": 6 if k == v_idx else 4,
+                    "fill": acc if k == v_idx else [150, 165, 190, 145],
+                })
+            layers.append({
+                "rects": [
+                    {"x": 48, "y": 32, "w": 430, "h": 48, "radius": 14, "fill": glass_header, "stroke": acc, "stroke_w": 1.6},
+                    {"x": W - 448, "y": 32, "w": 400, "h": 48, "radius": 14, "fill": glass_header, "stroke": acc, "stroke_w": 1.6},
+                    {"x": 180, "y": 822, "w": W - 360, "h": 216, "radius": 24, "fill": glass, "stroke": acc, "stroke_w": 2.0},
+                ],
+                "circles": dots,
+                "lines": [],
+                "texts": [
+                    {"text": cfg["vara"], "script": "ui", "bold": True, "size": 19, "color": acc_soft, "x": 48, "y": 56, "max_w": 430, "align": "center", "valign": "middle"},
+                    {"text": f"{song['title']}  •  DIVYAMANGALAM.COM", "script": "ui", "bold": True, "size": 17, "color": acc_soft, "x": W - 448, "y": 56, "max_w": 400, "align": "center", "valign": "middle"},
+                    {"text": native_line, "script": "indic", "bold": True, "size": 38, "color": [255, 240, 175, 255], "x": 200, "y": 866, "max_w": W - 400, "align": "center"},
+                    {"text": translit_line, "script": "ui", "bold": True, "size": 24, "color": white, "x": 200, "y": 932, "max_w": W - 400, "align": "center"},
+                    {"text": meaning_line, "script": "ui", "bold": False, "size": 21, "color": muted, "x": 200, "y": 974, "max_w": W - 400, "align": "center"},
+                ],
+            })
+
+    return _uch.render_rgba_layers(layers, W, H, os.path.join(tmp_dir, "wpf_deity"))
+
+
+def render_deity_motion_video(
+    deity_key: str,
+    mode: str = "shorts",
+    duration: float = 60.0,
+    out_mp4: str | None = None,
+    target_date_str: str | None = None,
+    song_index: int | None = None,
+) -> dict[str, Any]:
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
 
-    if mode == "shorts":
-        W, H = 1080, 1920
-        if output_mp4 is None:
-            output_mp4 = os.path.join(BASE_DIR, "images", f"{deity}_tandava_dance_shorts.mp4")
+    if target_date_str:
+        target_date = datetime.date.fromisoformat(target_date_str)
     else:
-        W, H = 1920, 1080
-        if output_mp4 is None:
-            output_mp4 = os.path.join(BASE_DIR, "images", f"{deity}_tandava_dance_5min.mp4")
+        ist_now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
+        target_date = ist_now.date()
 
+    deity_key = deity_key.lower()
+    cfg, song, picked_idx = select_song_for_deity(deity_key, target_date, song_index)
+
+    W, H = (1080, 1920) if mode == "shorts" else (1920, 1080)
     FPS = 24
     TOTAL_FRAMES = int(FPS * duration)
 
-    temp_video = os.path.join(BASE_DIR, "temp_dance_video.mp4")
-    temp_music = os.path.join(BASE_DIR, "temp_dance_music.wav")
+    if not out_mp4:
+        out_mp4 = os.path.join(BASE_DIR, "images", f"daily_{deity_key}_motion_{mode}.mp4")
+    os.makedirs(os.path.dirname(os.path.abspath(out_mp4)), exist_ok=True)
 
-    # Multi-Deity Sacred Configuration Matrix
-    configs = {
-        "durga": {
-            "music": os.path.join(BASE_DIR, "audio", "aigiri_nandini_dance.mp3"),
-            "fallback_url": "https://archive.org/download/AigiriNandiniStotram/Aigiri%20Nandini.mp3",
-            "art": os.path.join(BASE_DIR, "images", "durga_mata.jpg"),
-            "title": "MAA DURGA • MAHISHASURA MARDINI DANCE",
-            "accent": "#EF4444",
-            "fire": "#F59E0B",
-            "shlokas": DURGA_SHLOKAS,
-            "stotram_title": "॥ श्री महिषासुरमर्दिनी स्तोत्रम् • अयि गिरिनन्दिनि ॥"
-        },
-        "shiva": {
-            "music": os.path.join(BASE_DIR, "audio", "shiva_tandava.mp3"),
-            "fallback_url": "https://archive.org/download/ShivaTandavaStotram_201707/Shiva_Tandava_Stotram.mp3",
-            "art": os.path.join(BASE_DIR, "images", "shiva_kailash.jpg"),
-            "title": "LORD SHIVA • ANANDA TANDAVA",
-            "accent": "#38BDF8",
-            "fire": "#F97316",
-            "shlokas": SHIVA_SHLOKAS,
-            "stotram_title": "॥ श्री शिव ताण्डव स्तोत्रम् ॥"
-        },
-        "krishna": {
-            "music": os.path.join(BASE_DIR, "audio", "krishna_divine_flute.mp3"),
-            "fallback_url": "https://archive.org/download/Madhurashtakam/Madhurashtakam.mp3",
-            "art": os.path.join(BASE_DIR, "images", "krishna_ji.jpg"),
-            "title": "LORD KRISHNA • DIVINE RAAS LEELA",
-            "accent": "#60A5FA",
-            "fire": "#FDE047",
-            "shlokas": KRISHNA_SHLOKAS,
-            "stotram_title": "॥ श्री मधुराष्टकम् • अधरं मधुरं ॥"
-        },
-        "surya": {
-            "music": os.path.join(BASE_DIR, "audio", "aditya_hrudayam.mp3"),
-            "fallback_url": "https://archive.org/download/AdityaHridayamMantra/Aditya%20Hrudayam.mp3",
-            "art": os.path.join(BASE_DIR, "images", "surya_bhagavan.jpg"),
-            "title": "BHAGAVAN SURYA • CELESTIAL MOTION",
-            "accent": "#FFD700",
-            "fire": "#EA580C",
-            "shlokas": SURYA_SHLOKAS,
-            "stotram_title": "॥ श्री आदित्य हृदय स्तोत्रम् ॥"
-        },
-        "hanuman": {
-            "music": os.path.join(BASE_DIR, "audio", "hanuman_tandav_dance.mp3"),
-            "fallback_url": "https://archive.org/download/ShivaTandavaStotram_201707/Shiva_Tandava_Stotram.mp3",
-            "art": os.path.join(BASE_DIR, "images", "hanuman_ji.jpg"),
-            "title": "LORD HANUMAN • VEER TANDAVA",
-            "accent": "#F97316",
-            "fire": "#DC2626",
-            "shlokas": HANUMAN_SHLOKAS,
-            "stotram_title": "॥ श्री हनुमान चालीसा ॥"
-        },
-        "ganesha": {
-            "music": os.path.join(BASE_DIR, "audio", "ganesha_atharvashirsha.mp3"),
-            "fallback_url": "https://archive.org/download/GanapatiAtharvashirsha/GanapatiAtharvashirsha.mp3",
-            "art": os.path.join(BASE_DIR, "images", "ganesha_ji.jpg"),
-            "title": "LORD GANESHA • VIGHNAHARTA DANCE",
-            "accent": "#10B981",
-            "fire": "#F59E0B",
-            "shlokas": GANESHA_SHLOKAS,
-            "stotram_title": "॥ श्री गणपति अथर्वशीर्षम् ॥"
-        },
-        "venkateswara": {
-            "music": os.path.join(BASE_DIR, "audio", "venkateswara_suprabhatam_5min.mp3"),
-            "fallback_url": "https://archive.org/download/VenkateswaraSuprabhatam/Suprabhatam.mp3",
-            "art": os.path.join(BASE_DIR, "images", "venkateswara_swamy.jpg"),
-            "title": "LORD VENKATESWARA • SUPRABHATA SEVA",
-            "accent": "#FBBF24",
-            "fire": "#EA580C",
-            "shlokas": VENKATESWARA_SHLOKAS,
-            "stotram_title": "॥ श्री वेङ्कटेश्वर सुप्रभातम ॥"
-        },
-        "vishnu": {
-            "music": os.path.join(BASE_DIR, "audio", "venkateswara_suprabhatam_5min.mp3"),
-            "fallback_url": "https://archive.org/download/VenkateswaraSuprabhatam/Suprabhatam.mp3",
-            "art": os.path.join(BASE_DIR, "images", "venkateswara_swamy.jpg"),
-            "title": "LORD VISHNU • JAGADGURU DARSHAN",
-            "accent": "#FBBF24",
-            "fire": "#EA580C",
-            "shlokas": VENKATESWARA_SHLOKAS,
-            "stotram_title": "॥ श्री वेङ्कटेश्वर सुप्रभातम ॥"
-        },
-        "ayyappa": {
-            "music": os.path.join(BASE_DIR, "audio", "swamiye_saranam_ayyappa_5min.mp3"),
-            "fallback_url": "https://archive.org/download/Harivarasanam/Harivarasanam.mp3",
-            "art": os.path.join(BASE_DIR, "images", "ayyappa_swamy.jpg"),
-            "title": "LORD AYYAPPA • SWAMIYE SARANAM",
-            "accent": "#F59E0B",
-            "fire": "#DC2626",
-            "shlokas": AYYAPPA_SHLOKAS,
-            "stotram_title": "॥ श्री हरिवरासनम् ॥"
-        },
-        "lakshmi": {
-            "music": os.path.join(BASE_DIR, "audio", "aigiri_nandini_dance.mp3"),
-            "fallback_url": "https://archive.org/download/AigiriNandiniStotram/Aigiri%20Nandini.mp3",
-            "art": os.path.join(BASE_DIR, "images", "deepavali_maha_lakshmi.jpg"),
-            "title": "MAHALAKSHMI • DIVINE ABUNDANCE",
-            "accent": "#EC4899",
-            "fire": "#F59E0B",
-            "shlokas": DURGA_SHLOKAS,
-            "stotram_title": "॥ श्री महालक्ष्मी अष्टकम् ॥"
-        }
+    clip_paths = [os.path.join(BASE_DIR, "ai_clips", c) for c in song["motion_clips"]]
+    fallback_art = os.path.join(BASE_DIR, "images", cfg["fallback_art"])
+
+    print("=" * 68)
+    print(f"[DEITY MOTION ENGINE] {cfg['name']} | Mode: {mode} ({W}x{H})")
+    print(f"[SELECTED SONG #{picked_idx}] {song['title']} ({song['music']})")
+    print(f"[HUMANOID CLIPS] {song['motion_clips']}")
+    print("=" * 68)
+
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        temp_audio = os.path.join(tmp_dir, "audio.wav")
+        temp_video = os.path.join(tmp_dir, "video_only.mp4")
+
+        _ensure_music_file(song, ffmpeg_exe, temp_audio, duration)
+        looper = SeamlessVideoLooper(clip_paths, fallback_art, W, H)
+        verse_layers = _build_ui_overlays(cfg, song, W, H, tmp_dir)
+
+        # Delicate vignette shading top & bottom so overlay cards pop naturally
+        vig = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        vd = ImageDraw.Draw(vig, "RGBA")
+        for y in range(210):
+            al = int(125 * (1.0 - y / 210.0))
+            vd.line([(0, y), (W, y)], fill=(4, 6, 14, al))
+        bot_band = 520 if H > W else 280
+        for i in range(bot_band):
+            y = H - 1 - i
+            al = int(145 * (1.0 - i / float(bot_band)))
+            vd.line([(0, y), (W, y)], fill=(4, 6, 14, al))
+
+        # Golden ambient temple particles
+        rng = np.random.default_rng(abs(hash(f"{deity_key}_{picked_idx}")) % 99999)
+        n_pts = 28
+        px0 = rng.uniform(30, W - 30, n_pts)
+        py0 = rng.uniform(160, H - 120, n_pts)
+        pspd = rng.uniform(18.0, 42.0, n_pts)
+        prad = rng.uniform(2.0, 5.0, n_pts)
+        pr, pg, pb = cfg["particle_rgb"]
+
+        v_enc = detect_best_video_encoder(ffmpeg_exe)
+        if "h264_nvenc" in v_enc:
+            v_enc = ["-c:v", "h264_nvenc", "-preset", "p4", "-cq", "24", "-maxrate", "4200k", "-bufsize", "8400k"]
+        else:
+            v_enc = ["-c:v", "libx264", "-preset", "medium", "-crf", "23", "-maxrate", "4200k", "-bufsize", "8400k"]
+        ff_cmd = [
+            ffmpeg_exe, "-y",
+            "-f", "rawvideo", "-vcodec", "rawvideo",
+            "-s", f"{W}x{H}", "-pix_fmt", "rgb24", "-r", str(FPS),
+            "-i", "-", "-an", *v_enc, "-pix_fmt", "yuv420p", "-movflags", "+faststart", temp_video,
+        ]
+        proc = subprocess.Popen(ff_cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+
+        verse_span = duration / float(len(verse_layers))
+        for idx in range(TOTAL_FRAMES):
+            t = idx / float(FPS)
+            v_idx = min(len(verse_layers) - 1, int(t / verse_span))
+
+            frame = looper.get_frame(idx, t)
+            frame = Image.alpha_composite(frame, vig)
+
+            fd = ImageDraw.Draw(frame, "RGBA")
+            for pi in range(n_pts):
+                py = (py0[pi] - t * pspd[pi]) % (H - 180) + 120
+                px = px0[pi] + math.sin(t * 1.6 + pi) * 14.0
+                al = int(95 + 75 * math.sin(t * 2.8 + pi))
+                r = prad[pi]
+                fd.ellipse([px - r, py - r, px + r, py + r], fill=(pr, pg, pb, max(25, al)))
+
+            frame = Image.alpha_composite(frame, verse_layers[v_idx])
+            proc.stdin.write(frame.convert("RGB").tobytes())
+
+        proc.stdin.close()
+        stderr_txt = proc.stderr.read().decode("utf-8", errors="ignore")
+        if proc.wait() != 0:
+            raise RuntimeError(f"FFmpeg encode failed:\n{stderr_txt[-800:]}")
+
+        print("[MUXING] Combining Humanoid Motion & Devotional Song Audio...")
+        subprocess.run(
+            [
+                ffmpeg_exe, "-y",
+                "-i", temp_video, "-i", temp_audio,
+                "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
+                "-movflags", "+faststart", out_mp4,
+            ],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+
+    meta = {
+        "deity_key": deity_key,
+        "deity_name": cfg["name"],
+        "date_str": target_date.isoformat(),
+        "song_index": picked_idx,
+        "song_id": song["id"],
+        "song_title": song["title"],
+        "stotram_native": song["stotram_native"],
+        "music_file": song["music"],
+        "motion_clips": song["motion_clips"],
+        "output_mp4": out_mp4,
+        "size_mb": round(os.path.getsize(out_mp4) / 1e6, 2),
     }
-    cfg = configs.get(deity, configs["durga"])
-    music_source = cfg["music"]
-    art_path = cfg["art"]
-    theme_title = cfg["title"]
-    theme_accent = cfg["accent"]
-    theme_fire = cfg["fire"]
-    active_shlokas = cfg["shlokas"]
-    active_stotram_title = cfg["stotram_title"]
+    sidecar = os.path.splitext(out_mp4)[0] + ".json"
+    with open(sidecar, "w", encoding="utf-8") as f:
+        json.dump(meta, f, indent=2, ensure_ascii=False)
+    print(f"[SUCCESS] Saved {out_mp4} ({meta['size_mb']:.2f} MB) | Song: {song['title']}")
+    return meta
 
-    if not os.path.exists(music_source):
-        print(f"[DANCE ENGINE] Downloading sacred music for {deity} from fallback...")
-        import urllib.request
-        os.makedirs(os.path.dirname(music_source), exist_ok=True)
-        try:
-            urllib.request.urlretrieve(cfg["fallback_url"], music_source)
-        except Exception as e:
-            print(f"Warning downloading music: {e}")
 
-    # Extract exact duration of pure music (NO VOICEOVER) with synthetic fallback
-    if os.path.exists(music_source):
-        print(f"[DANCE ENGINE] Sourcing {duration}s of pure sacred music from {os.path.basename(music_source)}...")
-        subprocess.run([
-            ffmpeg_exe, '-y',
-            '-ss', '00:00:00', '-t', str(duration),
-            '-i', music_source,
-            '-af', 'afade=t=out:st=' + str(duration - 2.5) + ':d=2.5',
-            '-c:a', 'pcm_s16le',
-            temp_music
-        ], check=True)
-    else:
-        print(f"[DANCE ENGINE] Synthesizing {duration}s sacred ambient drone harmonics...")
-        subprocess.run([
-            ffmpeg_exe, '-y',
-            '-f', 'lavfi', '-i', 'sine=frequency=108:sample_rate=44100',
-            '-t', str(duration),
-            '-af', 'afade=t=out:st=' + str(duration - 2.5) + ':d=2.5',
-            '-c:a', 'pcm_s16le',
-            temp_music
-        ], check=True)
-
-    # Load Base Art
-    if os.path.exists(art_path):
-        base_art = Image.open(art_path).convert("RGBA")
-    else:
-        base_art = Image.new("RGBA", (1024, 1024), (30, 41, 59, 255))
-
-    # Robust Cross-Platform Fonts (Windows, Linux / Colab, macOS)
-    def pick_font(candidates, size):
-        for path in candidates:
-            if os.path.exists(path):
-                try:
-                    return ImageFont.truetype(path, size)
-                except Exception:
-                    pass
-        for generic in ["Nirmala.ttc", "mangal.ttf", "arial.ttf", "DejaVuSans.ttf"]:
-            try:
-                return ImageFont.truetype(generic, size)
-            except Exception:
-                pass
-        return ImageFont.load_default()
-
-    bold_candidates = [
-        r"C:\Windows\Fonts\segoeuib.ttf",
-        r"C:\Windows\Fonts\arialbd.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-        "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"
-    ]
-    indic_candidates = [
-        r"C:\Windows\Fonts\Nirmala.ttc",
-        r"C:\Windows\Fonts\mangal.ttf",
-        "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf",
-        "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",
-        "/usr/share/fonts/truetype/freefont/FreeSerif.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-    ]
-
-    f_title = pick_font(bold_candidates, 40 if mode=="shorts" else 32)
-    f_sub = pick_font(bold_candidates, 28 if mode=="shorts" else 22)
-    f_shloka = pick_font(indic_candidates, 34 if mode=="shorts" else 26)
-    f_url = pick_font(bold_candidates, 30 if mode=="shorts" else 22)
-
-    print(f"[DANCE ENGINE] Rendering {TOTAL_FRAMES} frames ({duration}s at {FPS}fps, {W}x{H})...")
-    video_cmd = [
-        ffmpeg_exe, '-y',
-        '-f', 'rawvideo',
-        '-vcodec', 'rawvideo',
-        '-s', f'{W}x{H}',
-        '-pix_fmt', 'rgba',
-        '-r', str(FPS),
-        '-i', '-',
-        '-c:v', 'libx264',
-        '-preset', 'veryfast',
-        '-crf', '19',
-        '-pix_fmt', 'yuv420p',
-        temp_video
-    ]
-    proc = subprocess.Popen(video_cmd, stdin=subprocess.PIPE)
-
-    CX = W // 2
-    CENTER_Y = 640 if mode == "shorts" else 540
-    BASE_SZ = 620 if mode == "shorts" else 500
-
-    # Fast BPM pulse for dance rhythm (120 BPM = 2 beats per second)
-    BEAT_FREQ = 2.0
-
-    for frame_idx in range(TOTAL_FRAMES):
-        t = frame_idx / FPS
-
-        # Deep cosmic space background with drifting stars
-        frame = Image.new("RGBA", (W, H), (8, 12, 28, 255))
-        draw = ImageDraw.Draw(frame)
-
-        # 1. Background Nebula / Cosmic Dance Aura
-        for star_i in range(35):
-            sx = int((CX + 700 * math.cos(star_i * 0.35 + t * 0.08)) % W)
-            sy = int((CENTER_Y + 700 * math.sin(star_i * 0.45 + t * 0.1)) % H)
-            s_bright = int(140 + 110 * math.sin(star_i + t * 3.0))
-            draw.ellipse([sx - 2, sy - 2, sx + 2, sy + 2], fill=(255, 255, 255, s_bright))
-
-        # 2. DANCE RHYTHMIC MOTION CALCULATION
-        # The deity breathes and moves to the rhythm of the Tandava damru beat:
-        # Scale pulsation (kick pulse on every beat)
-        beat_phase = (t * BEAT_FREQ) % 1.0
-        # Exponential bounce decay on each drum strike:
-        beat_impact = math.exp(-beat_phase * 4.0)
-        zoom = 1.0 + 0.055 * beat_impact + 0.02 * math.sin(2 * math.pi * t * 0.4)
-
-        # Lateral Sway (Cosmic dance movement left and right)
-        sway_x = int(22 * math.sin(2 * math.pi * t * (BEAT_FREQ / 2)))
-        # Vertical Bobbing (Step movement)
-        bob_y = int(14 * abs(math.sin(2 * math.pi * t * BEAT_FREQ)))
-
-        CUR_CX = CX + sway_x
-        CUR_CY = CENTER_Y - bob_y
-
-        # 3. Rotating Flame Ring of Nataraja (Prabhamandala / Agni Vritta)
-        ring_r = int((BASE_SZ // 2 + 50) * zoom)
-        flame_count = 32
-        flame_rot = t * 15.0 # Degrees per second
-        for fi in range(flame_count):
-            f_angle = math.radians(fi * (360 / flame_count) + flame_rot)
-            f_len = ring_r + int(25 * math.sin(fi * 2.0 + t * 8.0))
-            fx = CUR_CX + int(f_len * math.cos(f_angle))
-            fy = CUR_CY + int(f_len * math.sin(f_angle))
-            # Draw flame teardrop / spark
-            draw.ellipse([fx - 8, fy - 8, fx + 8, fy + 8], fill=(249, 115, 22, 190))
-            draw.ellipse([fx - 4, fy - 4, fx + 4, fy + 4], fill=(254, 240, 138, 240))
-
-        # Glowing Outer Aura
-        for r_step in range(ring_r + 40, ring_r - 20, -15):
-            alpha = int(60 * (1.0 - (r_step - ring_r + 20) / 60))
-            draw.ellipse([CUR_CX - r_step, CUR_CY - r_step, CUR_CX + r_step, CUR_CY + r_step],
-                         outline=(56, 189, 248, alpha), width=3)
-
-        # 4. Render Deity Image with Dynamic Scaling and Circular Mask
-        cur_sz = int(BASE_SZ * zoom)
-        scaled_art = base_art.resize((cur_sz, cur_sz), Image.Resampling.LANCZOS)
-        left = (cur_sz - BASE_SZ) // 2
-        cropped_art = scaled_art.crop((left, left, left + BASE_SZ, left + BASE_SZ))
-
-        mask = Image.new("L", (BASE_SZ, BASE_SZ), 0)
-        m_draw = ImageDraw.Draw(mask)
-        m_draw.ellipse([0, 0, BASE_SZ, BASE_SZ], fill=255)
-
-        art_x = CUR_CX - BASE_SZ // 2
-        art_y = CUR_CY - BASE_SZ // 2
-        frame.paste(cropped_art, (art_x, art_y), mask)
-
-        # Golden / Cosmic Glowing Border
-        draw.ellipse([art_x - 6, art_y - 6, art_x + BASE_SZ + 6, art_y + BASE_SZ + 6],
-                     outline=theme_accent, width=6)
-        draw.ellipse([art_x - 14, art_y - 14, art_x + BASE_SZ + 14, art_y + BASE_SZ + 14],
-                     outline=theme_fire, width=3)
-
-        # 5. Header Banner
-        draw.rounded_rectangle([60, 50, W - 60, 150], radius=18, fill=(15, 23, 42, 230), outline=theme_accent, width=2)
-        draw.text((CX, 82), "DIVYA MANGALAM", fill=theme_accent, font=f_title, anchor='mm')
-        draw.text((CX, 122), f"✦ {theme_title} ✦", fill='#FDE68A', font=f_sub, anchor='mm')
-
-        # 6. Sacred Sanskrit Shloka Synchronized Subtitles (Below Deity)
-        shloka_idx = int(t / 12.0) % len(active_shlokas)
-        shloka_lines = active_shlokas[shloka_idx]
-        stotram_heading = f"{active_stotram_title} • श्लोक {shloka_idx + 1}"
-
-        CARD_Y = CENTER_Y + BASE_SZ // 2 + 55
-        CARD_H = 360 if mode == "shorts" else 240
-        draw.rounded_rectangle([60, CARD_Y, W - 60, CARD_Y + CARD_H], radius=22, fill=(15, 23, 42, 240), outline=theme_fire, width=2)
-
-        draw.text((CX, CARD_Y + 40), stotram_heading, fill=theme_accent, font=f_title, anchor='mm')
-        draw.text((CX, CARD_Y + 115), shloka_lines[0], fill='#FEF08A', font=f_shloka, anchor='mm')
-        draw.text((CX, CARD_Y + 175), shloka_lines[1], fill='#FFFFFF', font=f_shloka, anchor='mm')
-        draw.text((CX, CARD_Y + 235), shloka_lines[2], fill='#FEF08A', font=f_shloka, anchor='mm')
-        draw.text((CX, CARD_Y + 295), shloka_lines[3], fill='#FFFFFF', font=f_shloka, anchor='mm')
-
-        # 7. Permanent Professional Footer CTA
-        draw.text((CX, H - 90), "✦ Sanatana Dharma • Pure Devotional Chanting • divyamangalam.com ✦", fill=theme_accent, font=f_url, anchor='mm')
-        draw.text((CX, H - 45), "Follow @divyamangalam.info • YouTube: @divyamangalaminfo", fill='#E2E8F0', font=f_sub, anchor='mm')
-
-        # 8. Anti-Theft Watermark Badge (Prominent Brand Protection)
-        wm_box = [W - 400, 60, W - 70, 115] if mode == "shorts" else [W - 360, 40, W - 60, 90]
-        draw.rounded_rectangle(wm_box, radius=14, fill=(15, 23, 42, 230), outline='#F59E0B', width=2)
-        draw.text(((wm_box[0] + wm_box[2]) // 2, (wm_box[1] + wm_box[3]) // 2), "🕉️ DIVYAMANGALAM.COM", fill='#FDE68A', font=f_sub, anchor='mm')
-
-        # Push to ffmpeg pipe
-        proc.stdin.write(frame.tobytes())
-
-        if (frame_idx + 1) % 120 == 0:
-            print(f"[DANCE ENGINE] Rendered {frame_idx + 1}/{TOTAL_FRAMES} frames ({(frame_idx + 1)/FPS:.1f}s / {duration:.0f}s)...")
-
-    proc.stdin.close()
-    proc.wait()
-
-    # Mux pure music with video
-    print("[DANCE ENGINE] Muxing video frames with 100% pure sacred music track (zero voiceover)...")
-    os.makedirs(os.path.dirname(os.path.abspath(output_mp4)), exist_ok=True)
-    mux_cmd = [
-        ffmpeg_exe, '-y',
-        '-i', temp_video,
-        '-i', temp_music,
-        '-c:v', 'copy',
-        '-c:a', 'aac',
-        '-b:a', '256k',
-        '-shortest',
-        output_mp4
-    ]
-    subprocess.run(mux_cmd, check=True)
-
-    # Cleanup temp
-    for tmp in [temp_video, temp_music]:
-        if os.path.exists(tmp):
-            try: os.remove(tmp)
-            except Exception: pass
-
-    print(f"\n[SUCCESS] Pure Music Dance Video created at: {output_mp4} ({os.path.getsize(output_mp4) / (1024*1024):.2f} MB)")
-    return output_mp4
-
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description="Generate Pure Music Dance Video")
-    parser.add_argument('--deity', type=str, default="shiva")
-    parser.add_argument('--mode', type=str, default="shorts", choices=["shorts", "full"])
-    parser.add_argument('--duration', type=float, default=60.0, help="Duration in seconds (e.g. 60.0 for Shorts, 300.0 for 5 mins)")
-    parser.add_argument('--out', type=str, default=None)
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Divya Mangalam Multi-Song Humanoid Motion Video Generator")
+    parser.add_argument("--deity", required=True, help="shiva|hanuman|ganesha|venkateswara|krishna|durga|ayyappa|surya")
+    parser.add_argument("--mode", default="shorts", choices=["shorts", "landscape"])
+    parser.add_argument("--duration", type=float, default=60.0)
+    parser.add_argument("--date", type=str, default=None, help="Target date YYYY-MM-DD for song rotation")
+    parser.add_argument("--song-index", type=int, default=None, help="Explicit 0-based song index override")
+    parser.add_argument("--out", type=str, default=None, help="Output MP4 path")
     args = parser.parse_args()
 
-    render_dance_video(deity=args.deity, mode=args.mode, duration=args.duration, output_mp4=args.out)
+    render_deity_motion_video(
+        deity_key=args.deity,
+        mode=args.mode,
+        duration=args.duration,
+        out_mp4=args.out,
+        target_date_str=args.date,
+        song_index=args.song_index,
+    )

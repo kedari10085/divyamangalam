@@ -17,6 +17,25 @@ audio/*.mp3
 !audio/krishna_divine_flute.mp3
 !audio/hanuman_tandav_dance.mp3
 !audio/ramayan_5min_musical.mp3
+!audio/karthika_lingashtakam_hq.mp3
+!audio/shiva_karpoora_gauram.mp3
+!audio/shiva_bilvashtakam.mp3
+!audio/hanuman_sankatmochan.mp3
+!audio/hanuman_maruti_stotram.mp3
+!audio/ganesha_atharvashirsha.mp3
+!audio/ganesha_pancharatnam.mp3
+!audio/ganesha_sukhakarta.mp3
+!audio/venkateswara_suprabhatam_5min.mp3
+!audio/venkateswara_om_namo.mp3
+!audio/venkateswara_govinda_namalu.mp3
+!audio/brahmamokkate_veena.mp3
+!audio/durga_mahalakshmi_ashtakam.mp3
+!audio/durga_ya_devi.mp3
+!audio/harivarasanam_ayyappa_5min.mp3
+!audio/swamiye_saranam_ayyappa_5min.mp3
+!audio/ayyappa_suprabhatam.mp3
+!audio/surya_ashtakam.mp3
+!audio/surya_gayatri_sunrise.mp3
 
 client_secret*.json
 yt_token.pickle

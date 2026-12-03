@@ -1,0 +1,15 @@
+{
+  "deity_key": "surya",
+  "deity_name": "Bhagavan Surya Narayana",
+  "date_str": "2026-12-03",
+  "song_index": 1,
+  "song_id": "surya_ashtakam",
+  "song_title": "SRI SURYA ASHTAKAM",
+  "stotram_native": "॥ श्री सूर्याष्टकम् ॥",
+  "music_file": "surya_ashtakam.mp3",
+  "motion_clips": [
+    "surya_motion_1.mp4"
+  ],
+  "output_mp4": "C:\\Users\\kedar\\Downloads\\DivyaMangalam\\images\\daily_surya_motion_shorts.mp4",
+  "size_mb": 17.37
+}

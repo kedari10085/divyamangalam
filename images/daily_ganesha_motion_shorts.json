@@ -1,0 +1,16 @@
+{
+  "deity_key": "ganesha",
+  "deity_name": "Lord Ganesha (Vighnaharta)",
+  "date_str": "2026-12-03",
+  "song_index": 1,
+  "song_id": "ganesha_pancharatnam",
+  "song_title": "SRI GANESHA PANCHARATNAM",
+  "stotram_native": "॥ श्री गणेश पञ्चरत्नम् ॥",
+  "music_file": "ganesha_pancharatnam.mp3",
+  "motion_clips": [
+    "ganesha_motion_1.mp4",
+    "ganesha_motion_2.mp4"
+  ],
+  "output_mp4": "C:\\Users\\kedar\\Downloads\\DivyaMangalam\\images\\daily_ganesha_motion_shorts.mp4",
+  "size_mb": 24.72
+}

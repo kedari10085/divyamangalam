@@ -307,6 +307,7 @@ async function computeFromDivyaMangalam(dateStr, cityKey = 'nellore') {
 
   const rashiList = sandbox.PANCHANG.RASIS;
   const moonRashiIdx = Math.max(0, rashiList.indexOf(p.rasi));
+  const rawClockSvg = sandbox.VEDIC_CLOCK.renderSvgClock(clockData, null);
 
   return {
     source: panchangSrc.origin === 'live_site' ? 'divyamangalam.com_live' : 'divyamangalam.com_local',
@@ -337,6 +338,27 @@ async function computeFromDivyaMangalam(dateStr, cityKey = 'nellore') {
     speciality,
     investment,
     actions: clockData.actionMatrix || [],
+    clock: {
+      origin: clockSrc.origin,
+      sunrise_h: clockData.sunriseH,
+      sunset_h: clockData.sunsetH,
+      sunrise_str: clockData.sunriseStr,
+      sunset_str: clockData.sunsetStr,
+      disha_shool: clockData.dishaShool,
+      segments: (clockData.segments || []).map((s) => ({
+        id: s.id,
+        name: s.name,
+        short_name: s.shortName,
+        type: s.type,
+        start_h: s.startH,
+        end_h: s.endH,
+        time_range: s.timeRangeStr,
+        color: s.color,
+        stroke_color: s.strokeColor,
+        deity: s.deity,
+      })),
+      svg: rawClockSvg,
+    },
   };
 }
 

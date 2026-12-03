@@ -226,24 +226,38 @@ def run_deity_dance_step(deity_key, target_date_str, do_publish=True):
         "--deity", deity_key,
         "--mode", "shorts",
         "--duration", "60.0",
+        "--date", target_date_str,
         "--out", output_video
     ]
     subprocess.run(cmd, check=True)
 
+    meta_path = os.path.splitext(output_video)[0] + ".json"
+    song_meta = {}
+    if os.path.exists(meta_path):
+        try:
+            with open(meta_path, encoding="utf-8") as mf:
+                song_meta = json.load(mf)
+        except Exception:
+            pass
+
+    song_title = song_meta.get("song_title") or f"{deity_key.capitalize()} Sacred Stotram"
+    stotram_native = song_meta.get("stotram_native") or ""
+    deity_display = song_meta.get("deity_name") or deity_key.capitalize()
+
     raw_url = f"https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_{deity_key}_motion_shorts.mp4"
 
     if do_publish:
-        git_push_assets([f"images/daily_{deity_key}_motion_shorts.mp4"], f"feat(deity): auto-generate {deity_key} sacred motion video for {target_date_str} [skip ci]")
+        git_push_assets([f"images/daily_{deity_key}_motion_shorts.mp4"], f"feat(deity): auto-generate {deity_key} ({song_title}) motion reel for {target_date_str} [skip ci]")
 
         caption = (
-            f"🕉️ Divya Mangalam — Daily Divine Motion & Sacred Devotion\n"
+            f"🕉️ Divya Mangalam — Daily 3D Divine Motion & Sacred Devotion\n"
             f"📅 {target_date_str}\n"
-            f"Presiding Deity: {deity_key.capitalize()}\n"
+            f"🙏 Presiding Deity: {deity_display}\n"
+            f"🎶 Stotram: {song_title} {stotram_native}\n"
             f"✦ ──────────────────────── ✦\n"
-            f"Experience pure sacred chanting and divine cosmic presence.\n"
+            f"Experience pure sacred chanting and divine animated cosmic darshan.\n"
             f"May divine blessings remove all obstacles, grant inner peace, and bring radiant joy to your life.\n\n"
-            f"🛡️ Anti-Theft Watermarked | Official Divya Mangalam Release\n"
-            f"🌐 Explore Free Vedic Tools, Daily Panchang & AI Palm Reading: https://divyamangalam.com\n"
+            f"🌐 Explore Live Vedic Clock, Daily Panchang & Tools: https://divyamangalam.com\n"
             f"🔔 Follow @divyamangalam.info • YouTube: @divyamangalaminfo\n\n"
             f"#Shorts #{deity_key.capitalize()} #SanatanaDharma #VedicChanting #SpiritualReels #DivyaMangalam #Bhakti"
         )
@@ -252,9 +266,9 @@ def run_deity_dance_step(deity_key, target_date_str, do_publish=True):
 
         upload_youtube_short(
             output_video,
-            title=f"🕉️ Divine {deity_key.capitalize()} Cosmic Motion & Sacred Chanting ({target_date_str}) #Shorts",
+            title=f"🕉️ {song_title} — {deity_display} Animated Darshan ({target_date_str}) #Shorts",
             description=caption,
-            tags=[deity_key.capitalize(), "Divya Mangalam", "Shorts", "Vedic Chanting", "Sanatana Dharma", "Daily Darshan", "Bhakti"]
+            tags=[deity_key.capitalize(), song_title, "Divya Mangalam", "Shorts", "Vedic Chanting", "Sanatana Dharma", "Daily Darshan", "Bhakti"]
         )
     return True
 
