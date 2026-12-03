@@ -175,9 +175,9 @@ def run_panchang_reel_step(target_date_str, do_publish=True):
                 except Exception:
                     pass
 
-        day_vedic = p.get("day_vedic") or "Daily"
-        day_en = p.get("day_en") or ""
-        deity_name = (p.get("deity") or {}).get("deity_name") or "Sacred Deity"
+        day_vedic = p.get("day_vedic") or p.get("vara") or "Daily"
+        day_en = p.get("day_en") or p.get("day_name") or ""
+        deity_name = (p.get("deity") or {}).get("deity_name") or (p.get("deity") or {}).get("name") or p.get("deity_name") or "Sacred Deity"
         speciality = (p.get("speciality") or {}).get("title") or "Daily Vedic Auspicious Observance"
         invest = p.get("investment") or {}
         best_invest = invest.get("best_window") or p.get("amrit_kaal") or p.get("abhijit") or "See divyamangalam.com"
