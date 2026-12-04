@@ -1,65 +1,49 @@
-[
-  {
+{
+  "date": "2026-12-04",
+  "type": "puran",
+  "isCustom": false,
+  "imageUrl": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/puran_darshan.jpg",
+  "videoUrl": "",
+  "caption": "📜 Divya Mangalam — 18 Maha Puranas & Sacred Upasanas\n✦ ─────────────── ✦\n✨ “Immerse yourself in the timeless ocean of Vedic wisdom, divine stories, and sacred Upasanas.”\n\nCompiled by Bhagavan Veda Vyasa, the 18 Maha Puranas contain over 400,000 verses revealing cosmic creation, eternal dharma, deep spiritual truths, and practical guidance for life:\n\n🔱 THE THREE CLASSIFICATIONS (TRIMURTI UPASANAS):\n• 🌺 Satvik Puranas (Lord Vishnu Upasana):\n  Vishnu Purana, Bhagavata Purana, Naradiya, Garuda, Padma & Varaha Purana.\n  Focus: Preservation, selfless devotion (Bhakti), righteousness, and eternal peace.\n\n• 🕉️ Tamas/Nivritti Puranas (Lord Shiva Upasana):\n  Shiva Purana, Linga Purana, Skanda, Agni, Matsya & Kurma Purana.\n  Focus: Dissolution of ego, ascetic meditation, temple consecration, and spiritual liberation (Moksha).\n\n• 🔱 Rajas/Srishti Puranas (Lord Brahma / Shakti Upasana):\n  Brahma Purana, Brahmanda, Brahma Vaivarta, Markandeya, Bhavishya & Vamana Purana.\n  Focus: Cosmic architecture, genealogy of sages, Durga Saptashati & sacred rituals.\n\n✦ ─────────────── ✦\n📖 Explore the Sacred Portal:\nRead authentic summaries, chapters, and sacred mantras across the 18 Puranas & complete Mahabharata online:\n🔗 https://divyamangalam.com/puran.html\n🔗 https://divyamangalam.com/mahabharata.html\nInstagram: @divyamangalam.info\n\n#MahaPuranas #VedicWisdom #SanatanaDharma #ShivaPurana #BhagavataPurana #VishnuPurana #SkandaPurana #Upasana #VedaVyasa #DivyaMangalam #SacredTexts #HinduScriptures",
+  "panchang": {
     "date": "2026-12-04",
-    "type": "deity",
-    "isCustom": false,
-    "imageUrl": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/surya_bhagavan.jpg",
-    "videoUrl": "",
-    "caption": "🕉️ Divya Mangalam — Daily Vedic Blessings (Live from divyamangalam.com)\n✦ ─────────────── ✦\n📅 2026-12-04 • Shukravara (Friday)\n\n🙏 DEITY OF THE DAY:\nGoddess Maha Lakshmi\nTheme: Abundance, spiritual wealth, contentment & motherly love\n🌟 Today's Speciality: Ekadashi Vrat — Supreme Sri Vishnu Upasana & Fasting\n\n✨ SACRED MANTRA:\nॐ श्रीं महालक्ष्म्यै नमः\n“Salutations to the supreme goddess of light, prosperity, and grace.”\n\n✦ ─────────────── ✦\n📜 TODAY'S PANCHANG (DivyaMangalam Lahiri Ephemeris):\n• 🌙 Tithi: Ekadashi (Krishna Paksha)\n• ⭐ Nakshatra: Hasta (Pada 4)\n• 🔮 Yoga: Saubhagya\n• ⚠️ Rahu Kaal: 10:35 AM – 12:00 PM (avoid new beginnings)\n• ☀️ Abhijit Muhurta: 11:37 AM – 12:22 PM (Optimal window for auspicious beginnings)\n💰 Best Time to Invest: Labh (9:10 AM – 10:35 AM), Shubh (1:25 PM – 2:49 PM) | Abhijit: 11:37 AM – 12:22 PM (Favorable (Property/Land: Highly Auspicious))\n\n💬 SPIRITUAL REFLECTION:\n“May today's Hasta (Pada 4) nakshatra and Goddess Maha Lakshmi's divine blessings illuminate your path with clarity and inner peace.”\n\n✦ ─────────────── ✦\n🌿 Explore free Vedic tools, AI Palm Reading, Dosha analysis & complete scriptures:\n🔗 https://divyamangalam.com\nInstagram: @divyamangalam.info\n\n#DivyaMangalam #VedicAstrology #DailyPanchang #SanatanaDharma #HinduCalendar #Nakshatra #Tithi #RahuKaal #SpiritualWisdom #Jyotish #Bhakti #IndianTradition",
-    "panchang": {
-      "date": "2026-12-04",
-      "dayName": "Shukravara (Friday)",
-      "tithi": "Ekadashi (Krishna Paksha)",
-      "nakshatra": "Hasta (Pada 4)",
-      "yoga": "Saubhagya",
-      "moonRashi": "Kanya (Virgo)",
-      "moonRashiIdx": 5,
-      "rahuKaal": "10:35 AM – 12:00 PM",
-      "yamagandam": "2:49 PM – 4:14 PM",
-      "gulikaKalam": "7:45 AM – 9:10 AM",
-      "abhijit": "11:37 AM – 12:22 PM",
-      "brahmaMuhurta": "4:44 AM – 5:32 AM",
-      "source": "divyamangalam.com_live",
-      "city": "nellore",
-      "vijayaMuhurta": "1:53 PM – 2:38 PM",
-      "godhuliMuhurta": "5:15 PM – 6:03 PM",
-      "amritKaal": "9:10 AM – 10:35 AM (Labh Choghadiya)",
-      "sunrise": "6:20 AM",
-      "sunset": "5:39 PM",
-      "speciality": {
-        "title": "Ekadashi Vrat — Supreme Sri Vishnu Upasana & Fasting",
-        "detail": "Star Nature: Swift & Light Stars",
-        "list": [
-          "Ekadashi Vrat — Supreme Sri Vishnu Upasana & Fasting"
-        ]
-      },
-      "investment": {
-        "verdict": "Favorable (Property/Land: Highly Auspicious)",
-        "best_window": "Labh (9:10 AM – 10:35 AM), Shubh (1:25 PM – 2:49 PM) | Abhijit: 11:37 AM – 12:22 PM",
-        "best_choghadiya": "Labh (9:10 AM – 10:35 AM), Shubh (1:25 PM – 2:49 PM)",
-        "vijaya_muhurta": "1:53 PM – 2:38 PM",
-        "gold_rating": "Highly Auspicious (98/100)",
-        "property_rating": "Highly Auspicious (98/100)",
-        "business_rating": "Highly Auspicious (98/100)",
-        "card_line_1": "Gold: Highly Auspicious | Property: Highly Auspicious | Deals: Highly Auspicious",
-        "card_line_2": "Best Invest Window: Labh (9:10 AM – 10:35 AM)",
-        "audio_advice": "For financial decisions and investments today: Gold purchase is rated Highly Auspicious, Property is Highly Auspicious, and Business deals are Highly Auspicious. The cleanest daytime investment windows are Labh Choghadiya from 9:10 AM – 10:35 AM, and Abhijit Muhurta from 11:37 AM – 12:22 PM. Strictly avoid major financial commitments during Rahu Kaal from 10:35 AM – 12:00 PM."
-      }
+    "dayName": "Shukravara (Friday)",
+    "tithi": "Ekadashi (Krishna Paksha)",
+    "nakshatra": "Hasta (Pada 4)",
+    "yoga": "Saubhagya",
+    "moonRashi": "Kanya (Virgo)",
+    "moonRashiIdx": 5,
+    "rahuKaal": "10:35 AM – 12:00 PM",
+    "yamagandam": "2:49 PM – 4:14 PM",
+    "gulikaKalam": "7:45 AM – 9:10 AM",
+    "abhijit": "11:37 AM – 12:22 PM",
+    "brahmaMuhurta": "4:44 AM – 5:32 AM",
+    "source": "divyamangalam.com_live",
+    "city": "nellore",
+    "vijayaMuhurta": "1:53 PM – 2:38 PM",
+    "godhuliMuhurta": "5:15 PM – 6:03 PM",
+    "amritKaal": "9:10 AM – 10:35 AM (Labh Choghadiya)",
+    "sunrise": "6:20 AM",
+    "sunset": "5:39 PM",
+    "speciality": {
+      "title": "Ekadashi Vrat — Supreme Sri Vishnu Upasana & Fasting",
+      "detail": "Star Nature: Swift & Light Stars",
+      "list": [
+        "Ekadashi Vrat — Supreme Sri Vishnu Upasana & Fasting"
+      ]
     },
-    "timestamp": "2026-12-04T02:12:22.562Z"
+    "investment": {
+      "verdict": "Favorable (Property/Land: Highly Auspicious)",
+      "best_window": "Labh (9:10 AM – 10:35 AM), Shubh (1:25 PM – 2:49 PM) | Abhijit: 11:37 AM – 12:22 PM",
+      "best_choghadiya": "Labh (9:10 AM – 10:35 AM), Shubh (1:25 PM – 2:49 PM)",
+      "vijaya_muhurta": "1:53 PM – 2:38 PM",
+      "gold_rating": "Highly Auspicious (98/100)",
+      "property_rating": "Highly Auspicious (98/100)",
+      "business_rating": "Highly Auspicious (98/100)",
+      "card_line_1": "Gold: Highly Auspicious | Property: Highly Auspicious | Deals: Highly Auspicious",
+      "card_line_2": "Best Invest Window: Labh (9:10 AM – 10:35 AM)",
+      "audio_advice": "For financial decisions and investments today: Gold purchase is rated Highly Auspicious, Property is Highly Auspicious, and Business deals are Highly Auspicious. The cleanest daytime investment windows are Labh Choghadiya from 9:10 AM – 10:35 AM, and Abhijit Muhurta from 11:37 AM – 12:22 PM. Strictly avoid major financial commitments during Rahu Kaal from 10:35 AM – 12:00 PM."
+    }
   },
-  {
-    "id": "18003590841045659",
-    "type": "universal_reel",
-    "timestamp": "2026-12-04T02:47:33.710Z",
-    "permalink": "https://www.instagram.com/reel/Dggqi83vOHw/",
-    "video_url": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_durga_motion_shorts.mp4"
-  },
-  {
-    "id": "18094892585239663",
-    "type": "universal_reel",
-    "timestamp": "2026-12-04T02:48:23.362Z",
-    "permalink": "https://www.instagram.com/reel/Dggqrfysgbp/",
-    "video_url": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/subh_muhurat_durga_2026-12-04.mp4"
-  }
-]
+  "timestamp": "2026-12-04T15:11:41.164Z"
+}
