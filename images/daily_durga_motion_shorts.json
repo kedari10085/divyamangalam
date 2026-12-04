@@ -1,7 +1,7 @@
 {
   "deity_key": "durga",
   "deity_name": "Maa Durga & Mahalakshmi",
-  "date_str": "2026-12-03",
+  "date_str": "2026-12-04",
   "song_index": 1,
   "song_id": "mahalakshmi_ashtakam",
   "song_title": "SRI MAHALAKSHMI ASHTAKAM",
@@ -10,6 +10,6 @@
   "motion_clips": [
     "durga_motion_1.mp4"
   ],
-  "output_mp4": "C:\\Users\\kedar\\Downloads\\DivyaMangalam\\images\\daily_durga_motion_shorts.mp4",
-  "size_mb": 24.07
+  "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_durga_motion_shorts.mp4",
+  "size_mb": 19.63
 }
