@@ -1,49 +1,58 @@
-{
-  "date": "2026-12-05",
-  "type": "marriage_muhurat",
-  "isCustom": false,
-  "imageUrl": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/marriage_muhurat.jpg",
-  "videoUrl": "",
-  "caption": "🏰 Divya Mangalam — Vivah & Griha Pravesh Shubh Muhurat Guide\n✦ ─────────────── ✦\n✨ “When your sacred milestones align with divine celestial timings, harmony and prosperity flourish for generations.”\n\nIn Vedic Muhurta Shastra, embarking on life's monumental milestones during auspicious windows protects against cosmic friction and activates divine blessings:\n\n💍 VIVAH MUHURAT (Auspicious Marriage Timings):\n• Favorable Nakshatras: Rohini, Mrigashira, Magha, Uttara Phalguni, Hasta, Swati, Anuradha, Mula, Uttara Ashadha, Uttara Bhadrapada, Revati.\n• Favorable Days: Thursday (Guruvara), Friday (Shukravara), Wednesday (Budhavara), Monday (Somavara).\n• Essential Checks: 10-fold Dasa Koota compatibility & cancellation of Mangal Dosha.\n• Periods to Avoid: Chaturmas, Guru/Shukra Tara Asta (combustion), and Bhadra / Vishti karana.\n\n🏡 GRIHA PRAVESH MUHURAT (Sacred Housewarming):\n• Ideal Months: Vaishakha, Jyeshtha, Magha, Phalguna (Uttarayan period preferred).\n• Auspicious Tithis: Dwitiya, Tritiya, Panchami, Saptami, Dashami, Ekadashi, Trayodashi (Shukla Paksha).\n• Sacred Vastu Shanti & Navagraha Puja timings to bring positive pranic energy into your new home.\n\n✦ ─────────────── ✦\n⏳ Free Online Vedic Muhurat & Dosha Calculator:\nCheck auspicious marriage dates, housewarming windows, and complete Mangal Dosha analysis instantly:\n🔗 https://divyamangalam.com/muhurat.html\n🔗 https://divyamangalam.com/dosha-check.html\nInstagram: @divyamangalam.info\n\n#VivahMuhurat #GrihaPravesh #ShubhMuhurat #MarriageAstrology #VedicAstrology #Housewarming #VastuShastra #KundliMatching #MangalDosha #DivyaMangalam #AuspiciousTimings",
-  "panchang": {
+[
+  {
     "date": "2026-12-05",
-    "dayName": "Shanivara (Saturday)",
-    "tithi": "Dwadashi (Krishna Paksha)",
-    "nakshatra": "Chitra (Pada 4)",
-    "yoga": "Shobhana",
-    "moonRashi": "Tula (Libra)",
-    "moonRashiIdx": 6,
-    "rahuKaal": "9:11 AM – 10:36 AM",
-    "yamagandam": "1:25 PM – 2:50 PM",
-    "gulikaKalam": "6:21 AM – 7:46 AM",
-    "abhijit": "11:38 AM – 12:23 PM",
-    "brahmaMuhurta": "4:45 AM – 5:33 AM",
-    "source": "divyamangalam.com_live",
-    "city": "nellore",
-    "vijayaMuhurta": "1:54 PM – 2:39 PM",
-    "godhuliMuhurta": "5:16 PM – 6:04 PM",
-    "amritKaal": "10:36 AM – 12:00 PM (Amrit Choghadiya)",
-    "sunrise": "6:21 AM",
-    "sunset": "5:40 PM",
-    "speciality": {
-      "title": "Dwipushkar Yoga",
-      "detail": "Star Nature: Soft, Tender & Friendly Stars",
-      "list": [
-        "Dwipushkar Yoga"
-      ]
+    "type": "marriage_muhurat",
+    "isCustom": false,
+    "imageUrl": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/marriage_muhurat.jpg",
+    "videoUrl": "",
+    "caption": "🏰 Divya Mangalam — Vivah & Griha Pravesh Shubh Muhurat Guide\n✦ ─────────────── ✦\n✨ “When your sacred milestones align with divine celestial timings, harmony and prosperity flourish for generations.”\n\nIn Vedic Muhurta Shastra, embarking on life's monumental milestones during auspicious windows protects against cosmic friction and activates divine blessings:\n\n💍 VIVAH MUHURAT (Auspicious Marriage Timings):\n• Favorable Nakshatras: Rohini, Mrigashira, Magha, Uttara Phalguni, Hasta, Swati, Anuradha, Mula, Uttara Ashadha, Uttara Bhadrapada, Revati.\n• Favorable Days: Thursday (Guruvara), Friday (Shukravara), Wednesday (Budhavara), Monday (Somavara).\n• Essential Checks: 10-fold Dasa Koota compatibility & cancellation of Mangal Dosha.\n• Periods to Avoid: Chaturmas, Guru/Shukra Tara Asta (combustion), and Bhadra / Vishti karana.\n\n🏡 GRIHA PRAVESH MUHURAT (Sacred Housewarming):\n• Ideal Months: Vaishakha, Jyeshtha, Magha, Phalguna (Uttarayan period preferred).\n• Auspicious Tithis: Dwitiya, Tritiya, Panchami, Saptami, Dashami, Ekadashi, Trayodashi (Shukla Paksha).\n• Sacred Vastu Shanti & Navagraha Puja timings to bring positive pranic energy into your new home.\n\n✦ ─────────────── ✦\n⏳ Free Online Vedic Muhurat & Dosha Calculator:\nCheck auspicious marriage dates, housewarming windows, and complete Mangal Dosha analysis instantly:\n🔗 https://divyamangalam.com/muhurat.html\n🔗 https://divyamangalam.com/dosha-check.html\nInstagram: @divyamangalam.info\n\n#VivahMuhurat #GrihaPravesh #ShubhMuhurat #MarriageAstrology #VedicAstrology #Housewarming #VastuShastra #KundliMatching #MangalDosha #DivyaMangalam #AuspiciousTimings",
+    "panchang": {
+      "date": "2026-12-05",
+      "dayName": "Shanivara (Saturday)",
+      "tithi": "Dwadashi (Krishna Paksha)",
+      "nakshatra": "Chitra (Pada 4)",
+      "yoga": "Shobhana",
+      "moonRashi": "Tula (Libra)",
+      "moonRashiIdx": 6,
+      "rahuKaal": "9:11 AM – 10:36 AM",
+      "yamagandam": "1:25 PM – 2:50 PM",
+      "gulikaKalam": "6:21 AM – 7:46 AM",
+      "abhijit": "11:38 AM – 12:23 PM",
+      "brahmaMuhurta": "4:45 AM – 5:33 AM",
+      "source": "divyamangalam.com_live",
+      "city": "nellore",
+      "vijayaMuhurta": "1:54 PM – 2:39 PM",
+      "godhuliMuhurta": "5:16 PM – 6:04 PM",
+      "amritKaal": "10:36 AM – 12:00 PM (Amrit Choghadiya)",
+      "sunrise": "6:21 AM",
+      "sunset": "5:40 PM",
+      "speciality": {
+        "title": "Dwipushkar Yoga",
+        "detail": "Star Nature: Soft, Tender & Friendly Stars",
+        "list": [
+          "Dwipushkar Yoga"
+        ]
+      },
+      "investment": {
+        "verdict": "Favorable (Gold/Bullion: Auspicious)",
+        "best_window": "Amrit (10:36 AM – 12:00 PM) | Abhijit: 11:38 AM – 12:23 PM",
+        "best_choghadiya": "Amrit (10:36 AM – 12:00 PM)",
+        "vijaya_muhurta": "1:54 PM – 2:39 PM",
+        "gold_rating": "Auspicious (70/100)",
+        "property_rating": "Auspicious (65/100)",
+        "business_rating": "Average (45/100)",
+        "card_line_1": "Gold: Auspicious | Property: Auspicious | Deals: Average",
+        "card_line_2": "Best Invest Window: Amrit (10:36 AM – 12:00 PM)",
+        "audio_advice": "For financial decisions and investments today: Gold purchase is rated Auspicious, Property is Auspicious, and Business deals are Average. The cleanest daytime investment windows are Amrit Choghadiya from 10:36 AM – 12:00 PM, and Abhijit Muhurta from 11:38 AM – 12:23 PM. Strictly avoid major financial commitments during Rahu Kaal from 9:11 AM – 10:36 AM."
+      }
     },
-    "investment": {
-      "verdict": "Favorable (Gold/Bullion: Auspicious)",
-      "best_window": "Amrit (10:36 AM – 12:00 PM) | Abhijit: 11:38 AM – 12:23 PM",
-      "best_choghadiya": "Amrit (10:36 AM – 12:00 PM)",
-      "vijaya_muhurta": "1:54 PM – 2:39 PM",
-      "gold_rating": "Auspicious (70/100)",
-      "property_rating": "Auspicious (65/100)",
-      "business_rating": "Average (45/100)",
-      "card_line_1": "Gold: Auspicious | Property: Auspicious | Deals: Average",
-      "card_line_2": "Best Invest Window: Amrit (10:36 AM – 12:00 PM)",
-      "audio_advice": "For financial decisions and investments today: Gold purchase is rated Auspicious, Property is Auspicious, and Business deals are Average. The cleanest daytime investment windows are Amrit Choghadiya from 10:36 AM – 12:00 PM, and Abhijit Muhurta from 11:38 AM – 12:23 PM. Strictly avoid major financial commitments during Rahu Kaal from 9:11 AM – 10:36 AM."
-    }
+    "timestamp": "2026-12-04T18:38:48.143Z"
   },
-  "timestamp": "2026-12-04T18:38:48.143Z"
-}
+  {
+    "id": "17970637332217868",
+    "type": "universal_reel",
+    "timestamp": "2026-12-04T21:09:42.074Z",
+    "permalink": "https://www.instagram.com/reel/DgiorC8Tt5T/",
+    "video_url": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_ayyappa_motion_shorts.mp4"
+  }
+]
