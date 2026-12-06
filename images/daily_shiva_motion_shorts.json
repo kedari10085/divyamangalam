@@ -1,7 +1,7 @@
 {
   "deity_key": "shiva",
   "deity_name": "Lord Shiva (Someshwara)",
-  "date_str": "2026-12-03",
+  "date_str": "2026-12-07",
   "song_index": 2,
   "song_id": "karpoora_gauram",
   "song_title": "KARPOORA GAURAM KARUNAVATARAM",
@@ -11,6 +11,6 @@
     "shiva_motion_2.mp4",
     "shiva_motion_1.mp4"
   ],
-  "output_mp4": "C:\\Users\\kedar\\Downloads\\DivyaMangalam\\images\\daily_shiva_motion_shorts.mp4",
-  "size_mb": 24.52
+  "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_shiva_motion_shorts.mp4",
+  "size_mb": 31.52
 }
