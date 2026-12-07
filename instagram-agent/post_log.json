@@ -1,49 +1,65 @@
-{
-  "date": "2026-12-07",
-  "type": "puran",
-  "isCustom": false,
-  "imageUrl": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/puran_darshan.jpg",
-  "videoUrl": "",
-  "caption": "📜 Divya Mangalam — 18 Maha Puranas & Sacred Upasanas\n✦ ─────────────── ✦\n✨ “Immerse yourself in the timeless ocean of Vedic wisdom, divine stories, and sacred Upasanas.”\n\nCompiled by Bhagavan Veda Vyasa, the 18 Maha Puranas contain over 400,000 verses revealing cosmic creation, eternal dharma, deep spiritual truths, and practical guidance for life:\n\n🔱 THE THREE CLASSIFICATIONS (TRIMURTI UPASANAS):\n• 🌺 Satvik Puranas (Lord Vishnu Upasana):\n  Vishnu Purana, Bhagavata Purana, Naradiya, Garuda, Padma & Varaha Purana.\n  Focus: Preservation, selfless devotion (Bhakti), righteousness, and eternal peace.\n\n• 🕉️ Tamas/Nivritti Puranas (Lord Shiva Upasana):\n  Shiva Purana, Linga Purana, Skanda, Agni, Matsya & Kurma Purana.\n  Focus: Dissolution of ego, ascetic meditation, temple consecration, and spiritual liberation (Moksha).\n\n• 🔱 Rajas/Srishti Puranas (Lord Brahma / Shakti Upasana):\n  Brahma Purana, Brahmanda, Brahma Vaivarta, Markandeya, Bhavishya & Vamana Purana.\n  Focus: Cosmic architecture, genealogy of sages, Durga Saptashati & sacred rituals.\n\n✦ ─────────────── ✦\n📖 Explore the Sacred Portal:\nRead authentic summaries, chapters, and sacred mantras across the 18 Puranas & complete Mahabharata online:\n🔗 https://divyamangalam.com/puran.html\n🔗 https://divyamangalam.com/mahabharata.html\nInstagram: @divyamangalam.info\n\n#MahaPuranas #VedicWisdom #SanatanaDharma #ShivaPurana #BhagavataPurana #VishnuPurana #SkandaPurana #Upasana #VedaVyasa #DivyaMangalam #SacredTexts #HinduScriptures",
-  "panchang": {
+[
+  {
     "date": "2026-12-07",
-    "dayName": "Somavara (Monday)",
-    "tithi": "Chaturdashi (Krishna Paksha)",
-    "nakshatra": "Vishakha (Pada 3)",
-    "yoga": "Sukarma",
-    "moonRashi": "Tula (Libra)",
-    "moonRashiIdx": 6,
-    "rahuKaal": "7:47 AM – 9:11 AM",
-    "yamagandam": "10:36 AM – 12:01 PM",
-    "gulikaKalam": "1:26 PM – 2:51 PM",
-    "abhijit": "11:38 AM – 12:24 PM",
-    "brahmaMuhurta": "4:46 AM – 5:34 AM",
-    "source": "divyamangalam.com_live",
-    "city": "nellore",
-    "vijayaMuhurta": "1:54 PM – 2:39 PM",
-    "godhuliMuhurta": "5:16 PM – 6:04 PM",
-    "amritKaal": "9:11 AM – 10:36 AM (Labh Choghadiya)",
-    "sunrise": "6:22 AM",
-    "sunset": "5:40 PM",
-    "speciality": {
-      "title": "Masik Shivaratri — Sacred Shiva Abhishekam",
-      "detail": "Star Nature: Mixed & Intermediate Stars",
-      "list": [
-        "Masik Shivaratri — Sacred Shiva Abhishekam"
-      ]
+    "type": "puran",
+    "isCustom": false,
+    "imageUrl": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/puran_darshan.jpg",
+    "videoUrl": "",
+    "caption": "📜 Divya Mangalam — 18 Maha Puranas & Sacred Upasanas\n✦ ─────────────── ✦\n✨ “Immerse yourself in the timeless ocean of Vedic wisdom, divine stories, and sacred Upasanas.”\n\nCompiled by Bhagavan Veda Vyasa, the 18 Maha Puranas contain over 400,000 verses revealing cosmic creation, eternal dharma, deep spiritual truths, and practical guidance for life:\n\n🔱 THE THREE CLASSIFICATIONS (TRIMURTI UPASANAS):\n• 🌺 Satvik Puranas (Lord Vishnu Upasana):\n  Vishnu Purana, Bhagavata Purana, Naradiya, Garuda, Padma & Varaha Purana.\n  Focus: Preservation, selfless devotion (Bhakti), righteousness, and eternal peace.\n\n• 🕉️ Tamas/Nivritti Puranas (Lord Shiva Upasana):\n  Shiva Purana, Linga Purana, Skanda, Agni, Matsya & Kurma Purana.\n  Focus: Dissolution of ego, ascetic meditation, temple consecration, and spiritual liberation (Moksha).\n\n• 🔱 Rajas/Srishti Puranas (Lord Brahma / Shakti Upasana):\n  Brahma Purana, Brahmanda, Brahma Vaivarta, Markandeya, Bhavishya & Vamana Purana.\n  Focus: Cosmic architecture, genealogy of sages, Durga Saptashati & sacred rituals.\n\n✦ ─────────────── ✦\n📖 Explore the Sacred Portal:\nRead authentic summaries, chapters, and sacred mantras across the 18 Puranas & complete Mahabharata online:\n🔗 https://divyamangalam.com/puran.html\n🔗 https://divyamangalam.com/mahabharata.html\nInstagram: @divyamangalam.info\n\n#MahaPuranas #VedicWisdom #SanatanaDharma #ShivaPurana #BhagavataPurana #VishnuPurana #SkandaPurana #Upasana #VedaVyasa #DivyaMangalam #SacredTexts #HinduScriptures",
+    "panchang": {
+      "date": "2026-12-07",
+      "dayName": "Somavara (Monday)",
+      "tithi": "Chaturdashi (Krishna Paksha)",
+      "nakshatra": "Vishakha (Pada 3)",
+      "yoga": "Sukarma",
+      "moonRashi": "Tula (Libra)",
+      "moonRashiIdx": 6,
+      "rahuKaal": "7:47 AM – 9:11 AM",
+      "yamagandam": "10:36 AM – 12:01 PM",
+      "gulikaKalam": "1:26 PM – 2:51 PM",
+      "abhijit": "11:38 AM – 12:24 PM",
+      "brahmaMuhurta": "4:46 AM – 5:34 AM",
+      "source": "divyamangalam.com_live",
+      "city": "nellore",
+      "vijayaMuhurta": "1:54 PM – 2:39 PM",
+      "godhuliMuhurta": "5:16 PM – 6:04 PM",
+      "amritKaal": "9:11 AM – 10:36 AM (Labh Choghadiya)",
+      "sunrise": "6:22 AM",
+      "sunset": "5:40 PM",
+      "speciality": {
+        "title": "Masik Shivaratri — Sacred Shiva Abhishekam",
+        "detail": "Star Nature: Mixed & Intermediate Stars",
+        "list": [
+          "Masik Shivaratri — Sacred Shiva Abhishekam"
+        ]
+      },
+      "investment": {
+        "verdict": "Favorable (Business/Trade: Auspicious)",
+        "best_window": "Labh (9:11 AM – 10:36 AM), Shubh (1:26 PM – 2:50 PM) | Abhijit: 11:38 AM – 12:24 PM",
+        "best_choghadiya": "Labh (9:11 AM – 10:36 AM), Shubh (1:26 PM – 2:50 PM)",
+        "vijaya_muhurta": "1:54 PM – 2:39 PM",
+        "gold_rating": "Average (55/100)",
+        "property_rating": "Average (55/100)",
+        "business_rating": "Auspicious (65/100)",
+        "card_line_1": "Gold: Average | Property: Average | Deals: Auspicious",
+        "card_line_2": "Best Invest Window: Labh (9:11 AM – 10:36 AM)",
+        "audio_advice": "For financial decisions and investments today: Gold purchase is rated Average, Property is Average, and Business deals are Auspicious. The cleanest daytime investment windows are Labh Choghadiya from 9:11 AM – 10:36 AM, and Abhijit Muhurta from 11:38 AM – 12:24 PM. Strictly avoid major financial commitments during Rahu Kaal from 7:47 AM – 9:11 AM."
+      }
     },
-    "investment": {
-      "verdict": "Favorable (Business/Trade: Auspicious)",
-      "best_window": "Labh (9:11 AM – 10:36 AM), Shubh (1:26 PM – 2:50 PM) | Abhijit: 11:38 AM – 12:24 PM",
-      "best_choghadiya": "Labh (9:11 AM – 10:36 AM), Shubh (1:26 PM – 2:50 PM)",
-      "vijaya_muhurta": "1:54 PM – 2:39 PM",
-      "gold_rating": "Average (55/100)",
-      "property_rating": "Average (55/100)",
-      "business_rating": "Auspicious (65/100)",
-      "card_line_1": "Gold: Average | Property: Average | Deals: Auspicious",
-      "card_line_2": "Best Invest Window: Labh (9:11 AM – 10:36 AM)",
-      "audio_advice": "For financial decisions and investments today: Gold purchase is rated Average, Property is Average, and Business deals are Auspicious. The cleanest daytime investment windows are Labh Choghadiya from 9:11 AM – 10:36 AM, and Abhijit Muhurta from 11:38 AM – 12:24 PM. Strictly avoid major financial commitments during Rahu Kaal from 7:47 AM – 9:11 AM."
-    }
+    "timestamp": "2026-12-06T22:32:04.824Z"
   },
-  "timestamp": "2026-12-06T22:32:04.824Z"
-}
+  {
+    "id": "18231667537338222",
+    "type": "universal_reel",
+    "timestamp": "2026-12-07T10:52:06.419Z",
+    "permalink": "https://www.instagram.com/reel/DgpQaWNMdIK/",
+    "video_url": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_shiva_motion_shorts.mp4"
+  },
+  {
+    "id": "18120197204163784",
+    "type": "universal_reel",
+    "timestamp": "2026-12-07T10:52:57.879Z",
+    "permalink": "https://www.instagram.com/reel/DgpQg5_Rwu_/",
+    "video_url": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/subh_muhurat_shiva_2026-12-07.mp4"
+  }
+]
