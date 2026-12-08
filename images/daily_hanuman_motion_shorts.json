@@ -1,15 +1,15 @@
 {
   "deity_key": "hanuman",
   "deity_name": "Lord Hanuman (Bajrangbali)",
-  "date_str": "2026-12-03",
-  "song_index": 1,
-  "song_id": "sankatmochan",
-  "song_title": "SANKAT MOCHAN HANUMAN ASHTAK",
-  "stotram_native": "॥ सङ्कटमोचन हनुमानाष्टकम् ॥",
-  "music_file": "hanuman_sankatmochan.mp3",
+  "date_str": "2026-12-08",
+  "song_index": 2,
+  "song_id": "maruti_stotram",
+  "song_title": "BHIMARUPI MAHARUDRA MARUTI",
+  "stotram_native": "॥ भीमरूपी महारुद्र मारुती स्तोत्रम् ॥",
+  "music_file": "hanuman_maruti_stotram.mp3",
   "motion_clips": [
     "hanuman_motion_1.mp4"
   ],
-  "output_mp4": "C:\\Users\\kedar\\Downloads\\DivyaMangalam\\images\\daily_hanuman_motion_shorts.mp4",
-  "size_mb": 13.81
+  "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_hanuman_motion_shorts.mp4",
+  "size_mb": 17.86
 }

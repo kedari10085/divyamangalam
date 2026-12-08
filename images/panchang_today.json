@@ -1,22 +1,22 @@
 {
-  "date_str": "2026-12-07",
-  "date_display": "07 Dec 2026",
-  "day_name": "Monday",
-  "day_en": "Monday",
-  "vara": "Somavara",
-  "day_vedic": "Somavara",
+  "date_str": "2026-12-08",
+  "date_display": "08 Dec 2026",
+  "day_name": "Tuesday",
+  "day_en": "Tuesday",
+  "vara": "Mangalavara",
+  "day_vedic": "Mangalavara",
   "deity": {
-    "key": "shiva",
-    "name": "Lord Shiva (Someshwara)",
-    "deity_name": "Lord Shiva (Someshwara)",
-    "art_file": "shiva_kailash.jpg",
-    "mantra": "॥ ॐ नमः शिवाय ॥",
-    "mantra_translit": "Om Namah Shivaya",
-    "remedy": "Offer bilva leaves or raw milk with calm devotion."
+    "key": "hanuman",
+    "name": "Lord Hanuman (Bajrangbali)",
+    "deity_name": "Lord Hanuman (Bajrangbali)",
+    "art_file": "hanuman_ji.jpg",
+    "mantra": "॥ ॐ हं हनुमते नमः ॥",
+    "mantra_translit": "Om Ham Hanumate Namah",
+    "remedy": "Recite Hanuman Chalisa once for fearless strength."
   },
-  "tithi": "Chaturdashi (Krishna Paksha)",
-  "nakshatra": "Vishakha (Pada 3)",
-  "yoga": "Sukarma",
+  "tithi": "Amavasya (Krishna Paksha)",
+  "nakshatra": "Anuradha (Pada 3)",
+  "yoga": "Dhriti",
   "disha_shool": "Avoid Rahu Kaal before travel",
   "sunrise_h": 6.366666666666666,
   "sunset_h": 17.666666666666668,
@@ -38,9 +38,9 @@
       "name": "Rahu Kaal (राहुकाल)",
       "short_name": "Rahu Kaal",
       "type": "ashubh",
-      "start_h": 7.779166666666667,
-      "end_h": 9.191666666666666,
-      "time_range": "7:47 AM – 9:11 AM",
+      "start_h": 14.841666666666669,
+      "end_h": 16.25416666666667,
+      "time_range": "2:51 PM – 4:15 PM",
       "color": "#EF4444",
       "stroke_color": "#FCA5A5",
       "deity": "Shadow Planet Rahu • Goddess Durga / Lord Bhairava"
@@ -50,9 +50,9 @@
       "name": "Yamagandam (यमगण्डम्)",
       "short_name": "Yamaganda",
       "type": "ashubh",
-      "start_h": 10.604166666666668,
-      "end_h": 12.016666666666667,
-      "time_range": "10:36 AM – 12:01 PM",
+      "start_h": 9.191666666666666,
+      "end_h": 10.604166666666666,
+      "time_range": "9:11 AM – 10:36 AM",
       "color": "#F97316",
       "stroke_color": "#FDBA74",
       "deity": "Yama (God of Justice & Mortality) / Ketu"
@@ -62,9 +62,9 @@
       "name": "Gulika Kalam (गुलिक काल)",
       "short_name": "Gulika",
       "type": "neutral",
-      "start_h": 13.429166666666667,
-      "end_h": 14.841666666666667,
-      "time_range": "1:26 PM – 2:51 PM",
+      "start_h": 12.016666666666666,
+      "end_h": 13.429166666666665,
+      "time_range": "12:01 PM – 1:26 PM",
       "color": "#EAB308",
       "stroke_color": "#FDE047",
       "deity": "Gulika (Son of Saturn / Shani)"
@@ -122,48 +122,48 @@
   "city": "nellore",
   "brahma_muhurta": "4:46 AM – 5:34 AM",
   "abhijit": "11:38 AM – 12:24 PM",
-  "amrit_kaal": "9:11 AM – 10:36 AM (Labh Choghadiya)",
+  "amrit_kaal": "10:37 AM – 12:01 PM (Amrit Choghadiya)",
   "vijaya_muhurta": "1:54 PM – 2:39 PM",
   "godhuli_muhurta": "5:16 PM – 6:04 PM",
-  "rahu_kaal": "7:47 AM – 9:11 AM",
-  "yamagandam": "10:36 AM – 12:01 PM",
-  "gulika": "1:26 PM – 2:51 PM",
+  "rahu_kaal": "2:51 PM – 4:15 PM",
+  "yamagandam": "9:11 AM – 10:36 AM",
+  "gulika": "12:01 PM – 1:26 PM",
   "sunrise": "6:22 AM",
   "sunset": "5:40 PM",
-  "moon_rashi": "Tula (Libra)",
-  "moon_rashi_idx": 6,
-  "karana": "Balava",
+  "moon_rashi": "Vrischika (Scorpio)",
+  "moon_rashi_idx": 7,
+  "karana": "Taitila",
   "choghadiya_good": [
     {
-      "label": "Labh",
-      "range": "9:11 AM – 10:36 AM"
+      "label": "Amrit",
+      "range": "10:37 AM – 12:01 PM"
     },
     {
       "label": "Shubh",
-      "range": "1:26 PM – 2:50 PM"
+      "range": "1:26 PM – 2:51 PM"
     }
   ],
   "festivals": [],
   "speciality": {
-    "title": "Masik Shivaratri — Sacred Shiva Abhishekam",
-    "detail": "Star Nature: Mixed & Intermediate Stars",
+    "title": "Amavasya — Pitru Tarpanam & Quiet Inner Reflection",
+    "detail": "Star Nature: Soft, Tender & Friendly Stars",
     "list": [
-      "Masik Shivaratri — Sacred Shiva Abhishekam"
+      "Amavasya — Pitru Tarpanam & Quiet Inner Reflection"
     ]
   },
   "investment": {
-    "verdict": "Favorable (Business/Trade: Auspicious)",
-    "best_window": "Labh (9:11 AM – 10:36 AM), Shubh (1:26 PM – 2:50 PM) | Abhijit: 11:38 AM – 12:24 PM",
-    "best_choghadiya": "Labh (9:11 AM – 10:36 AM), Shubh (1:26 PM – 2:50 PM)",
+    "verdict": "Routine Only (Soft, Tender & Friendly Stars)",
+    "best_window": "Amrit (10:37 AM – 12:01 PM), Shubh (1:26 PM – 2:51 PM) | Abhijit: 11:38 AM – 12:24 PM",
+    "best_choghadiya": "Amrit (10:37 AM – 12:01 PM), Shubh (1:26 PM – 2:51 PM)",
     "vijaya_muhurta": "1:54 PM – 2:39 PM",
-    "gold_rating": "Average (55/100)",
-    "property_rating": "Average (55/100)",
-    "business_rating": "Auspicious (65/100)",
-    "card_line_1": "Gold: Average | Property: Average | Deals: Auspicious",
-    "card_line_2": "Best Invest Window: Labh (9:11 AM – 10:36 AM)",
-    "audio_advice": "For financial decisions and investments today: Gold purchase is rated Average, Property is Average, and Business deals are Auspicious. The cleanest daytime investment windows are Labh Choghadiya from 9:11 AM – 10:36 AM, and Abhijit Muhurta from 11:38 AM – 12:24 PM. Strictly avoid major financial commitments during Rahu Kaal from 7:47 AM – 9:11 AM."
+    "gold_rating": "Avoid (35/100)",
+    "property_rating": "Avoid (15/100)",
+    "business_rating": "Avoid (15/100)",
+    "card_line_1": "Gold: Avoid | Property: Avoid | Deals: Avoid",
+    "card_line_2": "Best Invest Window: Amrit (10:37 AM – 12:01 PM)",
+    "audio_advice": "For financial decisions and investments today: Gold purchase is rated Avoid, Property is Avoid, and Business deals are Avoid. The cleanest daytime investment windows are Amrit Choghadiya from 10:37 AM – 12:01 PM, and Abhijit Muhurta from 11:38 AM – 12:24 PM. Strictly avoid major financial commitments during Rahu Kaal from 2:51 PM – 4:15 PM."
   },
   "panchang_source": "divyamangalam.com_live",
-  "deity_name": "Lord Shiva (Someshwara)",
-  "mantra": "॥ ॐ नमः शिवाय ॥"
+  "deity_name": "Lord Hanuman (Bajrangbali)",
+  "mantra": "॥ ॐ हं हनुमते नमः ॥"
 }
