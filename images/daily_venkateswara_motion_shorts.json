@@ -1,16 +1,16 @@
 {
   "deity_key": "venkateswara",
   "deity_name": "Lord Venkateswara (Govinda)",
-  "date_str": "2026-12-03",
-  "song_index": 1,
-  "song_id": "om_namo_venkatesaya",
-  "song_title": "OM NAMO VENKATESAYA CHANT",
-  "stotram_native": "॥ ॐ नमो वेङ्कटेशाय ॥",
-  "music_file": "venkateswara_om_namo.mp3",
+  "date_str": "2026-12-10",
+  "song_index": 2,
+  "song_id": "govinda_namalu",
+  "song_title": "SRINIVASA GOVINDA NAMALU",
+  "stotram_native": "॥ श्री गोविन्द नामालु ॥",
+  "music_file": "venkateswara_govinda_namalu.mp3",
   "motion_clips": [
-    "venkateswara_motion_2.mp4",
-    "venkateswara_motion_1.mp4"
+    "venkateswara_motion_1.mp4",
+    "venkateswara_motion_2.mp4"
   ],
-  "output_mp4": "C:\\Users\\kedar\\Downloads\\DivyaMangalam\\images\\daily_venkateswara_motion_shorts.mp4",
-  "size_mb": 32.38
+  "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_venkateswara_motion_shorts.mp4",
+  "size_mb": 16.53
 }
