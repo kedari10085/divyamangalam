@@ -67,8 +67,8 @@
   </script>
 
   <!-- Design System -->
-  <link rel="stylesheet" href="style.css?v=light-20261022" />
-  <link rel="stylesheet" href="ai-platform.css?v=light-20261022" />
+  <link rel="stylesheet" href="style.css?v=light-20261211" />
+  <link rel="stylesheet" href="ai-platform.css?v=light-20261211" />
   <link rel="stylesheet" href="vedic-clock.css?v=20261031" />
 </head>
 <body class="ai-native-body">
@@ -90,7 +90,7 @@
         <nav role="navigation" aria-label="Main Navigation">
           <ul class="ai-nav-menu" id="aiNavMenu">
             <li><a href="index.html" class="ai-nav-link active">Home</a></li>
-            <li><a href="ai-archana.html" class="ai-nav-link ai-nav-highlight-purple">🕉️ AI Pandit</a></li>
+            <li><a href="ai-archana.html" class="ai-nav-link ai-nav-highlight-purple">🕉️ Shastra Guide</a></li>
             
             <!-- Sacred Tools Dropdown -->
             <li class="ai-nav-dropdown">
@@ -166,12 +166,12 @@
 
         <!-- Direct CTAs -->
         <div class="ai-hero-cta-group">
-          <a href="ai-archana.html" class="ai-btn ai-btn-primary">
-            <span>🕉️ Consult AI Pandit Free</span>
+          <a href="panchang-calendar.html" class="ai-btn ai-btn-primary">
+            <span>📅 Open Full Panchang Calendar</span>
             <span aria-hidden="true">→</span>
           </a>
-          <a href="#features" class="ai-btn ai-btn-secondary">
-            <span>🔮 Explore Vedic Tools ↓</span>
+          <a href="ai-archana.html" class="ai-btn ai-btn-secondary">
+            <span>🕉️ Shastra &amp; Archana Guide</span>
           </a>
         </div>
 
@@ -552,7 +552,7 @@
 
         <div style="text-align:center; margin-top: 2.2rem;">
           <a href="articles.html" class="ai-btn ai-btn-primary">
-            <span>View All 8 Research Articles →</span>
+            <span>View All 13 Research Articles →</span>
           </a>
         </div>
       </div>
@@ -572,7 +572,7 @@
         </p>
         <div style="display:inline-flex; gap:14px; flex-wrap:wrap; justify-content:center;">
           <a href="ai-archana.html" class="ai-btn ai-btn-primary">
-            <span>Consult AI Pandit Free</span>
+            <span>Open Shastra &amp; Archana Guide</span>
             <span aria-hidden="true">→</span>
           </a>
           <a href="panchang-calendar.html" class="ai-btn ai-btn-secondary">
@@ -654,9 +654,9 @@
           <h5>Research &amp; Standards</h5>
           <ul class="ai-footer-links">
             <li><a href="articles.html">Vedic Articles Hub</a></li>
-            <li><a href="how-we-verify.html">Source Verification</a></li>
-            <li><a href="built-with-claude.html">System Architecture</a></li>
-            <li><a href="pricing.html">Open Access Charter</a></li>
+            <li><a href="how-we-verify.html">Editorial &amp; Astronomical Standards</a></li>
+            <li><a href="article-panchanga-shastra.html">Science of Vedic Panchanga</a></li>
+            <li><a href="article-nakshatra-system.html">The 27 Nakshatras Explained</a></li>
             <li><a href="article-vedanga-jyotisha-astronomy.html">Sidereal Astronomy Guide</a></li>
           </ul>
         </div>
@@ -834,29 +834,21 @@
   // Executive Real-Time Panchang Mini Ticker
   (function(){
     if(typeof PANCHANG === 'undefined') return;
-    var p = PANCHANG.today ? PANCHANG.today() : null;
-    if(!p) {
-      try {
-        var now = new Date();
-        var jd = PANCHANG.julianDay(now);
-        var sl = PANCHANG.sunLongitude(jd);
-        var ml = PANCHANG.moonLongitude(jd);
-        p = {
-          tithi: PANCHANG.tithi(sl, ml),
-          nakshatra: PANCHANG.nakshatra(ml),
-          yoga: PANCHANG.yoga(sl, ml),
-          vara: PANCHANG.vara(now),
-          rahukaal: PANCHANG.rahukaal(now.getDay())
-        };
-      } catch(e) { return; }
-    }
+    var p = null;
+    try {
+      var now = new Date();
+      p = PANCHANG.getPanchang ? PANCHANG.getPanchang(now) : (PANCHANG.getPanchangForDate ? PANCHANG.getPanchangForDate(now) : null);
+    } catch(e) { return; }
     var el = document.getElementById('panchangMini');
     if(!el || !p) return;
     var chips = [];
-    if(p.vara) chips.push('<span class="pm-chip">📅 <strong>' + (p.vara.day || '') + '</strong></span>');
-    if(p.tithi) chips.push('<span class="pm-chip">🌙 ' + (p.tithi.name || '') + ' (' + (p.tithi.paksha || '') + ')</span>');
+    var varaName = p.dayName || p.vara || '';
+    if(varaName) chips.push('<span class="pm-chip">📅 <strong>' + varaName + '</strong></span>');
+    if(p.tithi) chips.push('<span class="pm-chip">🌙 ' + (p.tithi.name || '') + (p.tithi.pakshaShort ? ' (' + p.tithi.pakshaShort + ')' : '') + '</span>');
     if(p.nakshatra) chips.push('<span class="pm-chip">⭐ ' + (p.nakshatra.name || '') + '</span>');
-    if(p.yoga) chips.push('<span class="pm-chip">🔮 Yoga: ' + (p.yoga.name || '') + '</span>');
+    var yogaName = typeof p.yoga === 'string' ? p.yoga : (p.yoga && p.yoga.name ? p.yoga.name : '');
+    if(yogaName) chips.push('<span class="pm-chip">🔮 Yoga: ' + yogaName + '</span>');
+    if(p.abhijit) chips.push('<span class="pm-chip">✨ Abhijit: ' + (p.abhijit.start || '') + '–' + (p.abhijit.end || '') + '</span>');
     if(p.rahukaal) chips.push('<span class="pm-chip pm-chip-alert">⚠️ Rahu Kaal: ' + (p.rahukaal.start || '') + '–' + (p.rahukaal.end || '') + '</span>');
     
     el.innerHTML = '<div class="pm-live-badge"><span class="pm-live-dot"></span> LIVE VEDIC TIMINGS</div>' +

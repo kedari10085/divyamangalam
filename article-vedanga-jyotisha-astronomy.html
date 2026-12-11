@@ -48,19 +48,33 @@
   </style>
 </head>
 <body>
-  <div id="page-loader"><div class="om">🕉️</div></div>
-  <nav class="navbar" aria-label="Main navigation">
+<nav class="navbar" aria-label="Main navigation">
     <div class="nav-inner">
       <a href="index.html" class="nav-brand"><span class="brand-om">🕉️</span><span class="brand-name">Divya Mangalam</span></a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="articles.html" class="active">Articles</a></li>
-        <li><a href="panchang-calendar.html">Panchang</a></li>
-        <li><a href="muhurat.html">Muhurat</a></li>
-        <li><a href="dosha-check.html">Dosha Check</a></li>
-        <li><a href="jyotishyam.html">Vedanga Jyotisha</a></li>
-        <li><a href="about.html">About</a></li>
-      </ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="panchang-calendar.html">Panchang</a></li>
+      <li><a href="muhurat.html">Muhurat</a></li>
+      <li><a href="dosha-check.html">Dosha Check</a></li>
+      <li><a href="palm-reading.html">Palm Guide</a></li>
+      <li><a href="articles.html" class="active" aria-current="page">Articles</a></li>
+      <li class="nav-dropdown">
+        <a href="mahabharata.html">Scriptures ▾</a>
+        <ul class="nav-dropdown-menu">
+          <li><a href="mahabharata.html">🏹 Complete Mahabharata</a></li>
+          <li><a href="puran.html">📜 18 Maha Puranas</a></li>
+          <li><a href="jyotishyam.html">🔭 Vedanga Jyotisha</a></li>
+          <li><a href="gods.html">🪔 Deities Darshan</a></li>
+          <li><a href="live-archana.html">🌺 Live Archana</a></li>
+          <li><a href="chalisa.html">📖 Hanuman Chalisa</a></li>
+          <li><a href="shlokas.html">✨ Sacred Shlokas</a></li>
+          <li><a href="healing.html">🎵 432 Hz Sound Healing</a></li>
+          <li><a href="how-we-verify.html">📐 Editorial Standards</a></li>
+        </ul>
+      </li>
+      <li><a href="ai-archana.html">Shastra Guide</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
       <button type="button" class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Open navigation"><span></span><span></span><span></span></button>
     </div>
   </nav>
@@ -147,6 +161,47 @@
       </p>
       <p>
         Modern <strong>Drik Ganita</strong> ("observational calculation")—the mathematical standard adopted by <em>Rashtriya Panchang</em> and implemented right inside Divya Mangalam's browser engine—uses contemporary JPL/VSOP87-class planetary ephemeris series minus the true Chitrapaksha Ayanamsa. As a result, computed sunrise, sunset, eclipse boundaries, Tithi endings, and planetary transits match actual telescopic observations within seconds of arc while preserving full fidelity to Vedic classifications.
+      </p>
+
+      <h2>4. Precession Timeline: How Ayanamsa Grows Over Centuries</h2>
+      <p>
+        Because Earth behaves like a spinning gyroscope nudged by solar and lunar gravity on its equatorial bulge, the celestial equinoctial points slip westward across the fixed starry ecliptic by roughly <strong>50.29 arcseconds per year</strong> (completing one Great Year in ~25,772 years). This explains both why historical Hindu treatises anchored solstices in earlier constellations and why Makara Sankranti shifts roughly one civil day later every 71.6 years relative to tropical seasonal equinoxes:
+      </p>
+
+      <div style="overflow-x:auto; margin:1.8rem 0; border-radius:12px; border:1px solid rgba(212,160,23,0.3);">
+        <table style="width:100%; border-collapse:collapse; font-size:0.9rem; background:var(--white);">
+          <thead>
+            <tr style="background:rgba(212,160,23,0.18); color:var(--deep-red);">
+              <th style="padding:0.75rem 0.9rem; border-bottom:2px solid rgba(212,160,23,0.4); text-align:left;">Historical Epoch</th>
+              <th style="padding:0.75rem 0.9rem; border-bottom:2px solid rgba(212,160,23,0.4); text-align:left;">Approximate Lahiri Ayanamsa</th>
+              <th style="padding:0.75rem 0.9rem; border-bottom:2px solid rgba(212,160,23,0.4); text-align:left;">Winter Solstice Star Position</th>
+              <th style="padding:0.75rem 0.9rem; border-bottom:2px solid rgba(212,160,23,0.4); text-align:left;">Astronomical Text Anchor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding:0.65rem 0.9rem; border-bottom:1px solid rgba(212,160,23,0.15);">c. 1350 BCE</td><td style="padding:0.65rem 0.9rem; border-bottom:1px solid rgba(212,160,23,0.15);">~23° West (Negative Shift)</td><td style="padding:0.65rem 0.9rem; border-bottom:1px solid rgba(212,160,23,0.15);">0° Dhanishtha (<em>Shravishtha</em>)</td><td style="padding:0.65rem 0.9rem; border-bottom:1px solid rgba(212,160,23,0.15);">Sage Lagadha's <em>Vedanga Jyotisha</em> (Verse 6)</td></tr>
+            <tr><td style="padding:0.65rem 0.9rem; border-bottom:1px solid rgba(212,160,23,0.15);">c. 285 CE (Zero Epoch)</td><td style="padding:0.65rem 0.9rem; border-bottom:1px solid rgba(212,160,23,0.15);">0°00' ( vernal equinox at 0° Mesha )</td><td style="padding:0.65rem 0.9rem; border-bottom:1px solid rgba(212,160,23,0.15);">0° Makara (December 21/22)</td><td style="padding:0.65rem 0.9rem; border-bottom:1px solid rgba(212,160,23,0.15);">Classical Siddhantic Zero-Point (Spica at 180° opposite)</td></tr>
+            <tr><td style="padding:0.65rem 0.9rem; border-bottom:1px solid rgba(212,160,23,0.15);">1956–1957 CE</td><td style="padding:0.65rem 0.9rem; border-bottom:1px solid rgba(212,160,23,0.15);">~23°15'00"</td><td style="padding:0.65rem 0.9rem; border-bottom:1px solid rgba(212,160,23,0.15);">6°45' Dhanu (Sankranti Jan 14)</td><td style="padding:0.65rem 0.9rem; border-bottom:1px solid rgba(212,160,23,0.15);">Indian Calendar Reform Committee (Rashtriya Panchang)</td></tr>
+            <tr><td style="padding:0.65rem 0.9rem;">2026 CE (Present)</td><td style="padding:0.65rem 0.9rem;">~24°13'45"</td><td style="padding:0.65rem 0.9rem;">~5°46' Dhanu (Makara Sankranti Jan 14/15)</td><td style="padding:0.65rem 0.9rem;">Modern Drik Ganita &amp; Divya Mangalam Engine</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>5. Worked Formula: Converting Tropical Coordinates to Nirayana</h2>
+      <p>
+        Suppose on April 14, the Sun reaches a tropical (Sayana) longitude of approximately <strong>24°14'</strong> in Aries. Applying India's official Chitrapaksha transformation yields:
+      </p>
+      <p style="background:rgba(255,248,235,0.9); border-left:4px solid var(--gold); padding:1rem 1.3rem; border-radius:0 10px 10px 0;">
+        <code>Nirayana Longitude = (Sayana Longitude − Lahiri Ayanamsa) mod 360°</code><br>
+        <code>= (24°14' − 24°14') = 0°00' Mesha (Ashwini Pada 1) → Mesha Sankranti!</code>
+      </p>
+      <p>
+        This exact moment—when the true solar orb visually crosses into the fixed constellation background near Zeta Piscium / Ashwini—marks <strong>Puthandu, Vishu, Vaisakhi, Pana Sankranti, and Pohela Boishakh</strong> across India. Likewise, by applying the exact same transformation to Lunar longitudes, Divya Mangalam pinpoints the Sun–Moon angular difference down to the arcminute without approximate assumptions.
+      </p>
+
+      <h2>6. Key Takeaways for Students of Jyotisha &amp; Panchang</h2>
+      <p>
+        When comparing an Indian Kundali or Panchang with a Western Tropical chart, neither system "misplaces" planets in outer space—they simply measure the same observed ecliptic longitude from two distinct reference zeros (~24.2° apart today). Vedic astronomy anchors natal Rashis, Nakshatras, and Vimshottari Dashas cleanly to the permanent starry backdrop (<em>Nirayana</em>), while seasonal calendars track equinoxes and solstices cleanly for agriculture and festivals. Understanding both transforms confusion into mathematical appreciation.
       </p>
 
       <div class="tool-cta-box">

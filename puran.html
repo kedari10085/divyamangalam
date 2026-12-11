@@ -329,7 +329,8 @@
       user-select: none;
       pointer-events: none;
     }
-    .single-hero-card h1 {
+    .single-hero-card h1,
+    .single-hero-card h2 {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: clamp(2rem, 4.5vw, 3rem);
       color: var(--text-dark);
@@ -672,19 +673,27 @@
     </a>
         <ul class="nav-links" id="navLinks">
       <li><a href="index.html">Home</a></li>
-      <li><a href="jyotishyam.html">Jyotishyam</a></li>
-      <li><a href="palm-reading.html">Palm Reading</a></li>
       <li><a href="panchang-calendar.html">Panchang</a></li>
       <li><a href="muhurat.html">Muhurat</a></li>
       <li><a href="dosha-check.html">Dosha Check</a></li>
-      <li><a href="mahabharata.html">Mahabharata</a></li>
-      <li><a href="puran.html" class="active" aria-current="page">18 Puranas</a></li>
-      <li><a href="gods.html">Deities</a></li>
-      <li><a href="live-archana.html">Archana</a></li>
-      <li><a href="chalisa.html">Chalisa</a></li>
-      <li><a href="shlokas.html">Shlokas</a></li>
-      <li><a href="healing.html">432 Hz</a></li>
-      <li><a href="ai-archana.html">AI Pandit</a></li>
+      <li><a href="palm-reading.html">Palm Guide</a></li>
+      <li><a href="articles.html">Articles</a></li>
+      <li class="nav-dropdown">
+        <a href="mahabharata.html" class="active" aria-current="page">Scriptures ▾</a>
+        <ul class="nav-dropdown-menu">
+          <li><a href="mahabharata.html">🏹 Complete Mahabharata</a></li>
+          <li><a href="puran.html">📜 18 Maha Puranas</a></li>
+          <li><a href="jyotishyam.html">🔭 Vedanga Jyotisha</a></li>
+          <li><a href="gods.html">🪔 Deities Darshan</a></li>
+          <li><a href="live-archana.html">🌺 Live Archana</a></li>
+          <li><a href="chalisa.html">📖 Hanuman Chalisa</a></li>
+          <li><a href="shlokas.html">✨ Sacred Shlokas</a></li>
+          <li><a href="healing.html">🎵 432 Hz Sound Healing</a></li>
+          <li><a href="how-we-verify.html">📐 Editorial Standards</a></li>
+        </ul>
+      </li>
+      <li><a href="ai-archana.html">Shastra Guide</a></li>
+      <li><a href="about.html">About</a></li>
     </ul>
     <button type="button" class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -701,7 +710,7 @@
   <a href="shlokas.html" style="margin:0 8px; color:#2D2738; text-decoration:none; font-weight:600;">✨ Shlokas</a> •
   <a href="chalisa.html" style="margin:0 8px; color:#2D2738; text-decoration:none; font-weight:600;">📖 Chalisa</a> •
   <a href="panchang-calendar.html" style="margin:0 8px; color:#2D2738; text-decoration:none; font-weight:600;">📅 Panchang</a> •
-  <a href="ai-archana.html" style="margin:0 8px; color:#6D28D9; text-decoration:none; font-weight:700;">🕉️ AI Pandit</a>
+  <a href="ai-archana.html" style="margin:0 8px; color:#6D28D9; text-decoration:none; font-weight:700;">🕉️ Shastra Guide</a>
 </div>
 
 
@@ -1099,7 +1108,7 @@
   <div class="single-hero-card" id="singleHeroCard">
     <div class="hero-om-watermark">🕉️</div>
     <div id="singleCatBadge" class="cat-tag" style="display:inline-block; margin-bottom:0.6rem;"></div>
-    <h1 id="singlePuranaTitle"></h1>
+    <h2 id="singlePuranaTitle"></h2>
     <div class="single-hero-sub" id="singlePuranaSub"></div>
     <div class="single-stat-chips" id="singleStatChips"></div>
   </div>
@@ -1313,6 +1322,7 @@
 
       const catClass = 'cat-' + p.category.toLowerCase();
 
+      const cleanExcerpt = excerpt.length > 155 ? excerpt.slice(0, excerpt.lastIndexOf(' ', 155) > 80 ? excerpt.lastIndexOf(' ', 155) : 155).replace(/[.,;:\s]+$/, '') + '…' : excerpt;
       return '<article class="purana-card" role="button" tabindex="0" onclick="viewPurana(\'' + (p.slug || p.id) + '\')">' +
           '<div class="card-top">' +
             '<span class="purana-emoji">' + p.emoji + '</span>' +
@@ -1325,9 +1335,9 @@
             '<span class="meta-pill">🪷 ' + p.primaryDeities[0] + '</span>' +
             '<span class="meta-pill">📚 10 Chapters</span>' +
           '</div>' +
-          '<p class="purana-excerpt">' + excerpt.slice(0, 150) + '...</p>' +
+          '<p class="purana-excerpt">' + cleanExcerpt + '</p>' +
           '<button type="button" class="btn-read-purana" aria-label="Read full ' + p.nameEn + '">' +
-            '<span>Read Complete Chapters &amp; AI</span> <span aria-hidden="true">→</span>' +
+            '<span>Read Complete Chapters &amp; Study Guide</span> <span aria-hidden="true">→</span>' +
           '</button>' +
         '</article>';
     }).join('');

@@ -105,6 +105,7 @@ body.ai-native-body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 14px;
   height: 72px;
 }
 
@@ -135,22 +136,24 @@ body.ai-native-body {
 
 .ai-brand-name {
   font-family: var(--font-serif);
-  font-size: 1.38rem;
+  font-size: 1.24rem;
   font-weight: 700;
   color: #18181B;
   letter-spacing: -0.02em;
   line-height: 1.1;
+  white-space: nowrap;
 }
 
 .ai-brand-pill {
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: #B45309;
   display: flex;
   align-items: center;
   gap: 4px;
+  white-space: nowrap;
 }
 
 .ai-brand-pill .pulse-dot {
@@ -165,7 +168,7 @@ body.ai-native-body {
 .ai-nav-menu {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.4rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -173,12 +176,12 @@ body.ai-native-body {
 
 .ai-nav-link {
   color: #2D2738;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 600;
   text-decoration: none;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
-  padding: 6px 12px;
+  padding: 6px 10px;
   border-radius: 999px;
   border: 1px solid transparent;
   display: inline-flex;
@@ -905,14 +908,15 @@ body.ai-native-body {
   background: #FFFFFF;
   border: 1px solid rgba(212, 160, 23, 0.35);
   border-radius: 20px;
-  padding: 14px 26px;
+  padding: 14px 20px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  overflow-x: auto;
+  gap: 12px;
+  overflow-x: visible;
   box-shadow: 0 10px 32px rgba(44, 26, 14, 0.06);
-  margin: 3.5rem 0 2rem;
+  margin: 2.5rem 0 2rem;
 }
 
 .pm-live-badge {
@@ -948,21 +952,21 @@ body.ai-native-body {
 .pm-items-wrap {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: nowrap;
-  font-size: 0.88rem;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
   color: #18181B;
 }
 
 .pm-chip {
   background: #FAF8F5;
   border: 1px solid rgba(212, 160, 23, 0.25);
-  padding: 6px 14px;
+  padding: 5px 11px;
   border-radius: 10px;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   font-weight: 500;
 }
 
@@ -1997,8 +2001,23 @@ body.ai-native-body {
     padding: 18px;
   }
   .ai-pill-badge {
-    font-size: 0.76rem;
-    padding: 6px 14px;
+    font-size: 0.74rem;
+    padding: 6px 12px;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+  }
+  .ai-nav-actions > a {
+    display: none !important;
+  }
+  .ai-brand-name {
+    font-size: 1.12rem;
+  }
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
   }
   .ai-trust-ribbon {
     flex-direction: column;
@@ -2009,5 +2028,8 @@ body.ai-native-body {
   .panchang-mini-bar {
     flex-direction: column;
     align-items: flex-start;
+  }
+  .pm-chip {
+    white-space: normal;
   }
 }
