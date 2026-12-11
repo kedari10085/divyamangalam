@@ -1,15 +1,15 @@
 {
   "deity_key": "durga",
   "deity_name": "Maa Durga & Mahalakshmi",
-  "date_str": "2026-12-04",
-  "song_index": 1,
-  "song_id": "mahalakshmi_ashtakam",
-  "song_title": "SRI MAHALAKSHMI ASHTAKAM",
-  "stotram_native": "॥ श्री महालक्ष्म्यष्टकम् ॥",
-  "music_file": "durga_mahalakshmi_ashtakam.mp3",
+  "date_str": "2026-12-11",
+  "song_index": 2,
+  "song_id": "ya_devi_sarvabhuteshu",
+  "song_title": "DEVI SUKTAM (YA DEVI)",
+  "stotram_native": "॥ या देवी सर्वभूतेषु ॥",
+  "music_file": "durga_ya_devi.mp3",
   "motion_clips": [
     "durga_motion_1.mp4"
   ],
   "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_durga_motion_shorts.mp4",
-  "size_mb": 19.63
+  "size_mb": 19.56
 }
