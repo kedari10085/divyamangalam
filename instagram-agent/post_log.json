@@ -1,49 +1,65 @@
-{
-  "date": "2026-12-12",
-  "type": "deity",
-  "isCustom": false,
-  "imageUrl": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/hanuman_ji.jpg",
-  "videoUrl": "",
-  "caption": "🕉️ Divya Mangalam — Daily Vedic Blessings (Live from divyamangalam.com)\n✦ ─────────────── ✦\n📅 2026-12-12 • Shanivara (Saturday)\n\n🙏 DEITY OF THE DAY:\nLord Shani Deva & Bhairava\nTheme: Karma, discipline, humility, patience & perseverance\n🌟 Today's Speciality: Shanivara (Venkateswara Seva & Karma Balance)\n\n✨ SACRED MANTRA:\nॐ शं शनैश्चराय नमः\n“Salutations to the slow-moving teacher of patience and righteousness.”\n\n✦ ─────────────── ✦\n📜 TODAY'S PANCHANG (DivyaMangalam Lahiri Ephemeris):\n• 🌙 Tithi: Tritiya (Shukla Paksha)\n• ⭐ Nakshatra: Uttara Ashadha (Pada 1)\n• 🔮 Yoga: Vriddhi\n• ⚠️ Rahu Kaal: 9:14 AM – 10:38 AM (avoid new beginnings)\n• ☀️ Abhijit Muhurta: 11:40 AM – 12:26 PM (Optimal window for auspicious beginnings)\n💰 Best Time to Invest: Amrit (10:38 AM – 12:03 PM) | Abhijit: 11:40 AM – 12:26 PM (Favorable (Property/Land: Highly Auspicious))\n\n💬 SPIRITUAL REFLECTION:\n“May today's Uttara Ashadha (Pada 1) nakshatra and Lord Shani Deva & Bhairava's divine blessings illuminate your path with clarity and inner peace.”\n\n✦ ─────────────── ✦\n🌿 Explore free Vedic tools, AI Palm Reading, Dosha analysis & complete scriptures:\n🔗 https://divyamangalam.com\nInstagram: @divyamangalam.info\n\n#DivyaMangalam #VedicAstrology #DailyPanchang #SanatanaDharma #HinduCalendar #Nakshatra #Tithi #RahuKaal #SpiritualWisdom #Jyotish #Bhakti #IndianTradition",
-  "panchang": {
+[
+  {
     "date": "2026-12-12",
-    "dayName": "Shanivara (Saturday)",
-    "tithi": "Tritiya (Shukla Paksha)",
-    "nakshatra": "Uttara Ashadha (Pada 1)",
-    "yoga": "Vriddhi",
-    "moonRashi": "Dhanu (Sagittarius)",
-    "moonRashiIdx": 8,
-    "rahuKaal": "9:14 AM – 10:38 AM",
-    "yamagandam": "1:28 PM – 2:53 PM",
-    "gulikaKalam": "6:24 AM – 7:49 AM",
-    "abhijit": "11:40 AM – 12:26 PM",
-    "brahmaMuhurta": "4:48 AM – 5:36 AM",
-    "source": "divyamangalam.com_local",
-    "city": "nellore",
-    "vijayaMuhurta": "1:56 PM – 2:41 PM",
-    "godhuliMuhurta": "5:18 PM – 6:06 PM",
-    "amritKaal": "10:38 AM – 12:03 PM (Amrit Choghadiya)",
-    "sunrise": "6:24 AM",
-    "sunset": "5:42 PM",
-    "speciality": {
-      "title": "Shanivara (Venkateswara Seva & Karma Balance)",
-      "detail": "Star Nature: Fixed & Permanent Stars",
-      "list": [
-        "Shanivara (Venkateswara Seva & Karma Balance)"
-      ]
+    "type": "deity",
+    "isCustom": false,
+    "imageUrl": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/hanuman_ji.jpg",
+    "videoUrl": "",
+    "caption": "🕉️ Divya Mangalam — Daily Vedic Blessings (Live from divyamangalam.com)\n✦ ─────────────── ✦\n📅 2026-12-12 • Shanivara (Saturday)\n\n🙏 DEITY OF THE DAY:\nLord Shani Deva & Bhairava\nTheme: Karma, discipline, humility, patience & perseverance\n🌟 Today's Speciality: Shanivara (Venkateswara Seva & Karma Balance)\n\n✨ SACRED MANTRA:\nॐ शं शनैश्चराय नमः\n“Salutations to the slow-moving teacher of patience and righteousness.”\n\n✦ ─────────────── ✦\n📜 TODAY'S PANCHANG (DivyaMangalam Lahiri Ephemeris):\n• 🌙 Tithi: Tritiya (Shukla Paksha)\n• ⭐ Nakshatra: Uttara Ashadha (Pada 1)\n• 🔮 Yoga: Vriddhi\n• ⚠️ Rahu Kaal: 9:14 AM – 10:38 AM (avoid new beginnings)\n• ☀️ Abhijit Muhurta: 11:40 AM – 12:26 PM (Optimal window for auspicious beginnings)\n💰 Best Time to Invest: Amrit (10:38 AM – 12:03 PM) | Abhijit: 11:40 AM – 12:26 PM (Favorable (Property/Land: Highly Auspicious))\n\n💬 SPIRITUAL REFLECTION:\n“May today's Uttara Ashadha (Pada 1) nakshatra and Lord Shani Deva & Bhairava's divine blessings illuminate your path with clarity and inner peace.”\n\n✦ ─────────────── ✦\n🌿 Explore free Vedic tools, AI Palm Reading, Dosha analysis & complete scriptures:\n🔗 https://divyamangalam.com\nInstagram: @divyamangalam.info\n\n#DivyaMangalam #VedicAstrology #DailyPanchang #SanatanaDharma #HinduCalendar #Nakshatra #Tithi #RahuKaal #SpiritualWisdom #Jyotish #Bhakti #IndianTradition",
+    "panchang": {
+      "date": "2026-12-12",
+      "dayName": "Shanivara (Saturday)",
+      "tithi": "Tritiya (Shukla Paksha)",
+      "nakshatra": "Uttara Ashadha (Pada 1)",
+      "yoga": "Vriddhi",
+      "moonRashi": "Dhanu (Sagittarius)",
+      "moonRashiIdx": 8,
+      "rahuKaal": "9:14 AM – 10:38 AM",
+      "yamagandam": "1:28 PM – 2:53 PM",
+      "gulikaKalam": "6:24 AM – 7:49 AM",
+      "abhijit": "11:40 AM – 12:26 PM",
+      "brahmaMuhurta": "4:48 AM – 5:36 AM",
+      "source": "divyamangalam.com_local",
+      "city": "nellore",
+      "vijayaMuhurta": "1:56 PM – 2:41 PM",
+      "godhuliMuhurta": "5:18 PM – 6:06 PM",
+      "amritKaal": "10:38 AM – 12:03 PM (Amrit Choghadiya)",
+      "sunrise": "6:24 AM",
+      "sunset": "5:42 PM",
+      "speciality": {
+        "title": "Shanivara (Venkateswara Seva & Karma Balance)",
+        "detail": "Star Nature: Fixed & Permanent Stars",
+        "list": [
+          "Shanivara (Venkateswara Seva & Karma Balance)"
+        ]
+      },
+      "investment": {
+        "verdict": "Favorable (Property/Land: Highly Auspicious)",
+        "best_window": "Amrit (10:38 AM – 12:03 PM) | Abhijit: 11:40 AM – 12:26 PM",
+        "best_choghadiya": "Amrit (10:38 AM – 12:03 PM)",
+        "vijaya_muhurta": "1:56 PM – 2:41 PM",
+        "gold_rating": "Auspicious (70/100)",
+        "property_rating": "Highly Auspicious (98/100)",
+        "business_rating": "Highly Auspicious (85/100)",
+        "card_line_1": "Gold: Auspicious | Property: Highly Auspicious | Deals: Highly Auspicious",
+        "card_line_2": "Best Invest Window: Amrit (10:38 AM – 12:03 PM)",
+        "audio_advice": "For financial decisions and investments today: Gold purchase is rated Auspicious, Property is Highly Auspicious, and Business deals are Highly Auspicious. The cleanest daytime investment windows are Amrit Choghadiya from 10:38 AM – 12:03 PM, and Abhijit Muhurta from 11:40 AM – 12:26 PM. Strictly avoid major financial commitments during Rahu Kaal from 9:14 AM – 10:38 AM."
+      }
     },
-    "investment": {
-      "verdict": "Favorable (Property/Land: Highly Auspicious)",
-      "best_window": "Amrit (10:38 AM – 12:03 PM) | Abhijit: 11:40 AM – 12:26 PM",
-      "best_choghadiya": "Amrit (10:38 AM – 12:03 PM)",
-      "vijaya_muhurta": "1:56 PM – 2:41 PM",
-      "gold_rating": "Auspicious (70/100)",
-      "property_rating": "Highly Auspicious (98/100)",
-      "business_rating": "Highly Auspicious (85/100)",
-      "card_line_1": "Gold: Auspicious | Property: Highly Auspicious | Deals: Highly Auspicious",
-      "card_line_2": "Best Invest Window: Amrit (10:38 AM – 12:03 PM)",
-      "audio_advice": "For financial decisions and investments today: Gold purchase is rated Auspicious, Property is Highly Auspicious, and Business deals are Highly Auspicious. The cleanest daytime investment windows are Amrit Choghadiya from 10:38 AM – 12:03 PM, and Abhijit Muhurta from 11:40 AM – 12:26 PM. Strictly avoid major financial commitments during Rahu Kaal from 9:14 AM – 10:38 AM."
-    }
+    "timestamp": "2026-12-12T03:00:49.166Z"
   },
-  "timestamp": "2026-12-12T03:00:49.166Z"
-}
+  {
+    "id": "18086178989346586",
+    "type": "universal_reel",
+    "timestamp": "2026-12-12T06:04:49.025Z",
+    "permalink": "https://www.instagram.com/reel/Dg1ngPSh1tl/",
+    "video_url": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_ayyappa_motion_shorts.mp4"
+  },
+  {
+    "id": "17954228232350944",
+    "type": "universal_reel",
+    "timestamp": "2026-12-12T06:05:44.107Z",
+    "permalink": "https://www.instagram.com/reel/Dg1nnSRCpci/",
+    "video_url": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/subh_muhurat_ayyappa_2026-12-12.mp4"
+  }
+]
