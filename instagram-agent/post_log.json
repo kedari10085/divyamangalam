@@ -1,49 +1,65 @@
-{
-  "date": "2026-12-13",
-  "type": "deity",
-  "isCustom": false,
-  "imageUrl": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/surya_bhagavan.jpg",
-  "videoUrl": "",
-  "caption": "🕉️ Divya Mangalam — Daily Vedic Blessings (Live from divyamangalam.com)\n✦ ─────────────── ✦\n📅 2026-12-13 • Ravivara (Sunday)\n\n🙏 DEITY OF THE DAY:\nLord Surya Narayana (Sun God)\nTheme: Radiant health, vitality, purpose & illumination\n🌟 Today's Speciality: Vinayaka Chaturthi — Lord Ganesha Blessings\n\n✨ SACRED MANTRA:\nॐ घृणिः सूर्याय नमः\n“Salutations to the supreme light that energizes the cosmos.”\n\n✦ ─────────────── ✦\n📜 TODAY'S PANCHANG (DivyaMangalam Lahiri Ephemeris):\n• 🌙 Tithi: Chaturthi (Shukla Paksha)\n• ⭐ Nakshatra: Shravana (Pada 1)\n• 🔮 Yoga: Dhruva\n• ⚠️ Rahu Kaal: 4:17 PM – 5:42 PM (avoid new beginnings)\n• ☀️ Abhijit Muhurta: 11:41 AM – 12:26 PM (Optimal window for auspicious beginnings)\n💰 Best Time to Invest: Labh (9:14 AM – 10:39 AM), Amrit (10:39 AM – 12:04 PM) | Abhijit: 11:41 AM – 12:26 PM (Routine Only (Movable & Dynamic Stars))\n\n💬 SPIRITUAL REFLECTION:\n“May today's Shravana (Pada 1) nakshatra and Lord Surya Narayana (Sun God)'s divine blessings illuminate your path with clarity and inner peace.”\n\n✦ ─────────────── ✦\n🌿 Explore free Vedic tools, AI Palm Reading, Dosha analysis & complete scriptures:\n🔗 https://divyamangalam.com\nInstagram: @divyamangalam.info\n\n#DivyaMangalam #VedicAstrology #DailyPanchang #SanatanaDharma #HinduCalendar #Nakshatra #Tithi #RahuKaal #SpiritualWisdom #Jyotish #Bhakti #IndianTradition",
-  "panchang": {
+[
+  {
     "date": "2026-12-13",
-    "dayName": "Ravivara (Sunday)",
-    "tithi": "Chaturthi (Shukla Paksha)",
-    "nakshatra": "Shravana (Pada 1)",
-    "yoga": "Dhruva",
-    "moonRashi": "Makara (Capricorn)",
-    "moonRashiIdx": 9,
-    "rahuKaal": "4:17 PM – 5:42 PM",
-    "yamagandam": "12:04 PM – 1:28 PM",
-    "gulikaKalam": "2:53 PM – 4:17 PM",
-    "abhijit": "11:41 AM – 12:26 PM",
-    "brahmaMuhurta": "4:49 AM – 5:37 AM",
-    "source": "divyamangalam.com_local",
-    "city": "nellore",
-    "vijayaMuhurta": "1:56 PM – 2:41 PM",
-    "godhuliMuhurta": "5:18 PM – 6:06 PM",
-    "amritKaal": "10:39 AM – 12:04 PM (Amrit Choghadiya)",
-    "sunrise": "6:25 AM",
-    "sunset": "5:42 PM",
-    "speciality": {
-      "title": "Vinayaka Chaturthi — Lord Ganesha Blessings",
-      "detail": "Star Nature: Movable & Dynamic Stars",
-      "list": [
-        "Vinayaka Chaturthi — Lord Ganesha Blessings"
-      ]
+    "type": "deity",
+    "isCustom": false,
+    "imageUrl": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/surya_bhagavan.jpg",
+    "videoUrl": "",
+    "caption": "🕉️ Divya Mangalam — Daily Vedic Blessings (Live from divyamangalam.com)\n✦ ─────────────── ✦\n📅 2026-12-13 • Ravivara (Sunday)\n\n🙏 DEITY OF THE DAY:\nLord Surya Narayana (Sun God)\nTheme: Radiant health, vitality, purpose & illumination\n🌟 Today's Speciality: Vinayaka Chaturthi — Lord Ganesha Blessings\n\n✨ SACRED MANTRA:\nॐ घृणिः सूर्याय नमः\n“Salutations to the supreme light that energizes the cosmos.”\n\n✦ ─────────────── ✦\n📜 TODAY'S PANCHANG (DivyaMangalam Lahiri Ephemeris):\n• 🌙 Tithi: Chaturthi (Shukla Paksha)\n• ⭐ Nakshatra: Shravana (Pada 1)\n• 🔮 Yoga: Dhruva\n• ⚠️ Rahu Kaal: 4:17 PM – 5:42 PM (avoid new beginnings)\n• ☀️ Abhijit Muhurta: 11:41 AM – 12:26 PM (Optimal window for auspicious beginnings)\n💰 Best Time to Invest: Labh (9:14 AM – 10:39 AM), Amrit (10:39 AM – 12:04 PM) | Abhijit: 11:41 AM – 12:26 PM (Routine Only (Movable & Dynamic Stars))\n\n💬 SPIRITUAL REFLECTION:\n“May today's Shravana (Pada 1) nakshatra and Lord Surya Narayana (Sun God)'s divine blessings illuminate your path with clarity and inner peace.”\n\n✦ ─────────────── ✦\n🌿 Explore free Vedic tools, AI Palm Reading, Dosha analysis & complete scriptures:\n🔗 https://divyamangalam.com\nInstagram: @divyamangalam.info\n\n#DivyaMangalam #VedicAstrology #DailyPanchang #SanatanaDharma #HinduCalendar #Nakshatra #Tithi #RahuKaal #SpiritualWisdom #Jyotish #Bhakti #IndianTradition",
+    "panchang": {
+      "date": "2026-12-13",
+      "dayName": "Ravivara (Sunday)",
+      "tithi": "Chaturthi (Shukla Paksha)",
+      "nakshatra": "Shravana (Pada 1)",
+      "yoga": "Dhruva",
+      "moonRashi": "Makara (Capricorn)",
+      "moonRashiIdx": 9,
+      "rahuKaal": "4:17 PM – 5:42 PM",
+      "yamagandam": "12:04 PM – 1:28 PM",
+      "gulikaKalam": "2:53 PM – 4:17 PM",
+      "abhijit": "11:41 AM – 12:26 PM",
+      "brahmaMuhurta": "4:49 AM – 5:37 AM",
+      "source": "divyamangalam.com_local",
+      "city": "nellore",
+      "vijayaMuhurta": "1:56 PM – 2:41 PM",
+      "godhuliMuhurta": "5:18 PM – 6:06 PM",
+      "amritKaal": "10:39 AM – 12:04 PM (Amrit Choghadiya)",
+      "sunrise": "6:25 AM",
+      "sunset": "5:42 PM",
+      "speciality": {
+        "title": "Vinayaka Chaturthi — Lord Ganesha Blessings",
+        "detail": "Star Nature: Movable & Dynamic Stars",
+        "list": [
+          "Vinayaka Chaturthi — Lord Ganesha Blessings"
+        ]
+      },
+      "investment": {
+        "verdict": "Routine Only (Movable & Dynamic Stars)",
+        "best_window": "Labh (9:14 AM – 10:39 AM), Amrit (10:39 AM – 12:04 PM) | Abhijit: 11:41 AM – 12:26 PM",
+        "best_choghadiya": "Labh (9:14 AM – 10:39 AM), Amrit (10:39 AM – 12:04 PM)",
+        "vijaya_muhurta": "1:56 PM – 2:41 PM",
+        "gold_rating": "Average (55/100)",
+        "property_rating": "Avoid (10/100)",
+        "business_rating": "Average (50/100)",
+        "card_line_1": "Gold: Average | Property: Avoid | Deals: Average",
+        "card_line_2": "Best Invest Window: Labh (9:14 AM – 10:39 AM)",
+        "audio_advice": "For financial decisions and investments today: Gold purchase is rated Average, Property is Avoid, and Business deals are Average. The cleanest daytime investment windows are Labh Choghadiya from 9:14 AM – 10:39 AM, and Abhijit Muhurta from 11:41 AM – 12:26 PM. Strictly avoid major financial commitments during Rahu Kaal from 4:17 PM – 5:42 PM."
+      }
     },
-    "investment": {
-      "verdict": "Routine Only (Movable & Dynamic Stars)",
-      "best_window": "Labh (9:14 AM – 10:39 AM), Amrit (10:39 AM – 12:04 PM) | Abhijit: 11:41 AM – 12:26 PM",
-      "best_choghadiya": "Labh (9:14 AM – 10:39 AM), Amrit (10:39 AM – 12:04 PM)",
-      "vijaya_muhurta": "1:56 PM – 2:41 PM",
-      "gold_rating": "Average (55/100)",
-      "property_rating": "Avoid (10/100)",
-      "business_rating": "Average (50/100)",
-      "card_line_1": "Gold: Average | Property: Avoid | Deals: Average",
-      "card_line_2": "Best Invest Window: Labh (9:14 AM – 10:39 AM)",
-      "audio_advice": "For financial decisions and investments today: Gold purchase is rated Average, Property is Avoid, and Business deals are Average. The cleanest daytime investment windows are Labh Choghadiya from 9:14 AM – 10:39 AM, and Abhijit Muhurta from 11:41 AM – 12:26 PM. Strictly avoid major financial commitments during Rahu Kaal from 4:17 PM – 5:42 PM."
-    }
+    "timestamp": "2026-12-13T01:47:06.234Z"
   },
-  "timestamp": "2026-12-13T01:47:06.234Z"
-}
+  {
+    "id": "17919090666475051",
+    "type": "universal_reel",
+    "timestamp": "2026-12-13T04:51:16.191Z",
+    "permalink": "https://www.instagram.com/reel/Dg4D3tkyq0b/",
+    "video_url": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_surya_motion_shorts.mp4"
+  },
+  {
+    "id": "18122008000811661",
+    "type": "universal_reel",
+    "timestamp": "2026-12-13T04:52:06.959Z",
+    "permalink": "https://www.instagram.com/reel/Dg4D_OKBNB3/",
+    "video_url": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/subh_muhurat_surya_2026-12-13.mp4"
+  }
+]

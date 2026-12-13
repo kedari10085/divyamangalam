@@ -1,0 +1,173 @@
+{
+  "date_str": "2026-12-13",
+  "date_display": "13 Dec 2026",
+  "day_name": "Sunday",
+  "day_en": "Sunday",
+  "vara": "Ravivara",
+  "day_vedic": "Ravivara",
+  "deity": {
+    "key": "surya",
+    "name": "Bhagavan Surya Narayana",
+    "deity_name": "Bhagavan Surya Narayana",
+    "art_file": "surya_bhagavan.jpg",
+    "mantra": "॥ ॐ घृणिः सूर्याय नमः ॥",
+    "mantra_translit": "Om Ghrinih Suryaya Namah",
+    "remedy": "Offer copper-vessel Arghya to rising Sun for vitality."
+  },
+  "tithi": "Chaturthi (Shukla Paksha)",
+  "nakshatra": "Shravana (Pada 1)",
+  "yoga": "Dhruva",
+  "disha_shool": "Avoid Rahu Kaal before travel",
+  "sunrise_h": 6.416666666666667,
+  "sunset_h": 17.7,
+  "clock_segments": [
+    {
+      "id": "brahma",
+      "name": "Brahma Muhurta (ब्रह्म मुहूर्त)",
+      "short_name": "Brahma",
+      "type": "shubh",
+      "start_h": 4.816666666666666,
+      "end_h": 5.616666666666667,
+      "time_range": "4:49 AM – 5:37 AM",
+      "color": "#8B5CF6",
+      "stroke_color": "#C4B5FD",
+      "deity": "Lord Brahma & Supreme Consciousness"
+    },
+    {
+      "id": "rahu",
+      "name": "Rahu Kaal (राहुकाल)",
+      "short_name": "Rahu Kaal",
+      "type": "ashubh",
+      "start_h": 16.289583333333333,
+      "end_h": 17.7,
+      "time_range": "4:17 PM – 5:42 PM",
+      "color": "#EF4444",
+      "stroke_color": "#FCA5A5",
+      "deity": "Shadow Planet Rahu • Goddess Durga / Lord Bhairava"
+    },
+    {
+      "id": "yama",
+      "name": "Yamagandam (यमगण्डम्)",
+      "short_name": "Yamaganda",
+      "type": "ashubh",
+      "start_h": 12.058333333333334,
+      "end_h": 13.46875,
+      "time_range": "12:04 PM – 1:28 PM",
+      "color": "#F97316",
+      "stroke_color": "#FDBA74",
+      "deity": "Yama (God of Justice & Mortality) / Ketu"
+    },
+    {
+      "id": "gulika",
+      "name": "Gulika Kalam (गुलिक काल)",
+      "short_name": "Gulika",
+      "type": "neutral",
+      "start_h": 14.879166666666666,
+      "end_h": 16.289583333333333,
+      "time_range": "2:53 PM – 4:17 PM",
+      "color": "#EAB308",
+      "stroke_color": "#FDE047",
+      "deity": "Gulika (Son of Saturn / Shani)"
+    },
+    {
+      "id": "abhijit",
+      "name": "Abhijit Muhurta (अभिजित् मुहूर्त)",
+      "short_name": "Abhijit",
+      "type": "shubh",
+      "start_h": 11.682222222222222,
+      "end_h": 12.434444444444445,
+      "time_range": "11:41 AM – 12:26 PM",
+      "color": "#10B981",
+      "stroke_color": "#6EE7B7",
+      "deity": "Lord Maha Vishnu • Midday Sun (Martanda)"
+    },
+    {
+      "id": "vijaya",
+      "name": "Vijaya Muhurta (विजय मुहूर्त)",
+      "short_name": "Vijaya",
+      "type": "shubh",
+      "start_h": 13.938888888888888,
+      "end_h": 14.691111111111109,
+      "time_range": "1:56 PM – 2:41 PM",
+      "color": "#06B6D4",
+      "stroke_color": "#67E8F9",
+      "deity": "Lord Rama & Lord Shiva"
+    },
+    {
+      "id": "godhuli",
+      "name": "Godhuli Muhurta (गोधूलि मुहूर्त)",
+      "short_name": "Godhuli",
+      "type": "shubh",
+      "start_h": 17.3,
+      "end_h": 18.099999999999998,
+      "time_range": "5:18 PM – 6:06 PM",
+      "color": "#F43F5E",
+      "stroke_color": "#FECDD3",
+      "deity": "Goddess Maha Lakshmi & Sri Krishna"
+    },
+    {
+      "id": "nishita",
+      "name": "Nishita Muhurta (निशीथ काल)",
+      "short_name": "Nishita",
+      "type": "shubh",
+      "start_h": 23.634444444444444,
+      "end_h": 0.482222222222223,
+      "time_range": "11:38 PM – 12:29 AM",
+      "color": "#6366F1",
+      "stroke_color": "#A5B4FC",
+      "deity": "Lord Shiva (Mahakala) & Goddess Kali"
+    }
+  ],
+  "clock_origin": "local_repo",
+  "city": "nellore",
+  "brahma_muhurta": "4:49 AM – 5:37 AM",
+  "abhijit": "11:41 AM – 12:26 PM",
+  "amrit_kaal": "10:39 AM – 12:04 PM (Amrit Choghadiya)",
+  "vijaya_muhurta": "1:56 PM – 2:41 PM",
+  "godhuli_muhurta": "5:18 PM – 6:06 PM",
+  "rahu_kaal": "4:17 PM – 5:42 PM",
+  "yamagandam": "12:04 PM – 1:28 PM",
+  "gulika": "2:53 PM – 4:17 PM",
+  "sunrise": "6:25 AM",
+  "sunset": "5:42 PM",
+  "moon_rashi": "Makara (Capricorn)",
+  "moon_rashi_idx": 9,
+  "karana": "Shakuni",
+  "choghadiya_good": [
+    {
+      "label": "Labh",
+      "range": "9:14 AM – 10:39 AM"
+    },
+    {
+      "label": "Amrit",
+      "range": "10:39 AM – 12:04 PM"
+    },
+    {
+      "label": "Shubh",
+      "range": "1:28 PM – 2:53 PM"
+    }
+  ],
+  "festivals": [],
+  "speciality": {
+    "title": "Vinayaka Chaturthi — Lord Ganesha Blessings",
+    "detail": "Star Nature: Movable & Dynamic Stars",
+    "list": [
+      "Vinayaka Chaturthi — Lord Ganesha Blessings"
+    ]
+  },
+  "investment": {
+    "verdict": "Routine Only (Movable & Dynamic Stars)",
+    "best_window": "Labh (9:14 AM – 10:39 AM), Amrit (10:39 AM – 12:04 PM) | Abhijit: 11:41 AM – 12:26 PM",
+    "best_choghadiya": "Labh (9:14 AM – 10:39 AM), Amrit (10:39 AM – 12:04 PM)",
+    "vijaya_muhurta": "1:56 PM – 2:41 PM",
+    "gold_rating": "Average (55/100)",
+    "property_rating": "Avoid (10/100)",
+    "business_rating": "Average (50/100)",
+    "card_line_1": "Gold: Average | Property: Avoid | Deals: Average",
+    "card_line_2": "Best Invest Window: Labh (9:14 AM – 10:39 AM)",
+    "audio_advice": "For financial decisions and investments today: Gold purchase is rated Average, Property is Avoid, and Business deals are Average. The cleanest daytime investment windows are Labh Choghadiya from 9:14 AM – 10:39 AM, and Abhijit Muhurta from 11:41 AM – 12:26 PM. Strictly avoid major financial commitments during Rahu Kaal from 4:17 PM – 5:42 PM."
+  },
+  "panchang_source": "divyamangalam.com_local",
+  "deity_name": "Bhagavan Surya Narayana",
+  "mantra": "॥ ॐ घृणिः सूर्याय नमः ॥"
+}
