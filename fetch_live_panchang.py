@@ -287,15 +287,20 @@ def enrich_panchang(pdata: dict) -> dict:
         target_date = datetime.date.fromisoformat(date_str)
         live = get_live_muhurat_data(target_date)
 
-        # Overwrite timing fields with live/computed values
+        # Overwrite timing & full action matrix fields with live/computed values
         for key in [
             "city", "brahma_muhurta", "abhijit", "amrit_kaal", "vijaya_muhurta", "godhuli_muhurta",
             "rahu_kaal", "yamagandam", "gulika", "sunrise", "sunset",
             "moon_rashi", "moon_rashi_idx", "karana", "choghadiya_good",
-            "festivals", "speciality", "investment",
+            "festivals", "speciality", "investment", "actions", "overall_score",
         ]:
             if key in live and live[key] is not None:
                 pdata[key] = live[key]
+
+        # Extract Disha Shool cleanly from travel action if available
+        travel_act = next((a for a in (pdata.get("actions") or []) if isinstance(a, dict) and a.get("id") == "travel"), None)
+        if travel_act and travel_act.get("note"):
+            pdata["disha_shool"] = travel_act["note"]
 
         if live.get("tithi_live"):
             pdata["tithi"] = live["tithi_live"]

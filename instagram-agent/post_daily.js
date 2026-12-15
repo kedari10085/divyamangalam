@@ -62,6 +62,9 @@ function getPostType() {
   if (process.argv.includes('--clock-reel')) return 'clock_reel';
   if (process.argv.includes('--clock')) return 'clock';
   if (process.argv.includes('--rashi')) return 'rashi';
+  if (process.argv.includes('--panchang')) return 'panchang';
+  if (process.argv.includes('--reel')) return 'reel';
+  if (process.argv.includes('--rashi')) return 'rashi';
   if (process.argv.includes('--muhurat')) return 'muhurat';
   if (process.argv.includes('--palm')) return 'palm';
   if (process.argv.includes('--puran')) return 'puran';
@@ -71,18 +74,18 @@ function getPostType() {
 
   if (requestedType === 'auto') {
     const istHour = getISTDate().getHours();
-    if (istHour >= 5 && istHour < 11) return 'deity';     // 07:00 AM Morning Darshan slot
-    if (istHour >= 11 && istHour < 15) return 'rashi';    // 12:00 PM Midday Rashi slot
-    if (istHour >= 15 && istHour < 18) return 'muhurat';  // 03:30 PM Afternoon Muhurat slot
-    if (istHour >= 18 && istHour < 21) return 'reel';     // 07:30 PM Evening Devotional Reel slot
-    return 'spotlight';                                   // 09:30 PM Bedtime Spotlight slot
+    if (istHour >= 5 && istHour < 9) return 'panchang';    // 07:15 AM Daily Clock & Almanac Reel
+    if (istHour >= 9 && istHour < 12) return 'deity';      // 10:00 AM Morning Deity Song Reel
+    if (istHour >= 12 && istHour < 16) return 'rashi';     // 01:00 PM Rashi & Clock Forecast
+    if (istHour >= 16 && istHour < 20) return 'reel';      // 06:30 PM Evening Distinct Deity Song Reel
+    return 'spotlight';                                    // 09:15 PM Night Spotlight & Actions
   }
 
-  // Safety safeguard: if Slot 4 triggered with 'deity' between 18:00 and 21:00 IST, route to 'reel'
+  // Safety safeguard: if Slot 4 triggered with 'deity' between 16:30 and 20:30 IST, route to evening 'reel'
   if (requestedType === 'deity' && !process.argv.includes('--force-deity')) {
     const istHour = getISTDate().getHours();
-    if (istHour >= 18 && istHour < 21) {
-      console.log(`[ROUTING] Evening Slot 4 (18:00–21:00 IST) detected. Upgrading 'deity' to sacred evening 'reel'...`);
+    if (istHour >= 17 && istHour < 21) {
+      console.log(`[ROUTING] Evening Slot 4 (17:00–21:00 IST) detected. Upgrading 'deity' to distinct evening song 'reel'...`);
       return 'reel';
     }
   }
@@ -108,6 +111,7 @@ function formatDateISO(d) {
 const WEEKDAY_DEITIES = [
   {
     day: 'Sunday',
+    deityKey: 'surya',
     vara: 'Ravivara',
     planet: 'Lord Surya (Sun)',
     luckyColors: 'Saffron, Gold, Radiant Orange',
@@ -118,13 +122,14 @@ const WEEKDAY_DEITIES = [
     theme: 'Radiant health, vitality, purpose & illumination',
     mantra: 'ॐ घृणिः सूर्याय नमः',
     mantraMeaning: 'Salutations to the supreme light that energizes the cosmos.',
-    soundChant: 'Surya Gayatri / Gayatri Mantra',
+    soundChant: 'Aditya Hrudayam / Surya Gayatri',
     cdnImage: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/surya_bhagavan.jpg',
-    cdnVideo: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/surya_darshan.mp4',
+    cdnVideo: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_surya_motion_shorts.mp4',
     prompt: 'Lord Surya Narayana riding magnificent golden chariot with seven horses across celestial sunrise sky, golden halo radiance, divine lotus flowers, cosmic rays of warmth, spiritual masterpiece, hyperrealistic 8k, devotional temple art, octane render'
   },
   {
     day: 'Monday',
+    deityKey: 'shiva',
     vara: 'Somavara',
     planet: 'Lord Chandra (Moon) / Shiva',
     luckyColors: 'Pearl White, Silver, Cream',
@@ -135,13 +140,14 @@ const WEEKDAY_DEITIES = [
     theme: 'Mental peace, emotional mastery & spiritual liberation',
     mantra: 'ॐ नमः शिवाय',
     mantraMeaning: 'Salutations to the auspicious one, the source of supreme consciousness.',
-    soundChant: 'Om Namah Shivaya',
+    soundChant: 'Shiva Tandava / Bilvashtakam / Panchakshari',
     cdnImage: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/shiva_kailash.jpg',
-    cdnVideo: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/shiva_darshan.mp4',
+    cdnVideo: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_shiva_motion_shorts.mp4',
     prompt: 'Lord Shiva in deep serene meditation on sacred Mount Kailash, crescent moon in matted locks, sacred Ganges flowing, gentle snowfall, third eye, divine blue throat, ethereal moonlight, masterpiece 8k spiritual art'
   },
   {
     day: 'Tuesday',
+    deityKey: 'hanuman',
     vara: 'Mangalavara',
     planet: 'Lord Mangala (Mars) / Hanuman',
     luckyColors: 'Bright Vermilion Red, Crimson, Coral',
@@ -152,13 +158,14 @@ const WEEKDAY_DEITIES = [
     theme: 'Courage, protection, vitality & overcoming obstacles',
     mantra: 'ॐ हं हनुमते नमः',
     mantraMeaning: 'Salutations to the mighty Hanuman, remover of fear and distress.',
-    soundChant: 'Jai Shree Ram & Jai Bajrangbali',
+    soundChant: 'Sankatmochan / Hanuman Chalisa / Maruti Stotram',
     cdnImage: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/hanuman_ji.jpg',
-    cdnVideo: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/hanuman_darshan.mp4',
+    cdnVideo: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_hanuman_motion_shorts.mp4',
     prompt: 'Lord Hanuman standing in devotion with golden mace gada, glowing chest revealing Rama and Sita in his heart, divine saffron glow, Himalayan peak background, majestic cinematic 8k devotional art'
   },
   {
     day: 'Wednesday',
+    deityKey: 'ganesha',
     vara: 'Budhavara',
     planet: 'Lord Budha (Mercury) / Ganesha',
     luckyColors: 'Emerald Green, Mint, Jade',
@@ -169,60 +176,63 @@ const WEEKDAY_DEITIES = [
     theme: 'Wisdom, sharp intellect, communication & fresh starts',
     mantra: 'ॐ गं गणपतये नमः',
     mantraMeaning: 'Salutations to the lord of beginnings and remover of all hurdles.',
-    soundChant: 'Om Gam Ganapataye Namah',
-    cdnImage: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/shiva_kailash.jpg',
-    cdnVideo: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/shiva_darshan.mp4',
+    soundChant: 'Ganapati Atharvashirsha / Sukhakarta Aarti',
+    cdnImage: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/ganesha_ji.jpg',
+    cdnVideo: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_ganesha_motion_shorts.mp4',
     prompt: 'Lord Ganesha seated on grand ornate golden throne, blessing mudra, modak in hand, mushak vehicle at feet, fresh lotus garlands, warm temple oil lamp diya glow, photorealistic 8k devotional artwork'
   },
   {
     day: 'Thursday',
+    deityKey: 'venkateswara',
     vara: 'Guruvara',
     planet: 'Lord Brihaspati (Jupiter) / Vishnu',
     luckyColors: 'Golden Yellow, Mustard, Amber',
     luckyNumbers: '3, 12, 21, 30',
     direction: 'North-East (Ishanya)',
-    deity: 'Lord Maha Vishnu & Guru Brihaspati',
-    deityTitle: 'Lord Maha Vishnu & Guru Brihaspati',
+    deity: 'Lord Venkateswara & Maha Vishnu',
+    deityTitle: 'Lord Venkateswara & Guru Brihaspati',
     theme: 'Higher knowledge, dharma, righteousness & family prosperity',
     mantra: 'ॐ नमो भगवते वासुदेवाय',
     mantraMeaning: 'Salutations to the omnipresent supreme lord of the universe.',
-    soundChant: 'Om Namo Bhagavate Vasudevaya',
-    cdnImage: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/surya_bhagavan.jpg',
-    cdnVideo: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/surya_darshan.mp4',
+    soundChant: 'Suprabhatam / Om Namo Venkatesaya / Brahmamokkate',
+    cdnImage: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/venkateswara_swamy.jpg',
+    cdnVideo: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_venkateswara_motion_shorts.mp4',
     prompt: 'Lord Maha Vishnu resting on celestial Sheshanaga serpent on Kshira Sagara milky ocean, four arms holding Shankha, Chakra, Gada, Padma, glowing celestial blue skin, divine cosmos background, 8k masterpiece'
   },
   {
     day: 'Friday',
+    deityKey: 'durga',
     vara: 'Shukravara',
     planet: 'Goddess Lakshmi / Shukra (Venus)',
     luckyColors: 'Rose Pink, Pure White, Pastel Gold',
     luckyNumbers: '6, 15, 24',
     direction: 'South-East (Agneya)',
-    deity: 'Goddess Maha Lakshmi',
-    deityTitle: 'Goddess Maha Lakshmi',
+    deity: 'Maa Durga & Goddess Mahalakshmi',
+    deityTitle: 'Maa Durga & Goddess Mahalakshmi',
     theme: 'Abundance, spiritual wealth, contentment & motherly love',
     mantra: 'ॐ श्रीं महालक्ष्म्यै नमः',
     mantraMeaning: 'Salutations to the supreme goddess of light, prosperity, and grace.',
-    soundChant: 'Om Shreem Mahalakshmyai Namah',
-    cdnImage: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/surya_bhagavan.jpg',
-    cdnVideo: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/surya_darshan.mp4',
+    soundChant: 'Mahalakshmi Ashtakam / Aigiri Nandini / Devi Suktam',
+    cdnImage: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/durga_mata.jpg',
+    cdnVideo: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_durga_motion_shorts.mp4',
     prompt: 'Goddess Lakshmi standing on a pink lotus flower in pristine sacred pond, gold coins showering from her open palm, four hands, regal red and gold silk saree, traditional temple jewelry, radiant warm golden hour glow, ethereal masterpiece, 8k'
   },
   {
     day: 'Saturday',
+    deityKey: 'ayyappa',
     vara: 'Shanivara',
-    planet: 'Lord Shani (Saturn) & Bhairava',
+    planet: 'Lord Ayyappa & Shani Deva',
     luckyColors: 'Navy Blue, Deep Indigo, Black',
     luckyNumbers: '8, 17, 26',
     direction: 'West (Pashchima)',
-    deity: 'Lord Shani Deva & Bhairava',
-    deityTitle: 'Lord Shani Deva & Sankat Mochan Hanuman',
+    deity: 'Lord Ayyappa & Shani Deva',
+    deityTitle: 'Lord Ayyappa Swamy & Sankat Mochan',
     theme: 'Karma, discipline, humility, patience & perseverance',
     mantra: 'ॐ शं शनैश्चराय नमः',
     mantraMeaning: 'Salutations to the slow-moving teacher of patience and righteousness.',
-    soundChant: 'Jai Shree Ram & Om Sham Shanaishcharaya Namah',
-    cdnImage: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/hanuman_ji.jpg',
-    cdnVideo: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/hanuman_darshan.mp4',
+    soundChant: 'Harivarasanam / Swamiye Saranam Ayyappa',
+    cdnImage: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/ayyappa_swamy.jpg',
+    cdnVideo: 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_ayyappa_motion_shorts.mp4',
     prompt: 'Lord Shani Deva crowned in regal deep sapphire and silver, sitting majestically on raven vahana, bow and arrow, stars and cosmic nebula background, stern yet just divine presence, atmospheric spiritual artwork, 8k'
   }
 ];
@@ -341,6 +351,7 @@ function enrichPanchangFromSite(dateStr, fallbackPanchang) {
     if (fs.existsSync(bridge)) {
       const raw = execFileSync('node', [bridge, dateStr, 'nellore'], { encoding: 'utf8', timeout: 15000 });
       const live = JSON.parse(raw);
+      const travelAct = Array.isArray(live.actions) ? live.actions.find(a => a && a.id === 'travel') : null;
       return {
         ...fallbackPanchang,
         source: live.source || 'divyamangalam.com_live',
@@ -348,8 +359,10 @@ function enrichPanchangFromSite(dateStr, fallbackPanchang) {
         tithi: live.tithi_live || fallbackPanchang.tithi,
         nakshatra: live.nakshatra_live || fallbackPanchang.nakshatra,
         yoga: live.yoga_live || fallbackPanchang.yoga,
+        karana: live.karana || 'Bava',
         moonRashi: live.moon_rashi || fallbackPanchang.moonRashi,
         moonRashiIdx: typeof live.moon_rashi_idx === 'number' ? live.moon_rashi_idx : fallbackPanchang.moonRashiIdx,
+        overallScore: typeof live.overall_score === 'number' ? live.overall_score : null,
         rahuKaal: live.rahu_kaal || fallbackPanchang.rahuKaal,
         yamagandam: live.yamagandam || fallbackPanchang.yamagandam,
         gulikaKalam: live.gulika || fallbackPanchang.gulikaKalam,
@@ -360,6 +373,9 @@ function enrichPanchangFromSite(dateStr, fallbackPanchang) {
         amritKaal: live.amrit_kaal || fallbackPanchang.abhijit,
         sunrise: live.sunrise || '',
         sunset: live.sunset || '',
+        choghadiyaGood: Array.isArray(live.choghadiya_good) ? live.choghadiya_good : [],
+        actions: Array.isArray(live.actions) ? live.actions : [],
+        dishaShool: (travelAct && travelAct.note) || 'Avoid Rahu Kaal before departing',
         speciality: live.speciality || null,
         investment: live.investment || null
       };
@@ -368,6 +384,49 @@ function enrichPanchangFromSite(dateStr, fallbackPanchang) {
     console.warn(`[SITE SYNC] Using fallback Panchang (${err.message})`);
   }
   return fallbackPanchang;
+}
+
+function readSlotSongMeta(deityKey, slot) {
+  const candidates = [
+    path.join(__dirname, '..', 'images', `daily_${deityKey}_${slot}_shorts.json`),
+    path.join(__dirname, '..', 'images', `daily_${deityKey}_motion_shorts.json`)
+  ];
+  for (const p of candidates) {
+    try {
+      if (fs.existsSync(p)) {
+        const meta = JSON.parse(fs.readFileSync(p, 'utf8'));
+        if (meta && meta.song_title) return meta;
+      }
+    } catch (e) {}
+  }
+  return null;
+}
+
+function resolveSlotReelAsset(deityKey, slot) {
+  const relSlot = `images/daily_${deityKey}_${slot}_shorts.mp4`;
+  if (fs.existsSync(path.join(__dirname, '..', relSlot))) {
+    return `https://raw.githubusercontent.com/kedari10085/divyamangalam/main/${relSlot}`;
+  }
+  const relLatest = `images/daily_${deityKey}_motion_shorts.mp4`;
+  if (fs.existsSync(path.join(__dirname, '..', relLatest))) {
+    return `https://raw.githubusercontent.com/kedari10085/divyamangalam/main/${relLatest}`;
+  }
+  return `https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_calendar_reel_today.mp4`;
+}
+
+function formatFullActionLines(panchang) {
+  if (Array.isArray(panchang.actions) && panchang.actions.length) {
+    return panchang.actions.map(a => {
+      const badge = a.status === 'shubh' ? 'Auspicious' : 'Caution';
+      const extra = a.id === 'travel' && a.note ? ` — ${a.note}` : '';
+      return `• ${a.name} [${badge}]: ${a.bestTime}${extra}`;
+    }).join('\n');
+  }
+  return `• 💍 Vivah (Marriage): ${panchang.abhijit} (Avoid Rahu Kaal ${panchang.rahuKaal})
+• 🏡 Griha Pravesh: Morning or Abhijit (${panchang.abhijit})
+• 🚗 Vehicle & Gold: ${panchang.investment?.gold_rating || 'Use Abhijit'}
+• 💼 Business Deals: ${panchang.investment?.best_window || panchang.abhijit}
+• ✈️ Travel (Disha Shool): ${panchang.dishaShool || `Avoid Rahu Kaal (${panchang.rahuKaal})`}`;
 }
 
 // Compute Chandrabalam Beneficiaries for all 12 signs
@@ -455,17 +514,23 @@ function generatePollinationsImageUrl(prompt) {
   return `https://image.pollinations.ai/prompt/${encodedPrompt}?width=1080&height=1080&nologo=true&model=flux`;
 }
 
-// BUILD CAPTION: 1. DEITY & PANCHANG
-function buildDeityCaption(dateStr, panchang, deityData, customNote) {
+// BUILD CAPTION: 1. DEITY & COMPLETE DAILY PANCHANG (MORNING SONG VERSION)
+function buildDeityCaption(dateStr, panchang, deityData, customNote, songMeta = null) {
   const specLine = panchang.speciality?.title ? `\n🌟 Today's Speciality: ${panchang.speciality.title}` : '';
   const invLine = panchang.investment?.best_window ? `\n💰 Best Time to Invest: ${panchang.investment.best_window} (${panchang.investment.verdict})` : '';
+  const songLine = songMeta?.song_title ? `\n🎶 Morning Chant Version: ${songMeta.song_title} ${songMeta.stotram_native || ''}` : '';
+  const sunLine = panchang.sunrise ? ` | 🌅 ${panchang.sunrise} – 🌇 ${panchang.sunset}` : '';
+  const chogStr = Array.isArray(panchang.choghadiyaGood) && panchang.choghadiyaGood.length
+    ? `\n• 💎 Good Choghadiya: ${panchang.choghadiyaGood.map(c => `${c.label} (${c.range})`).join(', ')}`
+    : '';
+  const scoreStr = panchang.overallScore != null ? ` | ✨ Day Score: ${panchang.overallScore}/100` : '';
 
-  return `🕉️ Divya Mangalam — Daily Vedic Blessings (Live from divyamangalam.com)
+  return `🕉️ Divya Mangalam — Morning Darshan & Full Daily Panchang (divyamangalam.com)
 ✦ ─────────────── ✦
-📅 ${dateStr} • ${panchang.dayName}
+📅 ${dateStr} • ${panchang.dayName}${sunLine}
 
 🙏 DEITY OF THE DAY:
-${deityData.deity}
+${deityData.deity}${songLine}
 Theme: ${deityData.theme}${specLine}
 
 ✨ SACRED MANTRA:
@@ -473,18 +538,24 @@ ${deityData.mantra}
 ${deityData.mantraMeaning ? `“${deityData.mantraMeaning}”` : ''}
 
 ✦ ─────────────── ✦
-📜 TODAY'S PANCHANG (DivyaMangalam Lahiri Ephemeris):
-• 🌙 Tithi: ${panchang.tithi}
-• ⭐ Nakshatra: ${panchang.nakshatra}
-• 🔮 Yoga: ${panchang.yoga}
-• ⚠️ Rahu Kaal: ${panchang.rahuKaal} (avoid new beginnings)
-• ☀️ Abhijit Muhurta: ${panchang.abhijit} (Optimal window for auspicious beginnings)${invLine}
+📜 COMPLETE LIVE PANCHANG (Nellore IST):
+• 🌙 Tithi: ${panchang.tithi} | 🌗 Karana: ${panchang.karana || 'Shubha'}
+• ⭐ Nakshatra: ${panchang.nakshatra} | 🔮 Yoga: ${panchang.yoga}
+• ♈ Moon Rashi: ${panchang.moonRashi}${scoreStr}
+• 🌅 Brahma Muhurta: ${panchang.brahmaMuhurta}
+• ☀️ Abhijit Muhurta: ${panchang.abhijit}
+• 🏆 Vijaya: ${panchang.vijayaMuhurta || 'Check site'} | 🌇 Godhuli: ${panchang.godhuliMuhurta || 'Sunset'}${chogStr}
+• ⚠️ Rahu Kaal (Avoid): ${panchang.rahuKaal}
+• ⏳ Yamagandam: ${panchang.yamagandam} | 🌘 Gulika: ${panchang.gulikaKalam}${invLine}
+
+🎯 TODAY'S ACTION GUIDE:
+${formatFullActionLines(panchang)}
 
 💬 SPIRITUAL REFLECTION:
 “${customNote || `May today's divine grace fill your home with radiant peace, health, and spiritual clarity.`}”
 
 ✦ ─────────────── ✦
-🌿 Explore free Vedic tools, AI Palm Reading, Dosha analysis & complete scriptures:
+🌿 Explore Live 24-Hour Vedic Clock, AI Palm Reading, Dosha analysis & Scriptures:
 🔗 https://divyamangalam.com
 Instagram: @divyamangalam.info
 
@@ -498,11 +569,13 @@ function buildRashiCaption(dateStr, panchang, istDate) {
 
   const goodSignList = goodSigns.map(s => `• ${s.symbol} ${s.name} — ${s.benefit}`).join('\n');
   const cautionSignList = cautionSigns.map(s => `${s.symbol} ${s.name}`).join(', ');
+  const scoreStr = panchang.overallScore != null ? ` | ✨ Day Score: ${panchang.overallScore}/100` : '';
 
   return `🌟 Divya Mangalam — Daily Rashi & Nakshatra Forecast
 ✦ ─────────────── ✦
 📅 ${dateStr} • ${weekdayInfo.vara} (${weekdayInfo.day})
 🌙 Transit Moon: ${panchang.moonRashi} • ⭐ Nakshatra: ${panchang.nakshatra}
+📜 Tithi: ${panchang.tithi} • 🔮 Yoga: ${panchang.yoga}${scoreStr}
 
 ⭐ HIGHLY BENEFITTED RASHIS TODAY (Chandrabalam Shubha):
 These signs enjoy favorable lunar alignment today for career progress, financial decisions, and peaceful relationships:
@@ -511,13 +584,14 @@ ${goodSignList}
 ⚠️ RASHIS TO PRACTICE MINDFULNESS & PATIENCE:
 Signs advised to pause on hasty financial speculation and avoid arguments today:
 • ${cautionSignList}
-💡 Sacred Remedy: Chant “ॐ नमः शिवाय” or light a ghee lamp at sunset for mental tranquility.
+💡 Sacred Remedy: Chant “ॐ नमः शिवाय” or light a ghee lamp at sunset (${panchang.godhuliMuhurta || 'Godhuli'}) for mental tranquility.
 
 ✦ ─────────────── ✦
-🎨 TODAY'S COSMIC VIBRATIONS (${weekdayInfo.planet}):
-• 🎨 Lucky Colors: ${weekdayInfo.luckyColors}
-• 🔢 Lucky Numbers: ${weekdayInfo.luckyNumbers}
-• 🧭 Auspicious Direction: ${weekdayInfo.direction}
+⏰ KEY COSMIC WINDOWS TODAY:
+• ☀️ Abhijit Muhurta: ${panchang.abhijit} (Best for key work)
+• ⚠️ Rahu Kaal (Avoid): ${panchang.rahuKaal}
+• 🧭 Travel Note: ${panchang.dishaShool || 'Check direction before travel'}
+• 🎨 Lucky Colors: ${weekdayInfo.luckyColors} | 🔢 Numbers: ${weekdayInfo.luckyNumbers}
 
 ✦ ─────────────── ✦
 🔮 Check your complete birth chart, Mangal Dosha & Sade Sati free:
@@ -537,19 +611,25 @@ function buildMuhuratCaption(dateStr, panchang, istDate) {
   const invGold = panchang.investment?.gold_rating || 'Check Muhurat';
   const invProp = panchang.investment?.property_rating || 'Check Muhurat';
   const invDeals = panchang.investment?.business_rating || 'Check Muhurat';
+  const chogStr = Array.isArray(panchang.choghadiyaGood) && panchang.choghadiyaGood.length
+    ? `\n• 💎 Good Choghadiya: ${panchang.choghadiyaGood.map(c => `${c.label} (${c.range})`).join(', ')}`
+    : '';
+  const scoreStr = panchang.overallScore != null ? ` | ✨ Score: ${panchang.overallScore}/100` : '';
 
   return `⏰ Divya Mangalam — Daily Vedic Calendar & 24-Hour Muhurat Clock
 ✦ ─────────────── ✦
 📅 ${dateStr} • ${weekdayInfo.vara} (${weekdayInfo.day})${panchang.sunrise ? `\n🌅 Sunrise: ${panchang.sunrise} | 🌇 Sunset: ${panchang.sunset}` : ''}
 🌙 Tithi: ${panchang.tithi} • ⭐ Nakshatra: ${panchang.nakshatra}
+🔮 Yoga: ${panchang.yoga} | 🌗 Karana: ${panchang.karana || 'Bava'} | ♈ Moon: ${panchang.moonRashi}${scoreStr}
 
 🌟 TODAY'S SPECIALITY:
 • ${specTitle}${specDetail && specDetail !== specTitle ? `\n• ${specDetail}` : ''}
 
 ✨ SUPER AUSPICIOUS TIMINGS (Highest Cosmic Support):
-• ☀️ Abhijit Muhurta: ${panchang.abhijit} (The invincible midday window — best for any major new beginning)
-• 🌅 Brahma Muhurta: ${panchang.brahmaMuhurta} (Supreme spiritual window for meditation, yoga & mental clarity)
-• 🍯 Amrit & Vijaya: ${panchang.amritKaal || panchang.abhijit} | Vijaya: ${panchang.vijayaMuhurta || '01:54 PM – 02:40 PM'}
+• 🌅 Brahma Muhurta: ${panchang.brahmaMuhurta} (Meditation, yoga & mental clarity)
+• ☀️ Abhijit Muhurta: ${panchang.abhijit} (Invincible midday window — best for major starts)
+• 🏆 Vijaya: ${panchang.vijayaMuhurta || '01:54 PM – 02:40 PM'} | 🍯 Amrit: ${panchang.amritKaal || panchang.abhijit}
+• 🌇 Godhuli Muhurta: ${panchang.godhuliMuhurta || 'Sunset twilight lamp'}${chogStr}
 
 💰 GOOD TIME TO INVEST TODAY (${invVerdict}):
 • ⏰ Best Invest Windows: ${invWindow}
@@ -558,17 +638,13 @@ function buildMuhuratCaption(dateStr, panchang, istDate) {
 • 💼 Business/Deals: ${invDeals}
 
 ⚠️ INAUSPICIOUS PERIODS (Strictly Avoid New Investments & Contracts):
-• 🚫 Rahu Kaal: ${panchang.rahuKaal} (Heavy planetary interference — stick to routine work)
-• ⏳ Yamagandam: ${panchang.yamagandam} (Avoid critical new departures, contracts or elective surgery)
-• 🌘 Gulika Kalam: ${panchang.gulikaKalam} (Suitable for ongoing, routine tasks)
+• 🚫 Rahu Kaal: ${panchang.rahuKaal}
+• ⏳ Yamagandam: ${panchang.yamagandam}
+• 🌘 Gulika Kalam: ${panchang.gulikaKalam}
 
 ✦ ─────────────── ✦
-🎯 TODAY'S ACTION SUITABILITY GUIDE:
-• 💍 Vivah (Marriage): Favorable window during Abhijit (${panchang.abhijit}). Avoid Rahu Kaal.
-• 🏡 Griha Pravesh (Housewarming): Favorable after Rahu Kaal passes; light ghee lamp during dusk.
-• 🚗 Vehicle & Gold Purchase: Check Muhurat rating above (${invGold}).
-• 💼 Business Deals & Contracts: Best during ${invWindow}. Never sign during Rahu Kaal!
-• ✈️ Travel (Yatra): Avoid departing during Rahu Kaal & Yamagandam.
+🎯 TODAY'S ACTION SUITABILITY GUIDE (divyamangalam.com):
+${formatFullActionLines(panchang)}
 
 💡 VEDIC WISDOM:
 “When your actions harmonize with auspicious cosmic hours, effort decreases and divine grace multiplies.”
@@ -644,22 +720,20 @@ Instagram: @divyamangalam.info
 #MahaPuranas #VedicWisdom #SanatanaDharma #ShivaPurana #BhagavataPurana #VishnuPurana #SkandaPurana #Upasana #VedaVyasa #DivyaMangalam #SacredTexts #HinduScriptures`;
 }
 
-// BUILD CAPTION: 6. VIVAH & GRIHA PRAVESH SHUBH MUHURAT SPOTLIGHT
-function buildMarriageMuhuratCaption(dateStr) {
+// BUILD CAPTION: 6. VIVAH & GRIHA PRAVESH SHUBH MUHURAT SPOTLIGHT (WITH LIVE TODAY MATRIX)
+function buildMarriageMuhuratCaption(dateStr, panchang = null) {
+  const liveMatrix = panchang ? `\n\n📅 TODAY'S LIVE ACTION SUITABILITY (${dateStr}):\n${formatFullActionLines(panchang)}\n• ⚠️ Avoid Rahu Kaal: ${panchang.rahuKaal}` : '';
   return `🏰 Divya Mangalam — Vivah & Griha Pravesh Shubh Muhurat Guide
 ✦ ─────────────── ✦
-✨ “When your sacred milestones align with divine celestial timings, harmony and prosperity flourish for generations.”
+✨ “When your sacred milestones align with divine celestial timings, harmony and prosperity flourish for generations.”${liveMatrix}
 
 In Vedic Muhurta Shastra, embarking on life's monumental milestones during auspicious windows protects against cosmic friction and activates divine blessings:
 
-💍 VIVAH MUHURAT (Auspicious Marriage Timings):
+💍 VIVAH MUHURAT RULES (Auspicious Marriage Timings):
 • Favorable Nakshatras: Rohini, Mrigashira, Magha, Uttara Phalguni, Hasta, Swati, Anuradha, Mula, Uttara Ashadha, Uttara Bhadrapada, Revati.
-• Favorable Days: Thursday (Guruvara), Friday (Shukravara), Wednesday (Budhavara), Monday (Somavara).
 • Essential Checks: 10-fold Dasa Koota compatibility & cancellation of Mangal Dosha.
-• Periods to Avoid: Chaturmas, Guru/Shukra Tara Asta (combustion), and Bhadra / Vishti karana.
 
-🏡 GRIHA PRAVESH MUHURAT (Sacred Housewarming):
-• Ideal Months: Vaishakha, Jyeshtha, Magha, Phalguna (Uttarayan period preferred).
+🏡 GRIHA PRAVESH MUHURAT RULES (Sacred Housewarming):
 • Auspicious Tithis: Dwitiya, Tritiya, Panchami, Saptami, Dashami, Ekadashi, Trayodashi (Shukla Paksha).
 • Sacred Vastu Shanti & Navagraha Puja timings to bring positive pranic energy into your new home.
 
@@ -673,34 +747,35 @@ Instagram: @divyamangalam.info
 #VivahMuhurat #GrihaPravesh #ShubhMuhurat #MarriageAstrology #VedicAstrology #Housewarming #VastuShastra #KundliMatching #MangalDosha #DivyaMangalam #AuspiciousTimings`;
 }
 
-// BUILD CAPTION: 7. DEVOTIONAL REEL (10s Slow-Mo with 432 Hz + Sacred Vocal Chant)
-function buildReelCaption(dateStr, panchang, istDate, deityData) {
+// BUILD CAPTION: 7. EVENING SANDHYA DEVOTIONAL REEL (DISTINCT EVENING SONG VERSION)
+function buildReelCaption(dateStr, panchang, istDate, deityData, songMeta = null) {
   const weekdayInfo = WEEKDAY_DEITIES[istDate.getDay()];
-  const soundName = weekdayInfo.soundChant || 'Jai Shree Ram';
+  const soundName = (songMeta && songMeta.song_title) || weekdayInfo.soundChant || 'Sacred Stotram';
+  const stotramNative = (songMeta && songMeta.stotram_native) || '';
 
-  return `🕉️ Divya Mangalam — Sacred Evening Darshan Reel
+  return `🕉️ Divya Mangalam — Evening Sandhya Darshan (Distinct Stotram Version)
 ✦ ─────────────── ✦
 🙏 ${deityData.deity} • ${weekdayInfo.vara} (${weekdayInfo.day})
-🚩 ${weekdayInfo.deityTitle || 'Divine Darshan'}
+🚩 ${weekdayInfo.deityTitle || 'Divine Sandhya Darshan'}
 
+🎶 Evening Song Version: ${soundName} ${stotramNative}
 ✨ SACRED MANTRA:
 ${deityData.mantra}
 ${deityData.mantraMeaning ? `“${deityData.mantraMeaning}”` : ''}
 
-🔊 Sacred Sound: 432 Hz Harmonic Healing Drone + ${soundName} Vocal Chant
-“Immerse in pure sacred vibration to release stress, awaken inner strength, and invite peace into your home.”
-
 ✦ ─────────────── ✦
-📅 TODAY'S EVENING BLESSINGS:
-• 🌙 Tithi: ${panchang.tithi}
-• ⭐ Nakshatra: ${panchang.nakshatra}
-• 🍯 Transit Moon: ${panchang.moonRashi}
+📅 EVENING PANCHANG & TOMORROW DAWN PREP:
+• 🌇 Godhuli Twilight: ${panchang.godhuliMuhurta || 'Sunset'} (Light a Ghee Diya!)
+• 🌙 Tithi: ${panchang.tithi} | 🌗 Karana: ${panchang.karana || 'Bava'}
+• ⭐ Nakshatra: ${panchang.nakshatra} | 🔮 Yoga: ${panchang.yoga}
+• ♈ Transit Moon: ${panchang.moonRashi}
+• 🌅 Brahma Muhurta Window: ${panchang.brahmaMuhurta}
 
-🌿 Experience 432 Hz healing vibrations, daily panchang & free AI palm reading:
+🌿 Experience live 10-year Vedic Calendar, Daily Muhurats & AI Palm Reading:
 🔗 https://divyamangalam.com
 Instagram: @divyamangalam.info
 
-#${deityData.deity.split(' ')[1] || 'Bhakti'} #DivyaMangalam #VedicMantras #432Hz #DevotionalReel #SanatanaDharma #DailyReels #SpiritualReels #HinduDeities #TempleVibes #SacredSound #JaiShreeRam`;
+#${deityData.deity.split(' ')[1] || 'Bhakti'} #DivyaMangalam #VedicMantras #EveningAarti #DevotionalReel #SanatanaDharma #DailyReels #SpiritualReels #HinduDeities #TempleVibes #SandhyaDeepam`;
 }
 
 // HTTP Helper
@@ -810,15 +885,15 @@ async function publishReelToInstagram(videoUrl, caption) {
   const containerId = containerRes.id;
   console.log('[API] Reel media container created. ID:', containerId);
 
-  // 2. Poll for Reel video processing status (up to 2 minutes)
-  console.log('[API] Waiting for Meta servers to process Reel video (polling every 5s)...');
+  // 2. Poll for Reel video processing status (up to 5 minutes with full error reporting)
+  console.log('[API] Waiting for Meta servers to process Reel video (polling every 6s)...');
   let isFinished = false;
-  for (let i = 0; i < 24; i++) {
-    await new Promise(r => setTimeout(r, 5000));
-    const statusUrl = `${baseUrl}/${containerId}?fields=status_code&access_token=${META_ACCESS_TOKEN}`;
+  for (let i = 0; i < 50; i++) {
+    await new Promise(r => setTimeout(r, 6000));
+    const statusUrl = `${baseUrl}/${containerId}?fields=status_code,status&access_token=${META_ACCESS_TOKEN}`;
     const statusRes = await makeHttpsRequest(statusUrl, 'GET');
     const statusCode = statusRes.status_code || 'UNKNOWN';
-    console.log(`[API Reel Poll ${i + 1}/24] Status: ${statusCode}`);
+    console.log(`[API Reel Poll ${i + 1}/50] Status: ${statusCode}`);
     if (statusCode === 'FINISHED') {
       isFinished = true;
       break;
@@ -829,7 +904,7 @@ async function publishReelToInstagram(videoUrl, caption) {
   }
 
   if (!isFinished) {
-    throw new Error('Meta Reel video processing timed out after 120 seconds.');
+    throw new Error('Meta Reel video processing timed out after 300 seconds.');
   }
 
   // 3. Publish Reel Container
@@ -932,16 +1007,29 @@ async function main() {
 
   let imageUrl = '';
 
-  if (effectiveType === 'reel') {
-    // 7. DEVOTIONAL REEL (10s SLOW-MO + 432 HZ + SACRED VOCAL CHANT)
-    console.log(`[INFO] Building Evening Devotional Darshan Reel (432 Hz + Vocal Chant)...`);
+  if (effectiveType === 'panchang') {
+    // 1A. LIVE VEDIC CLOCK & COMPLETE DAILY ALMANAC REEL (SLOT 1: 07:15 AM IST)
+    console.log(`[INFO] Building Slot 1 Daily Live Vedic Calendar & Clock Reel...`);
     deityData = WEEKDAY_DEITIES[weekdayIdx];
-    videoUrl = deityData.cdnVideo || 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/hanuman_darshan.mp4';
-    imageUrl = deityData.cdnImage || 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/hanuman_ji.jpg';
-    caption = buildReelCaption(dateStr, panchang, istDate, deityData);
+    const datedPanchangPath = `images/panchang_reel_${dateStr}.mp4`;
+    videoUrl = fs.existsSync(path.join(__dirname, '..', datedPanchangPath))
+      ? `https://raw.githubusercontent.com/kedari10085/divyamangalam/main/${datedPanchangPath}`
+      : 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_calendar_reel_today.mp4';
+    imageUrl = deityData.cdnImage;
+    caption = buildMuhuratCaption(dateStr, panchang, istDate);
+  } else if (effectiveType === 'reel') {
+    // 4. EVENING DISTINCT SONG DEVOTIONAL REEL (SLOT 4: 06:30 PM IST)
+    console.log(`[INFO] Building Evening Sandhya Devotional Reel (Distinct Evening Song Version)...`);
+    deityData = WEEKDAY_DEITIES[weekdayIdx];
+    const eveMeta = readSlotSongMeta(deityData.deityKey, 'evening');
+    videoUrl = resolveSlotReelAsset(deityData.deityKey, 'evening');
+    imageUrl = deityData.cdnImage || 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/shiva_kailash.jpg';
+    caption = buildReelCaption(dateStr, panchang, istDate, deityData, eveMeta);
   } else if (effectiveType === 'rashi') {
-    // 2. RASHI & NAKSHATRA FORECAST POST
-    console.log(`[INFO] Building Daily Rashi & Nakshatra Beneficiary Forecast...`);
+    // 3. RASHI & NAKSHATRA FORECAST REEL (SLOT 3: 01:00 PM IST)
+    console.log(`[INFO] Building Daily Rashi & Nakshatra Beneficiary Forecast (Celestial Clock Reel)...`);
+    videoUrl = 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/clock_reel.mp4';
+    imageUrl = 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/clock_darshan.jpg';
     caption = buildRashiCaption(dateStr, panchang, istDate);
     imagePrompt = `Vedic astrological golden celestial wheel, 12 illuminated golden rashi zodiac constellations glowing in cosmic indigo sky, ancient Sanskrit glyphs, sacred mandala, radiant starlight, 8k devotional masterpiece`;
   } else if (effectiveType === 'routine_reel') {
@@ -986,6 +1074,10 @@ Instagram: @divyamangalam.info
       console.warn(`[WARNING] Failed to generate local clock reel (${err.message}), falling back to CDN asset.`);
     }
     videoUrl = 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/clock_reel.mp4';
+    const datedPanchangRel = `images/panchang_reel_${dateStr}.mp4`;
+    videoUrl = fs.existsSync(path.join(__dirname, '..', datedPanchangRel))
+      ? `https://raw.githubusercontent.com/kedari10085/divyamangalam/main/${datedPanchangRel}`
+      : 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_calendar_reel_today.mp4';
     imageUrl = 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/clock_darshan.jpg';
     caption = buildMuhuratCaption(dateStr, panchang, istDate);
   } else if (effectiveType === 'muhurat' || effectiveType === 'clock') {
@@ -999,25 +1091,44 @@ Instagram: @divyamangalam.info
     } catch (err) {
       console.warn(`[WARNING] Failed to generate local clock card (${err.message}), falling back to CDN asset.`);
     }
+    const datedPanchangRel = `images/panchang_reel_${dateStr}.mp4`;
+    videoUrl = fs.existsSync(path.join(__dirname, '..', datedPanchangRel))
+      ? `https://raw.githubusercontent.com/kedari10085/divyamangalam/main/${datedPanchangRel}`
+      : 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_calendar_reel_today.mp4';
     imageUrl = 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/clock_darshan.jpg';
     caption = buildMuhuratCaption(dateStr, panchang, istDate);
   } else if (effectiveType === 'palm') {
-    // 4. PALM READING FEATURE SPOTLIGHT POST
-    console.log(`[INFO] Building Vedic Palm Reading Spotlight...`);
+    // 4. PALM READING FEATURE SPOTLIGHT REEL
+    console.log(`[INFO] Building Vedic Palm Reading Spotlight Reel...`);
     caption = buildPalmCaption(dateStr);
+    videoUrl = 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/routine_reel.mp4';
     imageUrl = 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/demo-palm-print.png';
   } else if (effectiveType === 'puran') {
-    // 5. 18 MAHA PURANAS & SACRED UPASANAS SPOTLIGHT
-    console.log(`[INFO] Building 18 Maha Puranas & Sacred Upasanas Spotlight...`);
+    // 5. 18 MAHA PURANAS & SACRED REELS ROTATION
+    console.log(`[INFO] Building Sacred Upasana & Epic Scripture Spotlight Reel...`);
     caption = buildPuranCaption(dateStr);
+    const puranVideos = [
+      'images/hanuman_katha_reel_today.mp4',
+      'images/brahmamokkate_annamayya_instagram_reel.mp4',
+      'images/koti_deepotsavam_18_lingas_instagram.mp4',
+      'images/durga_aigiri_nandini_5min_instagram.mp4'
+    ];
+    const dayIdx = Math.floor(istDate.getTime() / 86400000);
+    const pickedPuran = puranVideos[dayIdx % puranVideos.length];
+    videoUrl = `https://raw.githubusercontent.com/kedari10085/divyamangalam/main/${pickedPuran}`;
     imageUrl = 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/puran_darshan.jpg';
   } else if (effectiveType === 'marriage_muhurat' || effectiveType === 'marriage') {
-    // 6. VIVAH & GRIHA PRAVESH SHUBH MUHURAT SPOTLIGHT
-    console.log(`[INFO] Building Vivah & Griha Pravesh Shubh Muhurat Spotlight...`);
-    caption = buildMarriageMuhuratCaption(dateStr);
+    // 6. VIVAH & GRIHA PRAVESH SHUBH MUHURAT + DAWN DARSHAN SONG VERSION
+    console.log(`[INFO] Building Vivah & Griha Pravesh Shubh Muhurat Spotlight Reel...`);
+    deityData = WEEKDAY_DEITIES[weekdayIdx];
+    const darshanRel = `images/subh_muhurat_${deityData.deityKey}_${dateStr}.mp4`;
+    videoUrl = fs.existsSync(path.join(__dirname, '..', darshanRel))
+      ? `https://raw.githubusercontent.com/kedari10085/divyamangalam/main/${darshanRel}`
+      : 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/hanuman_darshan.mp4';
+    caption = buildMarriageMuhuratCaption(dateStr, panchang);
     imageUrl = 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/marriage_muhurat.jpg';
   } else {
-    // 1. DEITY & PANCHANG POST (DEFAULT)
+    // 2. MORNING DEITY & COMPLETE PANCHANG REEL (SLOT 2: 10:00 AM IST - MORNING SONG VERSION)
     let mdContent = '';
     if (fs.existsSync(DAILY_POSTS_PATH)) {
       mdContent = fs.readFileSync(DAILY_POSTS_PATH, 'utf8');
@@ -1029,23 +1140,27 @@ Instagram: @divyamangalam.info
     if (customEntry) {
       console.log(`[INFO] Found custom scheduled post for ${dateStr} in DAILY_POSTS.md!`);
       isCustom = true;
+      const baseDeity = WEEKDAY_DEITIES[weekdayIdx];
       deityData = {
-        deity: customEntry.deity || WEEKDAY_DEITIES[weekdayIdx].deity,
-        theme: customEntry.significance || WEEKDAY_DEITIES[weekdayIdx].theme,
-        mantra: customEntry.mantra || WEEKDAY_DEITIES[weekdayIdx].mantra,
+        ...baseDeity,
+        deity: customEntry.deity || baseDeity.deity,
+        theme: customEntry.significance || baseDeity.theme,
+        mantra: customEntry.mantra || baseDeity.mantra,
         mantraMeaning: '',
-        cdnImage: customEntry.imageUrl || WEEKDAY_DEITIES[weekdayIdx].cdnImage
+        cdnImage: customEntry.imageUrl || baseDeity.cdnImage
       };
-      imagePrompt = customEntry.prompt || WEEKDAY_DEITIES[weekdayIdx].prompt;
+      imagePrompt = customEntry.prompt || baseDeity.prompt;
       customNote = customEntry.note;
     } else {
-      console.log(`[INFO] Using dynamic Panchang + Deity of the Day for ${WEEKDAY_DEITIES[weekdayIdx].day}`);
+      console.log(`[INFO] Using dynamic Panchang + Morning Song Version for ${WEEKDAY_DEITIES[weekdayIdx].day}`);
       deityData = WEEKDAY_DEITIES[weekdayIdx];
       imagePrompt = deityData.prompt;
       customNote = `May today's ${panchang.nakshatra} nakshatra and ${deityData.deity}'s divine blessings illuminate your path with clarity and inner peace.`;
     }
 
-    caption = buildDeityCaption(dateStr, panchang, deityData, customNote);
+    const mornMeta = readSlotSongMeta(deityData.deityKey, 'morning');
+    videoUrl = resolveSlotReelAsset(deityData.deityKey, 'morning');
+    caption = buildDeityCaption(dateStr, panchang, deityData, customNote, mornMeta);
   }
 
   // Generate Image URL (Prioritize Classical Verified Artwork CDN if available)
@@ -1075,14 +1190,13 @@ Instagram: @divyamangalam.info
   };
 
   fs.writeFileSync(PREVIEW_HTML_PATH, generateHtmlPreview(previewData), 'utf8');
-  fs.writeFileSync(LOG_PATH, JSON.stringify(previewData, null, 2), 'utf8');
   console.log(`[PREVIEW] HTML Preview generated: ${PREVIEW_HTML_PATH}`);
 
   // Publish or Dry-run
   if (IS_DRY_RUN) {
     console.log(`\n================== CAPTION PREVIEW (${effectiveType.toUpperCase()}) ==================`);
     console.log(caption);
-    if (videoUrl) console.log(`[VIDEO URL]: ${videoUrl}`);
+    console.log(`[VIDEO URL]: ${videoUrl || (deityData && deityData.cdnVideo) || 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_calendar_reel_today.mp4'}`);
     console.log(`====================================================\n`);
     console.log(`[DRY RUN COMPLETE] 100% Video Reel verified successfully.`);
   } else {
@@ -1093,6 +1207,24 @@ Instagram: @divyamangalam.info
       console.log(`[REELS ONLY MODE] Publishing as Instagram Reel: ${targetVideoUrl}`);
       postId = await publishReelToInstagram(targetVideoUrl, caption);
       if (effectiveType === 'deity') markPostAsPosted(dateStr);
+
+      let logs = [];
+      try {
+        if (fs.existsSync(LOG_PATH)) {
+          const parsed = JSON.parse(fs.readFileSync(LOG_PATH, 'utf8'));
+          logs = Array.isArray(parsed) ? parsed : (parsed && typeof parsed === 'object' ? [parsed] : []);
+        }
+      } catch (e) { logs = []; }
+      logs.push({
+        id: postId,
+        type: effectiveType,
+        date: dateStr,
+        timestamp: new Date().toISOString(),
+        permalink: `https://www.instagram.com/reel/${postId}/`,
+        video_url: targetVideoUrl,
+        panchang
+      });
+      fs.writeFileSync(LOG_PATH, JSON.stringify(logs.slice(-60), null, 2), 'utf8');
       console.log(`[SUCCESS] Instagram Reel published! Reel ID: ${postId}`);
     } catch (err) {
       console.error(`[ERROR] Failed to publish to Instagram:`, err.message);

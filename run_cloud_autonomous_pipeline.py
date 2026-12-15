@@ -138,6 +138,8 @@ def main():
     parser = argparse.ArgumentParser(description="Autonomous Cloud Pipeline")
     parser.add_argument("--mode", type=str, default="auto", choices=["auto", "clock", "panchang", "deity_dance", "ramayana_5min", "mahabharata_p1"])
     parser.add_argument("--deity", type=str, default="auto")
+    parser.add_argument("--publish", type=str, default="all", choices=["all", "instagram", "youtube", "none"])
+    parser.add_argument("--slot", type=str, default="auto", choices=["auto", "morning", "evening"])
     args = parser.parse_args()
 
     ist_now = get_ist_now()
@@ -166,7 +168,7 @@ def main():
         hour = ist_now.hour
         print(f"🌅 Scheduled Cloud Slot ({hour}:00 IST): Running Autonomous Multi-Deity Subh Muhurat Pipeline...")
         subh_script = os.path.join(BASE_DIR, "cloud_daily_subh_muhurat_pipeline.py")
-        cmd = [sys.executable, subh_script, "--mode", "all", "--deity", args.deity, "--publish", "all"]
+        cmd = [sys.executable, subh_script, "--mode", "all", "--deity", args.deity, "--publish", args.publish, "--slot", args.slot]
         try:
             subprocess.run(cmd, check=True)
             print("✅ Autonomous Multi-Deity Subh Muhurat Pipeline successfully finished!")

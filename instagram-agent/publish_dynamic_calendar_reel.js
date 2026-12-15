@@ -96,6 +96,7 @@ function buildDynamicCaption(targetDateStr) {
   const brahma = livePanchang?.brahma_muhurta || 'Check divyamangalam.com';
   const vijaya = livePanchang?.vijaya_muhurta || 'Check divyamangalam.com';
   const amrit = livePanchang?.amrit_kaal || 'Check divyamangalam.com';
+  const godhuli = livePanchang?.godhuli_muhurta || 'Evening Sunset Window';
   const rahu = livePanchang?.rahu_kaal || cfg.rahu;
   const yama = livePanchang?.yamagandam || cfg.yama;
   const gulika = livePanchang?.gulika || 'Check divyamangalam.com';
@@ -103,6 +104,16 @@ function buildDynamicCaption(targetDateStr) {
   const tithi = livePanchang?.tithi ? `\n📜 Tithi: ${livePanchang.tithi}` : '';
   const nakshatra = livePanchang?.nakshatra ? `\n⭐ Nakshatra: ${livePanchang.nakshatra}` : '';
   const yoga = livePanchang?.yoga ? ` | 🔮 Yoga: ${livePanchang.yoga}` : '';
+  const karana = livePanchang?.karana ? ` | 🌗 Karana: ${livePanchang.karana}` : '';
+  const moonRashi = livePanchang?.moon_rashi ? `\n🌙 Moon Rashi: ${livePanchang.moon_rashi}` : '';
+  const dayScore = livePanchang?.overall_score != null ? ` | ✨ Day Score: ${livePanchang.overall_score}/100` : '';
+  const chogGood = Array.isArray(livePanchang?.choghadiya_good) && livePanchang.choghadiya_good.length
+    ? `\n• 💎 Good Choghadiya: ${livePanchang.choghadiya_good.map(c => `${c.label} (${c.range})`).join(', ')}`
+    : '';
+  const actsList = Array.isArray(livePanchang?.actions) ? livePanchang.actions : [];
+  const actionsBlock = actsList.length
+    ? `\n\n🎯 ACTION SUITABILITY GUIDE:\n${actsList.map(a => `• ${a.name} [${a.status === 'shubh' ? 'Auspicious' : 'Caution'}]: ${a.bestTime}${a.id === 'travel' && a.note ? ` — ${a.note}` : ''}`).join('\n')}`
+    : (livePanchang?.disha_shool ? `\n• 🧭 Disha Shool: ${livePanchang.disha_shool}` : '');
   const specTitle = livePanchang?.speciality?.title || `${cfg.vara} Sacred Devotional Observance`;
   const specDetail = livePanchang?.speciality?.detail || '';
   const invVerdict = livePanchang?.investment?.verdict || 'Check Abhijit & Choghadiya Windows';
@@ -111,32 +122,33 @@ function buildDynamicCaption(targetDateStr) {
   const invProp = livePanchang?.investment?.property_rating || 'Check Muhurat';
   const invDeals = livePanchang?.investment?.business_rating || 'Check Muhurat';
 
-  return `🕉️ Divya Mangalam — Daily 8:30 AM Vedic Calendar (Live from divyamangalam.com)
+  return `🕉️ Divya Mangalam — Complete Live Vedic Calendar (divyamangalam.com)
 📅 ${targetDateStr} • ${cfg.vara} (${cfg.day})${sr}
-🙏 Presiding Deity: ${cfg.deity} • ${cfg.mantra}${tithi}${nakshatra}${yoga}
+🙏 Presiding Deity: ${cfg.deity} • ${cfg.mantra}${tithi}${nakshatra}${yoga}${karana}${moonRashi}${dayScore}
 
 🌟 TODAY'S SPECIALITY:
 • ${specTitle}${specDetail && specDetail !== specTitle ? `\n• ${specDetail}` : ''}
 
 ✦ ──────────────────────── ✦
 ✨ SHUBH MUHURAT (AUSPICIOUS WINDOWS):
-• ☀️ Abhijit Muhurta: ${abhijit} (Supreme midday window)
 • 🌅 Brahma Muhurta: ${brahma} (Meditation & Sadhana)
+• ☀️ Abhijit Muhurta: ${abhijit} (Supreme midday window)
 • 🏆 Vijaya Muhurta: ${vijaya} | 🍯 Amrit: ${amrit}
+• 🌆 Godhuli Muhurta: ${godhuli}${chogGood}
 
 💰 GOOD TIME TO INVEST TODAY (${invVerdict}):
 • ⏰ Best Invest Windows: ${invWindow}
 • 🪙 Gold/Bullion: ${invGold}
 • 🏢 Property/Land: ${invProp}
-• 💼 Business/Deals: ${invDeals}
+• 💼 Business/Deals: ${invDeals}${actionsBlock}
 
 ⚠️ ASHUBH KAAL (STRICTLY AVOID NEW INVESTMENTS & CONTRACTS):
 • 🚫 Rahu Kaal: ${rahu}
 • ⏳ Yamagandam: ${yama}
 • 🌘 Gulika Kalam: ${gulika}
 
-🌐 Live 10-Year Vedic Clock, Muhurat & Choghadiya: https://divyamangalam.com
-🔔 Daily 8:30 AM IST Panchang & Investment Windows • Follow @divyamangalam.info
+🌐 Live 10-Year Vedic Clock, Full Muhurat & Choghadiya: https://divyamangalam.com
+🔔 Daily Panchang, Rashi & Action Timings • Follow @divyamangalam.info
 
 #DailyPanchang #VedicCalendar #ShubhMuhurat #InvestmentTiming #RahuKaal #AbhijitMuhurta #DivyaMangalam #SanatanaDharma #HinduPanchang #${cfg.day}Vibes`;
 }

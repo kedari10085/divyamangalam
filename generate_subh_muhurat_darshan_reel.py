@@ -30,7 +30,12 @@ DEITY_DATA = {
         "name": "Bhagavan Surya Narayana",
         "title": "BHAGAVAN SURYA • PRATYAKSHA DEVATA",
         "art": os.path.join(BASE_DIR, "images", "surya_bhagavan.jpg"),
-        "music": os.path.join(BASE_DIR, "audio", "aditya_hrudayam.mp3"),
+        "music": os.path.join(BASE_DIR, "audio", "surya_gayatri_sunrise.mp3"),
+        "music_options": [
+            ("surya_gayatri_sunrise.mp3", 0),
+            ("surya_ashtakam.mp3", 0),
+            ("aditya_hrudayam.mp3", 20),
+        ],
         "mantra": "॥ ॐ घृणिः सूर्याय नमः ॥",
         "mantra_translit": "Om Ghrinih Suryaya Namah",
         "accent": "#F59E0B",
@@ -41,7 +46,13 @@ DEITY_DATA = {
         "name": "Lord Shiva (Someshwara)",
         "title": "LORD SHIVA • ANANDA TANDAVA",
         "art": os.path.join(BASE_DIR, "images", "shiva_kailash.jpg"),
-        "music": os.path.join(BASE_DIR, "audio", "shiva_tandava.mp3"),
+        "music": os.path.join(BASE_DIR, "audio", "karthika", "shivapanchakshari.mp3"),
+        "music_options": [
+            ("karthika/shivapanchakshari.mp3", 8),
+            ("shiva_karpoora_gauram.mp3", 0),
+            ("karthika_lingashtakam_hq.mp3", 12),
+            ("shiva_bilvashtakam.mp3", 0),
+        ],
         "mantra": "॥ ॐ नमः शिवाय ॥",
         "mantra_translit": "Om Namah Shivaya",
         "accent": "#38BDF8",
@@ -52,7 +63,12 @@ DEITY_DATA = {
         "name": "Lord Hanuman (Veer Bajrangbali)",
         "title": "LORD HANUMAN • SANKAT MOCHAN",
         "art": os.path.join(BASE_DIR, "images", "hanuman_ji.jpg"),
-        "music": os.path.join(BASE_DIR, "audio", "hanuman_tandav_dance.mp3"),
+        "music": os.path.join(BASE_DIR, "audio", "hanuman_sankatmochan.mp3"),
+        "music_options": [
+            ("hanuman_sankatmochan.mp3", 0),
+            ("hanuman_maruti_stotram.mp3", 0),
+            ("hanuman_tandav_dance.mp3", 0),
+        ],
         "mantra": "॥ ॐ हं हनुमते नमः ॥",
         "mantra_translit": "Om Ham Hanumate Namah",
         "accent": "#F97316",
@@ -64,6 +80,11 @@ DEITY_DATA = {
         "title": "LORD GANESHA • PRATHAMA PUJYA",
         "art": os.path.join(BASE_DIR, "images", "ganesha_ji.jpg"),
         "music": os.path.join(BASE_DIR, "audio", "ganesha_atharvashirsha.mp3"),
+        "music_options": [
+            ("ganesha_pancharatnam.mp3", 12),
+            ("ganesha_atharvashirsha.mp3", 7),
+            ("ganesha_sukhakarta.mp3", 0),
+        ],
         "mantra": "॥ ॐ गं गणपतये नमः ॥",
         "mantra_translit": "Om Gam Ganapataye Namah",
         "accent": "#10B981",
@@ -75,6 +96,11 @@ DEITY_DATA = {
         "title": "LORD VENKATESWARA • SUPRABHATA DARSHAN",
         "art": os.path.join(BASE_DIR, "images", "venkateswara_swamy.jpg"),
         "music": os.path.join(BASE_DIR, "audio", "venkateswara_suprabhatam_5min.mp3"),
+        "music_options": [
+            ("venkateswara_suprabhatam_5min.mp3", 2),
+            ("brahmamokkate_veena.mp3", 2),
+            ("venkateswara_om_namo.mp3", 0),
+        ],
         "mantra": "॥ ॐ नमो वेङ्कटेशाय ॥",
         "mantra_translit": "Om Namo Venkateshaya",
         "accent": "#FBBF24",
@@ -85,7 +111,12 @@ DEITY_DATA = {
         "name": "Maa Durga & Mahalakshmi",
         "title": "MAA DURGA • ADI PARASHAKTI",
         "art": os.path.join(BASE_DIR, "images", "durga_mata.jpg"),
-        "music": os.path.join(BASE_DIR, "audio", "aigiri_nandini_dance.mp3"),
+        "music": os.path.join(BASE_DIR, "audio", "durga_mahalakshmi_ashtakam.mp3"),
+        "music_options": [
+            ("durga_mahalakshmi_ashtakam.mp3", 10),
+            ("durga_ya_devi.mp3", 0),
+            ("aigiri_nandini_dance.mp3", 15),
+        ],
         "mantra": "॥ ॐ श्रीं महालक्ष्म्यै नमः ॥",
         "mantra_translit": "Om Shreem Mahalakshmyai Namah",
         "accent": "#EC4899",
@@ -96,7 +127,12 @@ DEITY_DATA = {
         "name": "Lord Ayyappa (Manikandan)",
         "title": "LORD AYYAPPA • SWAMIYE SARANAM",
         "art": os.path.join(BASE_DIR, "images", "ayyappa_swamy.jpg"),
-        "music": os.path.join(BASE_DIR, "audio", "swamiye_saranam_ayyappa_5min.mp3"),
+        "music": os.path.join(BASE_DIR, "audio", "ayyappa_suprabhatam.mp3"),
+        "music_options": [
+            ("ayyappa_suprabhatam.mp3", 0),
+            ("swamiye_saranam_ayyappa_5min.mp3", 18),
+            ("harivarasanam_ayyappa_5min.mp3", 15),
+        ],
         "mantra": "॥ ॐ स्वामिये शरणम् अय्यप्पा ॥",
         "mantra_translit": "Swamiye Saranam Ayyappa",
         "accent": "#F59E0B",
@@ -172,15 +208,23 @@ def render_subh_muhurat_reel(target_date=None, deity_key=None, duration=30.0, ou
     temp_video = os.path.join(BASE_DIR, f"temp_sm_video_{deity_key}.mp4")
     temp_audio = os.path.join(BASE_DIR, f"temp_sm_audio_{deity_key}.wav")
 
-    # Audio extraction
+    # Audio extraction (rotate distinct dawn devotional versions & skip intro silence)
+    music_opts = dinfo.get("music_options") or []
     music_src = dinfo["music"]
+    start_sec = 0
+    if music_opts:
+        occ = target_date.toordinal() // 7
+        rel_track, start_sec = music_opts[occ % len(music_opts)]
+        cand_src = os.path.join(BASE_DIR, "audio", rel_track)
+        if os.path.exists(cand_src):
+            music_src = cand_src
     if os.path.exists(music_src):
-        print(f"[SUBH MUHURAT ENGINE] Trimming {duration}s audio from {os.path.basename(music_src)}...")
+        print(f"[SUBH MUHURAT ENGINE] Trimming {duration}s audio from {os.path.basename(music_src)} (start={start_sec}s)...")
         subprocess.run([
             ffmpeg_exe, '-y',
-            '-ss', '00:00:00', '-t', str(duration),
+            '-ss', str(start_sec), '-t', str(duration),
             '-i', music_src,
-            '-af', f'afade=t=in:ss=0:d=1.5,afade=t=out:st={duration - 2.0}:d=2.0',
+            '-af', f'afade=t=in:ss=0:d=1.5,afade=t=out:st={duration - 2.0}:d=2.0,loudnorm=I=-14:TP=-1.5:LRA=10',
             '-ar', '44100', '-ac', '2',
             temp_audio
         ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

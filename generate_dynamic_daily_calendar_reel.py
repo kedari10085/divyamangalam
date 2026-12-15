@@ -273,13 +273,20 @@ def get_panchang_for_date(target_date: datetime.date) -> dict[str, Any]:
         "city", "brahma_muhurta", "abhijit", "amrit_kaal", "vijaya_muhurta",
         "godhuli_muhurta", "rahu_kaal", "yamagandam", "gulika", "sunrise",
         "sunset", "moon_rashi", "moon_rashi_idx", "karana", "choghadiya_good",
-        "festivals", "speciality", "investment",
+        "festivals", "speciality", "investment", "actions", "overall_score",
     ]:
         if bundle.get(k) is not None:
             pdata[k] = bundle[k]
 
     # Enrich via fallback chain if any field was missing
     pdata = _flp.enrich_panchang(pdata)
+
+    # Extract full live Disha Shool from actions['travel'] if present
+    travel_action = next((a for a in (pdata.get("actions") or []) if isinstance(a, dict) and a.get("id") == "travel"), None)
+    if travel_action and travel_action.get("note"):
+        pdata["disha_shool"] = travel_action["note"]
+    elif clock_info.get("disha_shool"):
+        pdata["disha_shool"] = clock_info["disha_shool"]
 
     # Guarantee readable defaults
     pdata.setdefault("city", "Nellore")
@@ -288,10 +295,15 @@ def get_panchang_for_date(target_date: datetime.date) -> dict[str, Any]:
     pdata.setdefault("brahma_muhurta", "04:42 AM – 05:30 AM")
     pdata.setdefault("abhijit", "11:36 AM – 12:21 PM")
     pdata.setdefault("vijaya_muhurta", "01:52 PM – 02:37 PM")
+    pdata.setdefault("godhuli_muhurta", "05:19 PM – 06:07 PM")
     pdata.setdefault("amrit_kaal", "See clock")
     pdata.setdefault("rahu_kaal", "See clock")
     pdata.setdefault("yamagandam", "See clock")
     pdata.setdefault("gulika", "See clock")
+    pdata.setdefault("moon_rashi", "Check live transit")
+    pdata.setdefault("karana", "Shubha")
+    pdata.setdefault("overall_score", 70)
+    pdata.setdefault("actions", [])
     pdata.setdefault("speciality", {"title": f"{theme['vara']} Sacred Devotional Day", "detail": theme["remedy"]})
     pdata.setdefault("investment", {"verdict": "Favorable during Shubh Windows", "best_window": pdata["abhijit"], "gold_rating": "Good", "property_rating": "Moderate", "business_rating": "Good"})
     return pdata
@@ -317,32 +329,38 @@ def synthesize_voice_segments(pdata: dict[str, Any], out_audio: str, tmp_dir: st
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
     inv = pdata.get("investment", {})
     spec = pdata.get("speciality", {})
-    tithi_spoken = str(pdata.get("tithi", "")).split("(")[0].strip()
-    nak_spoken = str(pdata.get("nakshatra", "")).split("(")[0].strip()
+    tithi_spoken = str(pdata.get("tithi", "")).strip()
+    nak_spoken = str(pdata.get("nakshatra", "")).strip()
+    karana_spoken = str(pdata.get("karana", "")).strip()
+    rashi_spoken = str(pdata.get("moon_rashi", "")).split("(")[0].strip()
     spec_spoken = str(spec.get("title", pdata["deity"]["name"])).split("(")[0].strip()
+    chog_list = pdata.get("choghadiya_good") or []
+    chog_spoken = ", ".join(f"{c.get('label')} {_short_time_range(c.get('range', ''))}" for c in chog_list[:2])
+    acts = {a.get("id"): a for a in (pdata.get("actions") or []) if isinstance(a, dict)}
+    vivah_st = "auspicious" if acts.get("vivah", {}).get("status") == "shubh" else "use caution"
+    griha_st = "auspicious" if acts.get("griha", {}).get("status") == "shubh" else "use caution"
 
     scripts = [
         (
-            f"Namaste! Here is your Divya Mangalam live Vedic clock for "
-            f"{pdata['day_name']}, {pdata['vara']}, {pdata['date_display']}. "
-            f"Guided by {pdata['deity']['name']}. Tithi is {tithi_spoken}, Nakshatra {nak_spoken}, with {spec_spoken}."
+            f"Namaste! Divya Mangalam live calendar for {pdata['day_name']}, {pdata['date_display']}. "
+            f"Tithi {tithi_spoken}, Nakshatra {nak_spoken}, Moon in {rashi_spoken}, Karana {karana_spoken}, "
+            f"Rise {pdata['sunrise']}, Set {pdata['sunset']}, celebrating {spec_spoken}."
         ),
         (
-            f"First, follow the green and cyan Shubh hours glowing on the clock. "
-            f"Brahma Muhurta is {_short_time_range(pdata['brahma_muhurta'])}, "
-            f"Abhijit Supreme window is {_short_time_range(pdata['abhijit'])}, "
-            f"and Vijaya Muhurta is {_short_time_range(pdata['vijaya_muhurta'])}."
+            f"Shubh hours on your clock: Brahma {_short_time_range(pdata['brahma_muhurta'])}, "
+            f"Abhijit {_short_time_range(pdata['abhijit'])}, Vijaya {_short_time_range(pdata['vijaya_muhurta'])}, "
+            f"Godhuli {_short_time_range(pdata.get('godhuli_muhurta', ''))}."
+            + (f" Good Choghadiya: {chog_spoken}." if chog_spoken else "")
         ),
         (
-            f"Next, watch the red and amber warning zone on the wheel. "
-            f"Strictly avoid Rahu Kaal at {_short_time_range(pdata['rahu_kaal'])}, "
-            f"and Yamagandam at {_short_time_range(pdata['yamagandam'])}. "
-            f"{pdata.get('disha_shool', '')}."
+            f"Warning slices: Avoid Rahu Kaal {_short_time_range(pdata['rahu_kaal'])}, "
+            f"Yamagandam {_short_time_range(pdata['yamagandam'])}, "
+            f"Gulika {_short_time_range(pdata['gulika'])}. "
+            f"{str(pdata.get('disha_shool', '')).split('(')[0].strip()}."
         ),
         (
-            f"For wealth and decisions, {str(inv.get('verdict', 'use Abhijit window')).split('(')[0].strip()}. "
-            f"Best auspicious window is Abhijit at {_short_time_range(pdata['abhijit'])}. "
-            f"Chant {pdata['deity']['mantra_translit']}, and track your full ten-year interactive clock live on DivyaMangalam dot com."
+            f"Suitability: Vivah {vivah_st}, Griha Pravesh {griha_st}, Wealth {str(inv.get('verdict', 'use Abhijit')).split('(')[0].strip()}. "
+            f"Chant {pdata['deity']['mantra_translit']}, and visit DivyaMangalam dot com."
         ),
     ]
 
@@ -478,8 +496,25 @@ def _build_scene_overlays(pdata: dict[str, Any], W: int, H: int, tmp_dir: str) -
 
     spec = pdata.get("speciality", {})
     inv = pdata.get("investment", {})
-    tithi_short = str(pdata.get("tithi", "")).split("(")[0].strip()
-    nak_short = str(pdata.get("nakshatra", "")).split("(")[0].strip()
+    tithi_full = str(pdata.get("tithi", "")).strip() or "Shubha Tithi"
+    nak_full = str(pdata.get("nakshatra", "")).strip() or "Auspicious Nakshatra"
+    karana_str = str(pdata.get("karana", "Bava")).strip()
+    moon_rashi_str = str(pdata.get("moon_rashi", "Vedic Transit")).strip()
+    day_score = pdata.get("overall_score", 70)
+    chog_list = pdata.get("choghadiya_good") or []
+    chog_str = " | ".join(
+        f"{c.get('label', '')}: {_short_time_range(c.get('range', ''))}".replace(" AM", "").replace(" PM", "")
+        for c in chog_list[:2]
+    ) or _short_time_range(pdata.get("amrit_kaal", ""))
+    acts_by_id = {a.get("id"): a for a in (pdata.get("actions") or []) if isinstance(a, dict)}
+
+    def _act_badge(aid: str, label: str, fallback: str) -> str:
+        item = acts_by_id.get(aid)
+        if not item:
+            return f"{label}: {fallback}"
+        st = "Auspicious" if item.get("status") == "shubh" else "Caution"
+        win = _short_time_range(item.get("bestTime", ""))
+        return f"{label}: {st} ({win})" if win else f"{label}: {st}"
 
     def _base_chrome(step_idx: int, subtitle_pill: str, pill_fill: list[int], pill_stroke: list[int]) -> dict[str, Any]:
         dots: list[dict[str, Any]] = []
@@ -509,45 +544,46 @@ def _build_scene_overlays(pdata: dict[str, Any], W: int, H: int, tmp_dir: str) -
             ],
         }
 
-    # SCENE 1: Overview & Today's Speciality
-    s1 = _base_chrome(0, "STEP 1 / 4  •  TODAY'S OVERVIEW", [30, 48, 92, 230], acc)
+    # SCENE 1: Complete Daily Panchang Overview & Speciality
+    s1 = _base_chrome(0, "STEP 1 / 4  •  FULL PANCHANG", [30, 48, 92, 230], acc)
     s1["rects"].extend([
-        {"x": 92, "y": 1225, "w": 436, "h": 146, "radius": 22, "fill": [255, 255, 255, 16], "stroke": [255, 255, 255, 55], "stroke_w": 1.2},
-        {"x": 552, "y": 1225, "w": 436, "h": 146, "radius": 22, "fill": [255, 255, 255, 16], "stroke": [255, 255, 255, 55], "stroke_w": 1.2},
-        {"x": 92, "y": 1405, "w": 896, "h": 300, "radius": 24, "fill": [255, 255, 255, 14], "stroke": acc, "stroke_w": 1.5},
+        {"x": 88, "y": 1172, "w": 438, "h": 196, "radius": 22, "fill": [255, 255, 255, 16], "stroke": [255, 255, 255, 55], "stroke_w": 1.2},
+        {"x": 554, "y": 1172, "w": 438, "h": 196, "radius": 22, "fill": [255, 255, 255, 16], "stroke": [255, 255, 255, 55], "stroke_w": 1.2},
+        {"x": 88, "y": 1390, "w": 904, "h": 340, "radius": 24, "fill": [255, 255, 255, 14], "stroke": acc, "stroke_w": 1.5},
     ])
     city_lbl = str(pdata.get("city", "Nellore")).strip().title()
     s1["texts"].extend([
-        {"text": th["deity_name"], "script": "ui", "bold": True, "size": 44, "color": acc_soft, "x": 84, "y": 1045, "max_w": 912, "align": "center"},
-        {"text": f"Sunrise {pdata['sunrise']}   •   Sunset {pdata['sunset']}   •   {city_lbl} IST", "script": "ui", "bold": False, "size": 26, "color": muted, "x": 84, "y": 1120, "max_w": 912, "align": "center"},
-        {"text": "TODAY'S TITHI", "script": "ui", "bold": True, "size": 21, "color": acc, "x": 92, "y": 1246, "max_w": 436, "align": "center"},
-        {"text": tithi_short, "script": "ui", "bold": True, "size": 29, "color": white, "x": 110, "y": 1286, "max_w": 400, "align": "center"},
-        {"text": "NAKSHATRA & YOGA", "script": "ui", "bold": True, "size": 21, "color": acc, "x": 552, "y": 1246, "max_w": 436, "align": "center"},
-        {"text": f"{nak_short}\n{pdata.get('yoga', '')}", "script": "ui", "bold": True, "size": 25, "color": white, "x": 568, "y": 1284, "max_w": 404, "align": "center"},
-        {"text": "SACRED SPECIALITY", "script": "ui", "bold": True, "size": 22, "color": acc, "x": 120, "y": 1432, "max_w": 840, "align": "center"},
-        {"text": str(spec.get("title", th["vara"])), "script": "ui", "bold": True, "size": 34, "color": white, "x": 120, "y": 1480, "max_w": 840, "align": "center"},
-        {"text": str(spec.get("detail", th["remedy"])), "script": "ui", "bold": False, "size": 25, "color": muted, "x": 125, "y": 1572, "max_w": 830, "align": "center"},
+        {"text": f"{th['deity_name']}   •   SCORE {day_score}/100", "script": "ui", "bold": True, "size": 36, "color": acc_soft, "x": 84, "y": 1038, "max_w": 912, "align": "center"},
+        {"text": f"Rise {pdata['sunrise']}  •  Set {pdata['sunset']}  •  Moon: {moon_rashi_str}  •  {city_lbl}", "script": "ui", "bold": False, "size": 22, "color": muted, "x": 84, "y": 1102, "max_w": 912, "align": "center"},
+        {"text": "TITHI & KARANA", "script": "ui", "bold": True, "size": 19, "color": acc, "x": 88, "y": 1192, "max_w": 438, "align": "center"},
+        {"text": f"{tithi_full}\nKarana: {karana_str}", "script": "ui", "bold": True, "size": 24, "color": white, "x": 104, "y": 1236, "max_w": 406, "align": "center"},
+        {"text": "NAKSHATRA & YOGA", "script": "ui", "bold": True, "size": 19, "color": acc, "x": 554, "y": 1192, "max_w": 438, "align": "center"},
+        {"text": f"{nak_full}\nYoga: {pdata.get('yoga', '')}", "script": "ui", "bold": True, "size": 24, "color": white, "x": 570, "y": 1236, "max_w": 406, "align": "center"},
+        {"text": "TODAY'S SPECIALITY & SACRED GUIDANCE", "script": "ui", "bold": True, "size": 21, "color": acc, "x": 112, "y": 1418, "max_w": 856, "align": "center"},
+        {"text": str(spec.get("title", th["vara"])), "script": "ui", "bold": True, "size": 32, "color": white, "x": 112, "y": 1472, "max_w": 856, "align": "center"},
+        {"text": f"{spec.get('detail', th['remedy'])}\n{th['remedy']}", "script": "ui", "bold": False, "size": 22, "color": muted, "x": 116, "y": 1554, "max_w": 848, "align": "center"},
     ])
 
-    # SCENE 2: Shubh Windows Matching Clock Colors
-    s2 = _base_chrome(1, "STEP 2 / 4  •  SHUBH HOURS ON CLOCK", [6, 78, 59, 235], emerald)
-    s2["texts"].append({"text": "AUSPICIOUS WINDOWS  (SHUBH)", "script": "ui", "bold": True, "size": 38, "color": [167, 243, 208, 255], "x": 84, "y": 1038, "max_w": 912, "align": "center"})
-    s2["texts"].append({"text": "Match each colored slice on the 24-hour clock above:", "script": "ui", "bold": False, "size": 25, "color": muted, "x": 84, "y": 1094, "max_w": 912, "align": "center"})
+    # SCENE 2: All 5 Shubh Windows + Good Choghadiya Matching Clock Colors
+    s2 = _base_chrome(1, "STEP 2 / 4  •  SHUBH & CHOGHADIYA", [6, 78, 59, 235], emerald)
+    s2["texts"].append({"text": "AUSPICIOUS WINDOWS  (SHUBH MUHURAT)", "script": "ui", "bold": True, "size": 34, "color": [167, 243, 208, 255], "x": 84, "y": 1034, "max_w": 912, "align": "center"})
+    s2["texts"].append({"text": "Match each green, indigo, cyan & amber slice on the 24-hour clock above:", "script": "ui", "bold": False, "size": 22, "color": muted, "x": 84, "y": 1086, "max_w": 912, "align": "center"})
 
     shubh_rows = [
-        ("Brahma Muhurta", "Sadhana & Study", _short_time_range(pdata["brahma_muhurta"]), indigo),
-        ("Abhijit Muhurta", "Supreme Midday Win", _short_time_range(pdata["abhijit"]), emerald),
-        ("Vijaya Muhurta", "Success & Contracts", _short_time_range(pdata["vijaya_muhurta"]), cyan),
-        ("Amrit Kaal", "Auspicious Elixir Span", _short_time_range(pdata["amrit_kaal"]), amber),
+        ("Brahma Muhurta", "Dawn Meditation & Study", _short_time_range(pdata["brahma_muhurta"]), indigo),
+        ("Abhijit Muhurta", "Supreme Midday All-Success", _short_time_range(pdata["abhijit"]), emerald),
+        ("Vijaya Muhurta", "Contracts, Victory & Launches", _short_time_range(pdata["vijaya_muhurta"]), cyan),
+        ("Godhuli Muhurta", "Evening Lamp & Twilight Grace", _short_time_range(pdata.get("godhuli_muhurta", "")), amber),
+        ("Good Choghadiya", "Amrit / Shubh / Labh Spans", chog_str, emerald),
     ]
-    ry = 1152
+    ry = 1136
     for title_r, note_r, time_r, dot_c in shubh_rows:
-        s2["rects"].append({"x": 88, "y": ry, "w": 904, "h": 130, "radius": 22, "fill": [255, 255, 255, 16], "stroke": dot_c, "stroke_w": 2.0})
-        s2["circles"].append({"cx": 144, "cy": ry + 65, "rx": 18, "ry": 18, "fill": dot_c, "stroke": white, "stroke_w": 2.0})
-        s2["texts"].append({"text": title_r, "script": "ui", "bold": True, "size": 32, "color": white, "x": 186, "y": ry + 24, "align": "left"})
-        s2["texts"].append({"text": note_r, "script": "ui", "bold": False, "size": 22, "color": muted, "x": 186, "y": ry + 72, "align": "left"})
-        s2["texts"].append({"text": time_r, "script": "ui", "bold": True, "size": 30, "color": [220, 252, 231, 255], "x": 962, "y": ry + 65, "align": "right", "valign": "middle"})
-        ry += 150
+        s2["rects"].append({"x": 88, "y": ry, "w": 904, "h": 106, "radius": 20, "fill": [255, 255, 255, 16], "stroke": dot_c, "stroke_w": 2.0})
+        s2["circles"].append({"cx": 138, "cy": ry + 53, "rx": 15, "ry": 15, "fill": dot_c, "stroke": white, "stroke_w": 1.8})
+        s2["texts"].append({"text": title_r, "script": "ui", "bold": True, "size": 27, "color": white, "x": 176, "y": ry + 18, "align": "left"})
+        s2["texts"].append({"text": note_r, "script": "ui", "bold": False, "size": 19, "color": muted, "x": 176, "y": ry + 60, "align": "left"})
+        s2["texts"].append({"text": time_r, "script": "ui", "bold": True, "size": 24, "color": [220, 252, 231, 255], "x": 962, "y": ry + 53, "align": "right", "valign": "middle"})
+        ry += 120
 
     # SCENE 3: Ashubh Alert & Disha Shool
     s3 = _base_chrome(2, "STEP 3 / 4  •  ASHUBH WARNING ZONE", [127, 29, 29, 235], red)
@@ -571,33 +607,38 @@ def _build_scene_overlays(pdata: dict[str, Any], W: int, H: int, tmp_dir: str) -
     s3["rects"].append({"x": 88, "y": 1618, "w": 904, "h": 112, "radius": 22, "fill": [127, 29, 29, 95], "stroke": [252, 165, 165, 200], "stroke_w": 1.6})
     s3["texts"].append({"text": f"DISHA SHOOL & TRAVEL:  {pdata.get('disha_shool', 'Check direction before travel')}", "script": "ui", "bold": True, "size": 24, "color": [254, 226, 226, 255], "x": 112, "y": 1674, "max_w": 856, "align": "center", "valign": "middle"})
 
-    # SCENE 4: Wealth / Investment Action Guide & Sacred Mantra
-    s4 = _base_chrome(3, "STEP 4 / 4  •  WEALTH & MANTRA", [92, 54, 12, 235], acc)
+    # SCENE 4: Full Action Suitability Matrix, Investment & Sacred Mantra
+    s4 = _base_chrome(3, "STEP 4 / 4  •  ACTIONS & MANTRA", [92, 54, 12, 235], acc)
     s4["rects"].extend([
-        {"x": 88, "y": 1152, "w": 286, "h": 134, "radius": 20, "fill": [255, 255, 255, 18], "stroke": emerald, "stroke_w": 1.8},
-        {"x": 397, "y": 1152, "w": 286, "h": 134, "radius": 20, "fill": [255, 255, 255, 18], "stroke": cyan, "stroke_w": 1.8},
-        {"x": 706, "y": 1152, "w": 286, "h": 134, "radius": 20, "fill": [255, 255, 255, 18], "stroke": acc, "stroke_w": 1.8},
-        {"x": 88, "y": 1318, "w": 904, "h": 118, "radius": 22, "fill": [255, 255, 255, 16], "stroke": emerald, "stroke_w": 1.8},
-        {"x": 88, "y": 1466, "w": 904, "h": 262, "radius": 24, "fill": [255, 255, 255, 14], "stroke": acc, "stroke_w": 2.0},
+        {"x": 88, "y": 1136, "w": 286, "h": 116, "radius": 18, "fill": [255, 255, 255, 18], "stroke": emerald, "stroke_w": 1.8},
+        {"x": 397, "y": 1136, "w": 286, "h": 116, "radius": 18, "fill": [255, 255, 255, 18], "stroke": cyan, "stroke_w": 1.8},
+        {"x": 706, "y": 1136, "w": 286, "h": 116, "radius": 18, "fill": [255, 255, 255, 18], "stroke": acc, "stroke_w": 1.8},
+        {"x": 88, "y": 1270, "w": 904, "h": 102, "radius": 20, "fill": [255, 255, 255, 16], "stroke": emerald, "stroke_w": 1.8},
+        {"x": 88, "y": 1390, "w": 904, "h": 170, "radius": 22, "fill": [255, 255, 255, 14], "stroke": cyan, "stroke_w": 1.6},
+        {"x": 88, "y": 1578, "w": 904, "h": 158, "radius": 22, "fill": [255, 255, 255, 14], "stroke": acc, "stroke_w": 2.0},
     ])
     verdict_short = str(inv.get("verdict", "Use Shubh Windows")).split("(")[0].strip().upper()
-    best_win = str(inv.get("best_window", pdata["abhijit"])).strip()
-    if ":" not in best_win:
-        best_win = f"{best_win} Choghadiya  •  {_short_time_range(pdata['abhijit'])}"
+    best_win = f"{chog_str}   •   Abhijit {_short_time_range(pdata['abhijit'])}" if chog_str else str(inv.get("best_window", pdata["abhijit"])).strip()
+    vivah_line = _act_badge("vivah", "Vivah", _short_time_range(pdata["abhijit"]))
+    griha_line = _act_badge("griha", "Griha Pravesh", _short_time_range(pdata["abhijit"]))
+    veh_line = _act_badge("vehicle", "Vehicle & Gold", _short_time_range(pdata["abhijit"]))
+    biz_line = _act_badge("business", "Deals & Travel", _short_time_range(pdata["vijaya_muhurta"]))
     s4["texts"].extend([
-        {"text": f"WEALTH & ACTION GUIDE  •  {verdict_short}", "script": "ui", "bold": True, "size": 31, "color": acc_soft, "x": 84, "y": 1038, "max_w": 912, "align": "center"},
-        {"text": "Optimal timings matched to today's Nakshatra & planetary hour:", "script": "ui", "bold": False, "size": 24, "color": muted, "x": 84, "y": 1094, "max_w": 912, "align": "center"},
-        {"text": "GOLD / BULLION", "script": "ui", "bold": True, "size": 20, "color": acc_soft, "x": 88, "y": 1172, "max_w": 286, "align": "center"},
-        {"text": str(inv.get("gold_rating", "Auspicious")), "script": "ui", "bold": True, "size": 26, "color": white, "x": 100, "y": 1212, "max_w": 262, "align": "center"},
-        {"text": "PROPERTY", "script": "ui", "bold": True, "size": 20, "color": [165, 243, 252, 255], "x": 397, "y": 1172, "max_w": 286, "align": "center"},
-        {"text": str(inv.get("property_rating", "Shubh Span")), "script": "ui", "bold": True, "size": 26, "color": white, "x": 409, "y": 1212, "max_w": 262, "align": "center"},
-        {"text": "BUSINESS DEALS", "script": "ui", "bold": True, "size": 20, "color": acc_soft, "x": 706, "y": 1172, "max_w": 286, "align": "center"},
-        {"text": str(inv.get("business_rating", "Favorable")), "script": "ui", "bold": True, "size": 26, "color": white, "x": 718, "y": 1212, "max_w": 262, "align": "center"},
-        {"text": "BEST INVEST & ACTION WINDOW", "script": "ui", "bold": True, "size": 20, "color": [167, 243, 208, 255], "x": 88, "y": 1336, "max_w": 904, "align": "center"},
-        {"text": best_win, "script": "ui", "bold": True, "size": 30, "color": white, "x": 88, "y": 1372, "max_w": 904, "align": "center"},
-        {"text": th["mantra"], "script": "indic", "bold": True, "size": 46, "color": acc_soft, "x": 104, "y": 1492, "max_w": 872, "align": "center"},
-        {"text": th["mantra_translit"], "script": "ui", "bold": True, "size": 28, "color": white, "x": 104, "y": 1568, "max_w": 872, "align": "center"},
-        {"text": th["remedy"], "script": "ui", "bold": False, "size": 24, "color": muted, "x": 118, "y": 1622, "max_w": 844, "align": "center"},
+        {"text": f"ACTIONS & WEALTH  •  {verdict_short}", "script": "ui", "bold": True, "size": 30, "color": acc_soft, "x": 84, "y": 1034, "max_w": 912, "align": "center"},
+        {"text": "Live Suitability & Choghadiya Ratings from DivyaMangalam.com:", "script": "ui", "bold": False, "size": 22, "color": muted, "x": 84, "y": 1086, "max_w": 912, "align": "center"},
+        {"text": "GOLD / BULLION", "script": "ui", "bold": True, "size": 18, "color": acc_soft, "x": 88, "y": 1152, "max_w": 286, "align": "center"},
+        {"text": str(inv.get("gold_rating", "Auspicious")), "script": "ui", "bold": True, "size": 23, "color": white, "x": 100, "y": 1188, "max_w": 262, "align": "center"},
+        {"text": "PROPERTY", "script": "ui", "bold": True, "size": 18, "color": [165, 243, 252, 255], "x": 397, "y": 1152, "max_w": 286, "align": "center"},
+        {"text": str(inv.get("property_rating", "Shubh Span")), "script": "ui", "bold": True, "size": 23, "color": white, "x": 409, "y": 1188, "max_w": 262, "align": "center"},
+        {"text": "BUSINESS DEALS", "script": "ui", "bold": True, "size": 18, "color": acc_soft, "x": 706, "y": 1152, "max_w": 286, "align": "center"},
+        {"text": str(inv.get("business_rating", "Favorable")), "script": "ui", "bold": True, "size": 23, "color": white, "x": 718, "y": 1188, "max_w": 262, "align": "center"},
+        {"text": "BEST INVEST & ACTION WINDOW", "script": "ui", "bold": True, "size": 18, "color": [167, 243, 208, 255], "x": 88, "y": 1284, "max_w": 904, "align": "center"},
+        {"text": best_win, "script": "ui", "bold": True, "size": 23, "color": white, "x": 104, "y": 1316, "max_w": 872, "align": "center"},
+        {"text": "LIFE ACTION SUITABILITY MATRIX", "script": "ui", "bold": True, "size": 19, "color": [165, 243, 252, 255], "x": 88, "y": 1398, "max_w": 904, "align": "center"},
+        {"text": f"{vivah_line}   •   {griha_line}", "script": "ui", "bold": True, "size": 20, "color": white, "x": 106, "y": 1444, "max_w": 868, "align": "center"},
+        {"text": f"{veh_line}   •   {biz_line}", "script": "ui", "bold": True, "size": 20, "color": muted, "x": 106, "y": 1492, "max_w": 868, "align": "center"},
+        {"text": th["mantra"], "script": "indic", "bold": True, "size": 38, "color": acc_soft, "x": 104, "y": 1598, "max_w": 872, "align": "center"},
+        {"text": th["mantra_translit"], "script": "ui", "bold": True, "size": 24, "color": white, "x": 104, "y": 1662, "max_w": 872, "align": "center"},
     ])
 
     return _uch.render_rgba_layers([s1, s2, s3, s4], W, H, os.path.join(tmp_dir, "wpf_cards"))

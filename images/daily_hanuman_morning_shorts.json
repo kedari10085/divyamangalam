@@ -1,0 +1,17 @@
+{
+  "deity_key": "hanuman",
+  "deity_name": "Lord Hanuman (Bajrangbali)",
+  "date_str": "2026-12-15",
+  "slot": "morning",
+  "song_index": 3,
+  "song_id": "ramayana_bhakti",
+  "song_title": "SRI RAMA & SUNDARKAND CHANT",
+  "stotram_native": "॥ श्री राम जय राम जय जय राम ॥",
+  "music_file": "ramayan_5min_musical.mp3",
+  "audio_start_sec": 12,
+  "motion_clips": [
+    "hanuman_motion_1.mp4"
+  ],
+  "output_mp4": "c:\\Users\\kedar\\Downloads\\DivyaMangalam\\images\\daily_hanuman_morning_shorts.mp4",
+  "size_mb": 19.89
+}

@@ -17,7 +17,7 @@
   "tithi": "Shashthi (Shukla Paksha)",
   "nakshatra": "Dhanishtha (Pada 4)",
   "yoga": "Harshana",
-  "disha_shool": "Avoid Rahu Kaal before travel",
+  "disha_shool": "Disha Shool: Avoid traveling towards North (उत्तर) today. (Consume jaggery (gud) before travel).",
   "sunrise_h": 6.433333333333334,
   "sunset_h": 17.716666666666665,
   "clock_segments": [
@@ -163,6 +163,44 @@
     "card_line_2": "Best Invest Window: Amrit (10:40 AM – 12:05 PM)",
     "audio_advice": "For financial decisions and investments today: Gold purchase is rated Auspicious, Property is Avoid, and Business deals are Avoid. The cleanest daytime investment windows are Amrit Choghadiya from 10:40 AM – 12:05 PM, and Abhijit Muhurta from 11:42 AM – 12:27 PM. Strictly avoid major financial commitments during Rahu Kaal from 2:54 PM – 4:18 PM."
   },
+  "actions": [
+    {
+      "id": "vivah",
+      "name": "💍 Vivah (Marriage)",
+      "status": "shubh",
+      "bestTime": "Abhijit Muhurta (11:42 AM – 12:27 PM)",
+      "note": "Favorable lunar alignment with Shatabhisha Nakshatra. Ideal during Abhijit window."
+    },
+    {
+      "id": "griha",
+      "name": "🏡 Griha Pravesh (Housewarming)",
+      "status": "caution",
+      "bestTime": "Morning window or Abhijit (11:42 AM – 12:27 PM)",
+      "note": "Strictly avoid Rahu Kaal (2:54 PM – 4:18 PM)."
+    },
+    {
+      "id": "vehicle",
+      "name": "🚗 Vehicle & Gold Purchase",
+      "status": "shubh",
+      "bestTime": "Abhijit Muhurta (11:42 AM – 12:27 PM)",
+      "note": "Dynamic Shatabhisha star is highly praised for vehicle delivery and investments."
+    },
+    {
+      "id": "business",
+      "name": "💼 Business Deals & Contracts",
+      "status": "shubh",
+      "bestTime": "Abhijit (11:42 AM – 12:27 PM) or Vijaya (1:57 PM – 2:42 PM)",
+      "note": "Optimal for agreements and launches. Never sign during Rahu Kaal."
+    },
+    {
+      "id": "travel",
+      "name": "✈️ Travel & Departures",
+      "status": "caution",
+      "bestTime": "After Rahu Kaal & Yamagandam pass",
+      "note": "Disha Shool: Avoid traveling towards North (उत्तर) today. (Consume jaggery (gud) before travel)."
+    }
+  ],
+  "overall_score": 50,
   "panchang_source": "divyamangalam.com_live",
   "deity_name": "Lord Hanuman (Bajrangbali)",
   "mantra": "॥ ॐ हं हनुमते नमः ॥"

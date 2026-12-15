@@ -134,7 +134,57 @@ def upload_youtube_short(video_path, title, description, tags):
         print(f"⚠️ YouTube upload error: {e}")
         return False
 
-def run_panchang_reel_step(target_date_str, do_publish=True):
+def _load_daily_panchang_json(target_date_str):
+    for cand in [os.path.join(BASE_DIR, "images", f"panchang_{target_date_str}.json"), os.path.join(BASE_DIR, "images", "panchang_today.json")]:
+        if os.path.exists(cand):
+            try:
+                with open(cand, "r", encoding="utf-8") as pf:
+                    loaded = json.load(pf)
+                if loaded.get("date_str") == target_date_str:
+                    return loaded
+            except Exception:
+                pass
+    try:
+        if BASE_DIR not in sys.path:
+            sys.path.insert(0, BASE_DIR)
+        import fetch_live_panchang
+        return fetch_live_panchang.get_live_muhurat_data(datetime.date.fromisoformat(target_date_str)) or {}
+    except Exception:
+        return {}
+
+
+def _format_full_panchang_block(p):
+    chog = p.get("choghadiya_good") or []
+    chog_str = ", ".join(f"{c.get('label')} ({c.get('range')})" for c in chog if isinstance(c, dict)) or "See divyamangalam.com"
+    acts = p.get("actions") or []
+    acts_lines = []
+    for a in acts:
+        if isinstance(a, dict):
+            st = "Auspicious" if a.get("status") == "shubh" else "Caution"
+            extra = f" — {a.get('note')}" if a.get("id") == "travel" and a.get("note") else ""
+            acts_lines.append(f"• {a.get('name', '')} [{st}]: {a.get('bestTime', '')}{extra}")
+    acts_block = ("\n🎯 ACTION SUITABILITY:\n" + "\n".join(acts_lines)) if acts_lines else ""
+    inv = p.get("investment") or {}
+    return (
+        f"📅 LIVE PANCHANG TIMINGS (divyamangalam.com):\n"
+        f"• Sunrise: {p.get('sunrise', 'See site')} | Sunset: {p.get('sunset', 'See site')}\n"
+        f"• Tithi: {p.get('tithi_live') or p.get('tithi', 'Today')}\n"
+        f"• Nakshatra: {p.get('nakshatra_live') or p.get('nakshatra', 'Today')}\n"
+        f"• Yoga: {p.get('yoga_live') or p.get('yoga', 'Auspicious')} | Karana: {p.get('karana', 'Shubha')}\n"
+        f"• Moon Rashi: {p.get('moon_rashi', 'Check site')} | Day Score: {p.get('overall_score', 'See site')}/100\n"
+        f"• Brahma Muhurta: {p.get('brahma_muhurta', 'Early Morning')}\n"
+        f"• Abhijit Muhurta: {p.get('abhijit', 'Noon')}\n"
+        f"• Vijaya Muhurta: {p.get('vijaya_muhurta', 'Afternoon')} | Godhuli: {p.get('godhuli_muhurta', 'Sunset')}\n"
+        f"• Good Choghadiya: {chog_str}\n"
+        f"• Rahu Kaal (Avoid): {p.get('rahu_kaal', 'See site')}\n"
+        f"• Yamagandam (Avoid): {p.get('yamagandam', 'See site')}\n"
+        f"• Gulika Kalam: {p.get('gulika', 'See site')}\n"
+        f"💰 Investment: {inv.get('best_window') or p.get('abhijit', 'See site')} ({inv.get('verdict', 'Check Choghadiya')})"
+        f"{acts_block}"
+    )
+
+
+def run_panchang_reel_step(target_date_str, do_publish=True, publish_target="all"):
     """Generates and publishes today's Vedic Panchang Reel."""
     print("\n" + "="*60)
     print("🌅 [STAGE 1] GENERATING DAILY VEDIC PANCHANG REEL")
@@ -149,76 +199,53 @@ def run_panchang_reel_step(target_date_str, do_publish=True):
         print("❌ Error: Panchang reel not found at expected path")
         return False
 
-    raw_url = f"https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_calendar_reel_today.mp4"
+    git_push_assets(
+        ["images/daily_calendar_reel_today.mp4", f"images/panchang_reel_{target_date_str}.mp4", f"images/panchang_{target_date_str}.json", "images/panchang_today.json"],
+        f"feat(reel): auto-generate full panchang reel for {target_date_str} [skip ci]"
+    )
 
     if do_publish:
-        git_push_assets(["images/daily_calendar_reel_today.mp4", "images/panchang_reel_*.mp4"], f"feat(reel): auto-generate panchang reel for {target_date_str} [skip ci]")
-        
-        # Instagram
-        insta_script = os.path.join(BASE_DIR, "instagram-agent", "publish_dynamic_calendar_reel.js")
-        if os.path.exists(insta_script):
-            try:
-                subprocess.run(["node", insta_script, target_date_str], check=True)
-            except Exception as e:
-                print(f"⚠️ Instagram Panchang publish error: {e}")
-
-        # YouTube (with canonical live Panchang timings matching divyamangalam.com)
-        p = {}
-        for cand in [os.path.join(BASE_DIR, "images", f"panchang_{target_date_str}.json"), os.path.join(BASE_DIR, "images", "panchang_today.json")]:
-            if os.path.exists(cand):
+        if publish_target in ("all", "instagram"):
+            insta_script = os.path.join(BASE_DIR, "instagram-agent", "publish_dynamic_calendar_reel.js")
+            if os.path.exists(insta_script):
                 try:
-                    with open(cand, "r", encoding="utf-8") as pf:
-                        loaded = json.load(pf)
-                    if loaded.get("date_str") == target_date_str:
-                        p = loaded
-                        break
-                except Exception:
-                    pass
+                    subprocess.run(["node", insta_script, target_date_str], check=True)
+                except Exception as e:
+                    print(f"⚠️ Instagram Panchang publish error: {e}")
 
+        p = _load_daily_panchang_json(target_date_str)
         day_vedic = p.get("day_vedic") or p.get("vara") or "Daily"
         day_en = p.get("day_en") or p.get("day_name") or ""
         deity_name = (p.get("deity") or {}).get("deity_name") or (p.get("deity") or {}).get("name") or p.get("deity_name") or "Sacred Deity"
         speciality = (p.get("speciality") or {}).get("title") or "Daily Vedic Auspicious Observance"
-        invest = p.get("investment") or {}
-        best_invest = invest.get("best_window") or p.get("amrit_kaal") or p.get("abhijit") or "See divyamangalam.com"
-        invest_verdict = invest.get("verdict") or "Check Choghadiya"
 
-        upload_youtube_short(
-            video_path,
-            title=f"🕉️ {day_vedic} Vedic Calendar ({target_date_str}) • Best Invest & Muhurat | Divya Mangalam #Shorts"[:100],
-            description=(
-                f"🕉️ Today's Live Vedic Calendar & Shubh Muhurat — {target_date_str} ({day_vedic} / {day_en})\n"
-                f"✨ Day Speciality: {speciality}\n"
-                f"🙏 Presiding Deity: {deity_name}\n\n"
-                f"📅 LIVE PANCHANG TIMINGS (divyamangalam.com):\n"
-                f"• Sunrise: {p.get('sunrise', 'See site')} | Sunset: {p.get('sunset', 'See site')}\n"
-                f"• Tithi: {p.get('tithi', 'Today')}\n"
-                f"• Nakshatra: {p.get('nakshatra', 'Today')}\n"
-                f"• Yoga: {p.get('yoga', 'Auspicious')}\n"
-                f"• Brahma Muhurta: {p.get('brahma_muhurta', 'Early Morning')}\n"
-                f"• Abhijit Muhurta: {p.get('abhijit', 'Noon')}\n"
-                f"• Vijaya Muhurta: {p.get('vijaya_muhurta', 'Afternoon')}\n"
-                f"• Rahu Kaal (Avoid): {p.get('rahu_kaal', 'See site')}\n"
-                f"• Yamagandam (Avoid): {p.get('yamagandam', 'See site')}\n"
-                f"• Gulika Kalam: {p.get('gulika', 'See site')}\n\n"
-                f"💰 DAILY INVESTMENT & AUSPICIOUS TIMINGS:\n"
-                f"• Best Window: {best_invest}\n"
-                f"• Guidance: {invest_verdict}\n\n"
-                f"🌐 Live Clock, Full Panchang & Free Kundli: https://divyamangalam.com\n"
-                f"📲 Instagram: @divyamangalam.info • YouTube: @divyamangalaminfo\n\n"
-                f"#Shorts #DailyPanchang #VedicCalendar #ShubhMuhurat #BestTimeToInvest #RahuKaal #SanatanaDharma #DivyaMangalam"
-            ),
-            tags=["Daily Panchang", "Vedic Calendar", "Shubh Muhurat", "Best Time To Invest", "Rahu Kaal", "Sanatana Dharma", "Divya Mangalam", "Shorts"]
-        )
+        if publish_target in ("all", "youtube"):
+            upload_youtube_short(
+                video_path,
+                title=f"🕉️ {day_vedic} Vedic Calendar ({target_date_str}) • Full Muhurat & Actions | Divya Mangalam #Shorts"[:100],
+                description=(
+                    f"🕉️ Today's Live Vedic Calendar & Full Action Matrix — {target_date_str} ({day_vedic} / {day_en})\n"
+                    f"✨ Day Speciality: {speciality}\n"
+                    f"🙏 Presiding Deity: {deity_name}\n\n"
+                    f"{_format_full_panchang_block(p)}\n\n"
+                    f"🌐 Live Clock, Full Panchang & Free Kundli: https://divyamangalam.com\n"
+                    f"📲 Instagram: @divyamangalam.info • YouTube: @divyamangalaminfo\n\n"
+                    f"#Shorts #DailyPanchang #VedicCalendar #ShubhMuhurat #BestTimeToInvest #RahuKaal #SanatanaDharma #DivyaMangalam"
+                ),
+                tags=["Daily Panchang", "Vedic Calendar", "Shubh Muhurat", "Best Time To Invest", "Rahu Kaal", "Sanatana Dharma", "Divya Mangalam", "Shorts"]
+            )
     return True
 
-def run_deity_dance_step(deity_key, target_date_str, do_publish=True):
-    """Generates and publishes today's Presiding Deity Sacred Cosmic Motion Video."""
+def run_deity_dance_step(deity_key, target_date_str, do_publish=True, publish_target="all", slot="morning"):
+    """Generates and publishes today's Presiding Deity Sacred Cosmic Motion Video (slot-distinct song version)."""
     print("\n" + "="*60)
-    print(f"🕉️ [STAGE 2] GENERATING {deity_key.upper()} SACRED MOTION VIDEO")
+    print(f"🕉️ [STAGE 2] GENERATING {deity_key.upper()} SACRED MOTION VIDEO ({slot.upper()} VERSION)")
     print("="*60)
 
-    output_video = os.path.join(BASE_DIR, "images", f"daily_{deity_key}_motion_shorts.mp4")
+    slot_video_rel = f"images/daily_{deity_key}_{slot}_shorts.mp4"
+    slot_video = os.path.join(BASE_DIR, slot_video_rel)
+    latest_video_rel = f"images/daily_{deity_key}_motion_shorts.mp4"
+    latest_video = os.path.join(BASE_DIR, latest_video_rel)
     render_script = os.path.join(BASE_DIR, "generate_pure_music_dance_video.py")
 
     cmd = [
@@ -227,15 +254,20 @@ def run_deity_dance_step(deity_key, target_date_str, do_publish=True):
         "--mode", "shorts",
         "--duration", "60.0",
         "--date", target_date_str,
-        "--out", output_video
+        "--slot", slot,
+        "--out", slot_video
     ]
     subprocess.run(cmd, check=True)
 
-    meta_path = os.path.splitext(output_video)[0] + ".json"
+    import shutil
+    shutil.copyfile(slot_video, latest_video)
+    slot_meta_path = os.path.splitext(slot_video)[0] + ".json"
+    latest_meta_path = os.path.splitext(latest_video)[0] + ".json"
     song_meta = {}
-    if os.path.exists(meta_path):
+    if os.path.exists(slot_meta_path):
+        shutil.copyfile(slot_meta_path, latest_meta_path)
         try:
-            with open(meta_path, encoding="utf-8") as mf:
+            with open(slot_meta_path, encoding="utf-8") as mf:
                 song_meta = json.load(mf)
         except Exception:
             pass
@@ -243,36 +275,41 @@ def run_deity_dance_step(deity_key, target_date_str, do_publish=True):
     song_title = song_meta.get("song_title") or f"{deity_key.capitalize()} Sacred Stotram"
     stotram_native = song_meta.get("stotram_native") or ""
     deity_display = song_meta.get("deity_name") or deity_key.capitalize()
+    slot_label = "Morning Darshan" if slot == "morning" else "Sandhya Evening Darshan"
+    raw_url = f"https://raw.githubusercontent.com/kedari10085/divyamangalam/main/{slot_video_rel}"
 
-    raw_url = f"https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_{deity_key}_motion_shorts.mp4"
+    git_push_assets(
+        [slot_video_rel, latest_video_rel, f"images/daily_{deity_key}_{slot}_shorts.json", f"images/daily_{deity_key}_motion_shorts.json"],
+        f"feat(deity): auto-generate {deity_key} {slot} ({song_title}) motion reel for {target_date_str} [skip ci]"
+    )
 
     if do_publish:
-        git_push_assets([f"images/daily_{deity_key}_motion_shorts.mp4"], f"feat(deity): auto-generate {deity_key} ({song_title}) motion reel for {target_date_str} [skip ci]")
-
+        p = _load_daily_panchang_json(target_date_str)
         caption = (
-            f"🕉️ Divya Mangalam — Daily 3D Divine Motion & Sacred Devotion\n"
+            f"🕉️ Divya Mangalam — {slot_label} & Sacred Devotion\n"
             f"📅 {target_date_str}\n"
             f"🙏 Presiding Deity: {deity_display}\n"
-            f"🎶 Stotram: {song_title} {stotram_native}\n"
+            f"🎶 Stotram Version: {song_title} {stotram_native}\n"
             f"✦ ──────────────────────── ✦\n"
-            f"Experience pure sacred chanting and divine animated cosmic darshan.\n"
-            f"May divine blessings remove all obstacles, grant inner peace, and bring radiant joy to your life.\n\n"
+            f"{_format_full_panchang_block(p)}\n\n"
             f"🌐 Explore Live Vedic Clock, Daily Panchang & Tools: https://divyamangalam.com\n"
             f"🔔 Follow @divyamangalam.info • YouTube: @divyamangalaminfo\n\n"
             f"#Shorts #{deity_key.capitalize()} #SanatanaDharma #VedicChanting #SpiritualReels #DivyaMangalam #Bhakti"
         )
 
-        publish_instagram_reel(raw_url, caption)
+        if publish_target in ("all", "instagram"):
+            publish_instagram_reel(raw_url, caption)
 
-        upload_youtube_short(
-            output_video,
-            title=f"🕉️ {song_title} — {deity_display} Animated Darshan ({target_date_str}) #Shorts",
-            description=caption,
-            tags=[deity_key.capitalize(), song_title, "Divya Mangalam", "Shorts", "Vedic Chanting", "Sanatana Dharma", "Daily Darshan", "Bhakti"]
-        )
+        if publish_target in ("all", "youtube"):
+            upload_youtube_short(
+                slot_video,
+                title=f"🕉️ {song_title} ({slot_label}) — {deity_display} ({target_date_str}) #Shorts"[:100],
+                description=caption,
+                tags=[deity_key.capitalize(), song_title, slot_label, "Divya Mangalam", "Shorts", "Vedic Chanting", "Sanatana Dharma", "Daily Darshan", "Bhakti"]
+            )
     return True
 
-def run_darshan_reel_step(deity_key, target_date_str, do_publish=True):
+def run_darshan_reel_step(deity_key, target_date_str, do_publish=True, publish_target="all"):
     """Generates and publishes early morning Subh Muhurat Darshan Reel."""
     print("\n" + "="*60)
     print(f"🌅 [STAGE 3] GENERATING {deity_key.upper()} SUBH MUHURAT DARSHAN REEL")
@@ -291,51 +328,31 @@ def run_darshan_reel_step(deity_key, target_date_str, do_publish=True):
     subprocess.run(cmd, check=True)
 
     raw_url = f"https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/subh_muhurat_{deity_key}_{target_date_str}.mp4"
+    git_push_assets([f"images/subh_muhurat_{deity_key}_{target_date_str}.mp4"], f"feat(darshan): auto-generate {deity_key} subh muhurat reel for {target_date_str} [skip ci]")
 
     if do_publish:
-        git_push_assets([f"images/subh_muhurat_{deity_key}_{target_date_str}.mp4"], f"feat(darshan): auto-generate {deity_key} subh muhurat reel for {target_date_str} [skip ci]")
-
-        # Fetch canonical live Nellore timings matching divyamangalam.com
-        live_data = {}
-        try:
-            if BASE_DIR not in sys.path:
-                sys.path.insert(0, BASE_DIR)
-            import fetch_live_panchang
-            live_data = fetch_live_panchang.get_live_muhurat_data(datetime.date.fromisoformat(target_date_str)) or {}
-        except Exception as e:
-            print(f"⚠️ Darshan caption live lookup warning: {e}")
-
-        brahma_str = live_data.get("brahma_muhurta") or "See divyamangalam.com"
-        abhijit_str = live_data.get("abhijit") or "See divyamangalam.com"
-        amrit_str = str(live_data.get("amrit_kaal") or "See divyamangalam.com").split("(")[0].strip()
-        rahu_str = live_data.get("rahu_kaal") or "See divyamangalam.com"
-        yama_str = live_data.get("yamagandam") or "See divyamangalam.com"
-
+        live_data = _load_daily_panchang_json(target_date_str)
         caption = (
-            f"🌅 Subh Muhurat Morning Darshan & Blessings\n"
+            f"🌅 Subh Muhurat Morning Darshan & Full Vedic Blessings\n"
             f"📅 {target_date_str} (Live Timings from divyamangalam.com)\n"
             f"✦ ──────────────────────── ✦\n"
-            f"✨ Auspicious Timings Today:\n"
-            f"• Brahma Muhurta: {brahma_str} (Ideal for Sadhana)\n"
-            f"• Abhijit Muhurta: {abhijit_str} (All Auspicious Beginnings)\n"
-            f"• Amrit Kaal: {amrit_str}\n\n"
-            f"⚠️ Caution Windows (Avoid New Beginnings):\n"
-            f"• Rahu Kaal: {rahu_str}\n"
-            f"• Yamagandam: {yama_str}\n\n"
+            f"{_format_full_panchang_block(live_data)}\n\n"
             f"Start your day with divine sanctum darshan and supreme sacred vibrations.\n\n"
             f"🌐 Free Vedic Kundli, Panchang & Shubh Muhurat: https://divyamangalam.com\n"
             f"Follow @divyamangalam.info • YouTube: @divyamangalaminfo\n\n"
             f"#SubhMuhurat #BrahmaMuhurta #AbhijitMuhurta #RahuKaal #{deity_key.capitalize()} #DailyDarshan #SpiritualMorning #DivyaMangalam"
         )
 
-        publish_instagram_reel(raw_url, caption)
+        if publish_target in ("all", "instagram"):
+            publish_instagram_reel(raw_url, caption)
 
-        upload_youtube_short(
-            output_video,
-            title=f"🌅 Shubh Muhurat Morning Darshan & Divine Blessings ({target_date_str}) #Shorts",
-            description=caption,
-            tags=["Subh Muhurat", "Brahma Muhurta", deity_key.capitalize(), "Divya Mangalam", "Shorts", "Morning Prayer"]
-        )
+        if publish_target in ("all", "youtube"):
+            upload_youtube_short(
+                output_video,
+                title=f"🌅 Shubh Muhurat Morning Darshan & Divine Blessings ({target_date_str}) #Shorts"[:100],
+                description=caption,
+                tags=["Subh Muhurat", "Brahma Muhurta", deity_key.capitalize(), "Divya Mangalam", "Shorts", "Morning Prayer"]
+            )
     return True
 
 def run_full_length_video(mode, do_publish=True, publish_target="all"):
@@ -427,6 +444,7 @@ def main():
     ])
     parser.add_argument("--deity", type=str, default="auto")
     parser.add_argument("--publish", type=str, default="all", choices=["all", "instagram", "youtube", "none"])
+    parser.add_argument("--slot", type=str, default="auto", choices=["auto", "morning", "evening"])
     parser.add_argument("--date", type=str, default=None)
     args = parser.parse_args()
 
@@ -435,6 +453,8 @@ def main():
         tdate = datetime.datetime.strptime(args.date, "%Y-%m-%d").date()
     else:
         tdate = ist_now.date()
+
+    active_slot = ("morning" if ist_now.hour < 14 else "evening") if args.slot == "auto" else args.slot
 
     target_date_str = tdate.strftime("%Y-%m-%d")
     weekday_idx = tdate.weekday()
@@ -446,6 +466,7 @@ def main():
     print("==================================================================")
     print("🕉️ DIVYA MANGALAM — CLOUD SUBH MUHURAT VIDEO & PUBLISHING ENGINE")
     print(f"Date (IST):        {target_date_str} ({vara_name} / {tdate.strftime('%A')})")
+    print(f"Slot:              {active_slot.upper()}")
     print(f"Presiding Deity:   {deity_name} ({active_deity.upper()})")
     print(f"Mode:              {args.mode}")
     print(f"Auto-Publish:      {args.publish}")
@@ -463,14 +484,15 @@ def main():
         print("\n🎉 [COMPLETED] Full Length Video Execution Finished Successfully!")
         return
 
-    if args.mode in ["all", "panchang"]:
-        run_panchang_reel_step(target_date_str, do_publish=do_publish)
+    # In evening 'all' slot, keep the morning calendar reel unless missing for today, and focus on generating a DISTINCT evening song version!
+    if args.mode == "panchang" or (args.mode == "all" and (active_slot == "morning" or not os.path.exists(os.path.join(BASE_DIR, "images", f"panchang_reel_{target_date_str}.mp4")))):
+        run_panchang_reel_step(target_date_str, do_publish=do_publish, publish_target=args.publish)
 
     if args.mode in ["all", "deity"]:
-        run_deity_dance_step(active_deity, target_date_str, do_publish=do_publish)
+        run_deity_dance_step(active_deity, target_date_str, do_publish=do_publish, publish_target=args.publish, slot=active_slot)
 
-    if args.mode in ["all", "darshan"]:
-        run_darshan_reel_step(active_deity, target_date_str, do_publish=do_publish)
+    if args.mode == "darshan" or (args.mode == "all" and (active_slot == "morning" or not os.path.exists(os.path.join(BASE_DIR, "images", f"subh_muhurat_{active_deity}_{target_date_str}.mp4")))):
+        run_darshan_reel_step(active_deity, target_date_str, do_publish=do_publish, publish_target=args.publish)
 
     print("\n🎉 [COMPLETED] Cloud Subh Muhurat Pipeline Execution Finished Successfully!")
 
