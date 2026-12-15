@@ -1074,10 +1074,6 @@ Instagram: @divyamangalam.info
       console.warn(`[WARNING] Failed to generate local clock reel (${err.message}), falling back to CDN asset.`);
     }
     videoUrl = 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/clock_reel.mp4';
-    const datedPanchangRel = `images/panchang_reel_${dateStr}.mp4`;
-    videoUrl = fs.existsSync(path.join(__dirname, '..', datedPanchangRel))
-      ? `https://raw.githubusercontent.com/kedari10085/divyamangalam/main/${datedPanchangRel}`
-      : 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/daily_calendar_reel_today.mp4';
     imageUrl = 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/clock_darshan.jpg';
     caption = buildMuhuratCaption(dateStr, panchang, istDate);
   } else if (effectiveType === 'muhurat' || effectiveType === 'clock') {
