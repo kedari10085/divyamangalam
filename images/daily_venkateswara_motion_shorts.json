@@ -1,16 +1,18 @@
 {
   "deity_key": "venkateswara",
   "deity_name": "Lord Venkateswara (Govinda)",
-  "date_str": "2026-12-10",
-  "song_index": 2,
-  "song_id": "govinda_namalu",
-  "song_title": "SRINIVASA GOVINDA NAMALU",
-  "stotram_native": "॥ श्री गोविन्द नामालु ॥",
-  "music_file": "venkateswara_govinda_namalu.mp3",
+  "date_str": "2026-12-17",
+  "slot": "morning",
+  "song_index": 3,
+  "song_id": "brahmamokkate_veena",
+  "song_title": "ANNAMAYYA BRAHMAMOKKATE",
+  "stotram_native": "॥ బ్రహ్మమొక్కటే పరబ్రహ్మమొక్కటే ॥",
+  "music_file": "brahmamokkate_veena.mp3",
+  "audio_start_sec": 0,
   "motion_clips": [
-    "venkateswara_motion_1.mp4",
-    "venkateswara_motion_2.mp4"
+    "krishna_motion_1.mp4",
+    "venkateswara_motion_1.mp4"
   ],
-  "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_venkateswara_motion_shorts.mp4",
-  "size_mb": 16.52
+  "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_venkateswara_morning_shorts.mp4",
+  "size_mb": 21.18
 }
