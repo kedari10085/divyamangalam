@@ -1104,13 +1104,18 @@ Instagram: @divyamangalam.info
     console.log(`[INFO] Building Sacred Upasana & Epic Scripture Spotlight Reel...`);
     caption = buildPuranCaption(dateStr);
     const puranVideos = [
+      'images/achyutam_keshavam_leela_reel.mp4',
+      'images/kalabhairava_kashi_reel.mp4',
+      'images/ashtalakshmi_vaibhavam_reel.mp4',
       'images/hanuman_katha_reel_today.mp4',
       'images/brahmamokkate_annamayya_instagram_reel.mp4',
       'images/koti_deepotsavam_18_lingas_instagram.mp4',
       'images/durga_aigiri_nandini_5min_instagram.mp4'
     ];
     const dayIdx = Math.floor(istDate.getTime() / 86400000);
-    const pickedPuran = puranVideos[dayIdx % puranVideos.length];
+    const existingPuran = puranVideos.filter(rel => fs.existsSync(path.join(__dirname, '..', rel)));
+    const pool = existingPuran.length ? existingPuran : puranVideos;
+    const pickedPuran = pool[dayIdx % pool.length];
     videoUrl = `https://raw.githubusercontent.com/kedari10085/divyamangalam/main/${pickedPuran}`;
     imageUrl = 'https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/puran_darshan.jpg';
   } else if (effectiveType === 'marriage_muhurat' || effectiveType === 'marriage') {

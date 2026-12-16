@@ -123,6 +123,27 @@ DEITY_CATALOG: dict[str, dict[str, Any]] = {
                 ],
             },
             {
+                "id": "kalabhairava_ashtakam",
+                "title": "KALABHAIRAVA ASHTAKAM (KASHI)",
+                "stotram_native": "॥ श्री कालभैरव अष्टकम् ॥",
+                "music": "popular/kalabhairava_ashtakam_pd.mp3",
+                "audio_start_sec": 16,
+                "yt_fallback": "",
+                "motion_clips": ["shiva_motion_2.mp4", "shiva_motion_1.mp4"],
+                "story_scenes": [
+                    "unique/kashi_1_ghat_aarti.jpg",
+                    "unique/kashi_2_kalabhairava.jpg",
+                    "unique/kashi_3_kalachakra.jpg",
+                    "unique/kashi_4_lingam_abhishekam.jpg",
+                ],
+                "verses": [
+                    ("देवराजसेव्यमानपावनाङ्घ्रिपङ्कजम्", "Devaraja Sevyamana Pavananghri Pankajam", "Adored by celestial kings at ancient Kashi's sacred ghats"),
+                    ("भानुकोटिभास्वरं भवाब्धितारकं परम्", "Bhanukoti Bhasvaram Bhavabdhi Tarakam Param", "Radiant as a crore suns, fearless Savior across samsara"),
+                    ("धर्मसेतुपालकं त्वधर्ममार्गनाशकम्", "Dharmasetu Palakam Tvadharmamarga Nashakam", "Guardian of cosmic Dharma and master of the Kala Chakra"),
+                    ("काशीपुराधिनाथ कालभैरवं भजे", "Kashipuradhinatha Kalabhairavam Bhaje", "We worship Lord Kalabhairava, Sovereign Protector of Kashi"),
+                ],
+            },
+            {
                 "id": "shiva_panchakshari",
                 "title": "SHIVA PANCHAKSHARI STOTRAM",
                 "stotram_native": "॥ श्री शिवपञ्चाक्षर स्तोत्रम् ॥",
@@ -135,6 +156,42 @@ DEITY_CATALOG: dict[str, dict[str, Any]] = {
                     ("भस्माङ्गरागाय महेश्वराय", "Bhasmangaragaya Maheshvaraya", "Radiant with sacred vibhuti, Supreme Lord Maheshvara"),
                     ("नित्याय शुद्धाय दिगम्बराय", "Nityaya Shuddhaya Digambaraya", "Eternal, pure, and infinite as the cosmic sky"),
                     ("तस्मै नकाराय नमः शिवाय", "Tasmai Nakaraya Namah Shivaya", "Salutations to Lord Shiva embodied in sacred Na-Ma-Shi-Va-Ya"),
+                ],
+            },
+            {
+                "id": "maha_mrityunjaya_popular",
+                "title": "MAHA MRITYUNJAYA MANTRA",
+                "stotram_native": "॥ ॐ त्र्यम्बकं यजामहे ॥",
+                "music": "popular/maha_mrityunjaya_popular.mp3",
+                "audio_start_sec": 0,
+                "yt_fallback": "",
+                "motion_clips": ["shiva_motion_1.mp4", "shiva_motion_2.mp4"],
+                "story_scenes": [
+                    "unique/kashi_4_lingam_abhishekam.jpg",
+                    "shiva_kailash.jpg",
+                    "unique/kashi_3_kalachakra.jpg",
+                    "unique/kashi_5_dawn_ghat.jpg",
+                ],
+                "verses": [
+                    ("ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्", "Om Tryambakam Yajamahe Sugandhim Pushtivardhanam", "We meditate upon the Three-Eyed Shiva who nourishes all life"),
+                    ("उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय माऽमृतात्", "Urvarukamiva Bandhanat Mrityor Mukshiya Mamritat", "Liberate us from fear and sorrow into immortal peace"),
+                    ("ॐ नमः शिवाय हरे हर महादेव", "Om Namah Shivaya Hara Hara Mahadeva", "Healing Rudra vibration for strength, clarity & protection"),
+                    ("सदा वसन्तं हृदयारविन्दे भवं नमामि", "Sada Vasantam Hridayaravinde Bhavam Namami", "Awakening serene grace within every seeker's heart"),
+                ],
+            },
+            {
+                "id": "nirvana_shatkam_popular",
+                "title": "CHIDANANDA RUPAH (NIRVANA SHATKAM)",
+                "stotram_native": "॥ चिदानन्दरूपः शिवोऽहं शिवोऽहम् ॥",
+                "music": "popular/nirvana_shatkam_pd.mp3",
+                "audio_start_sec": 16,
+                "yt_fallback": "",
+                "motion_clips": ["shiva_motion_2.mp4", "shiva_motion_1.mp4"],
+                "verses": [
+                    ("मनोबुद्ध्यहङ्कारचित्तानि नाहम्", "Mano Buddhyahankara Chittani Naham", "I am neither restless thought nor passing ego"),
+                    ("चिदानन्दरूपः शिवोऽहं शिवोऽहम्", "Chidananda Rupah Shivoham Shivoham", "I am pure Consciousness and Bliss — auspicious Shiva within"),
+                    ("न मे मृत्युशङ्का न मे जातिभेदः", "Na Me Mrityu Shanka Na Me Jati Bhedah", "Beyond fear of sorrow or division — all is One Spirit"),
+                    ("चिदानन्दरूपः शिवोऽहं शिवोऽहम्", "Chidananda Rupah Shivoham Shivoham", "Adi Shankaracharya's supreme hymn of fearless awakening"),
                 ],
             },
         ],
@@ -205,6 +262,27 @@ DEITY_CATALOG: dict[str, dict[str, Any]] = {
                     ("बुद्धिर्बलं यशो धैर्यं निर्भयत्वमरोगता", "Buddhirbalam Yasho Dhairyam Nirbhayatvam Arogata", "Wisdom, strength, courage, fearlessness, and glowing health"),
                     ("अजाड्यं वाक्पटुत्वं च हनुमत्स्मरणाद्भवेत्", "Ajadyam Vakpatutvam cha Hanumat Smaranad Bhavet", "Clarity of mind and speech dawn upon remembering Sri Hanuman"),
                     ("मंगल भवन अमंगल हारी", "Mangala Bhavana Amangala Hari", "Emblem of auspiciousness who removes every sorrow"),
+                ],
+            },
+            {
+                "id": "hanuman_chalisa_popular",
+                "title": "SHREE HANUMAN CHALISA CHORUS",
+                "stotram_native": "॥ पवनतनय संकट हरन ॥",
+                "music": "popular/hanuman_chalisa_chorus.mp3",
+                "audio_start_sec": 10,
+                "yt_fallback": "",
+                "motion_clips": ["hanuman_motion_1.mp4"],
+                "story_scenes": [
+                    "hanuman_ji.jpg",
+                    "deepavali_ayodhya_rama_sita.jpg",
+                    "hanuman_ji.jpg",
+                    "deepavali_deepotsav_diyas.jpg",
+                ],
+                "verses": [
+                    ("बुद्धिहीन तनु जानिके सुमिरौं पवन कुमार", "Buddhihin Tanu Janike Sumiraun Pavan Kumar", "Knowing our human limits, we invoke Son of the Wind for clarity"),
+                    ("बल बुद्धि विद्या देहु मोहि हरहु कलेश विकार", "Bal Buddhi Vidya Dehu Mohi Harahu Kalesh Vikar", "Bless us with strength, wisdom, learning & peace of mind"),
+                    ("संकट ते हनुमान छुड़ावै मन क्रम बचन ध्यान जो लावै", "Sankat Te Hanuman Chhudavai", "Sri Hanuman protects every sincere seeker across all trials"),
+                    ("पवनतनय संकट हरन मंगल मूरति रूप", "Pavan Tanay Sankat Haran Mangal Murti Roop", "Remover of distress, eternally united with Sri Rama & Sita"),
                 ],
             },
         ],
@@ -328,6 +406,27 @@ DEITY_CATALOG: dict[str, dict[str, Any]] = {
                     ("అదియు శ్రీ వేంకటేశ్వరుని నామమొక్కటే", "Adiyu Sri Venkateswaruni Namamokkate", "Equally liberating all souls is Sri Venkateswara's sacred Name"),
                 ],
             },
+            {
+                "id": "achyutam_keshavam_guruvara",
+                "title": "ACHYUTAM KESHAVAM (POPULAR BHAJAN)",
+                "stotram_native": "॥ अच्युतं केशवं कृष्ण दामोदरम् ॥",
+                "music": "popular/achyutam_keshavam_popular.mp3",
+                "audio_start_sec": 2,
+                "yt_fallback": "",
+                "motion_clips": ["krishna_motion_1.mp4"],
+                "story_scenes": [
+                    "unique/krishna_1_cradle.jpg",
+                    "unique/krishna_3_kaliya.jpg",
+                    "unique/krishna_4_govardhan.jpg",
+                    "unique/krishna_6_gita.jpg",
+                ],
+                "verses": [
+                    ("अच्युतं केशवं कृष्ण दामोदरम्", "Achyutam Keshavam Krishna Damodaram", "Infallible Lord Keshava — Supreme refuge of every soul"),
+                    ("राम नारायणं जानकी वल्लभम्", "Rama Narayanam Janaki Vallabham", "One Hari appearing as Rama, Narayana & Srinivasa"),
+                    ("कौन कहता है भगवान आते नहीं", "Kaun Kehta Hai Bhagavan Aate Nahin", "Lord Krishna always answers when called with pure love"),
+                    ("अच्युतं केशवं सत्यभामाधवम्", "Achyutam Keshavam Satyabhamadhavam", "May Sri Hari's flute fill your home with peace & abundance"),
+                ],
+            },
         ],
     },
     "krishna": {
@@ -338,6 +437,27 @@ DEITY_CATALOG: dict[str, dict[str, Any]] = {
         "particle_rgb": (175, 220, 255),
         "fallback_art": "krishna_ji.jpg",
         "songs": [
+            {
+                "id": "achyutam_keshavam_leela",
+                "title": "ACHYUTAM KESHAVAM (6 LEELAS)",
+                "stotram_native": "॥ अच्युतं केशवं कृष्ण दामोदरम् ॥",
+                "music": "popular/achyutam_keshavam_popular.mp3",
+                "audio_start_sec": 2,
+                "yt_fallback": "",
+                "motion_clips": ["krishna_motion_1.mp4"],
+                "story_scenes": [
+                    "unique/krishna_2_makkhan.jpg",
+                    "unique/krishna_3_kaliya.jpg",
+                    "unique/krishna_4_govardhan.jpg",
+                    "unique/krishna_5_flute.jpg",
+                ],
+                "verses": [
+                    ("अच्युतं केशवं कृष्ण दामोदरम्", "Achyutam Keshavam Krishna Damodaram", "Brindavan's playful Light melting away every earthly sorrow"),
+                    ("कौन कहता है भगवान आते नहीं", "Kaun Kehta Hai Bhagavan Aate Nahin", "Dancing over Kaliya & lifting Govardhan to shelter devotees"),
+                    ("तुम मीरा के जैसे बुलाते नहीं", "Tum Meera Ke Jaise Bulate Nahin", "Devotion alone wins the presence of the Supreme Creator"),
+                    ("माधवं श्रीधरं राधिकाराधितम्", "Madhavam Sridharam Radhikaradhitam", "Adored by Radha & Arjuna — Eternal Light of Kurukshetra"),
+                ],
+            },
             {
                 "id": "krishna_flute",
                 "title": "SRI KRISHNA MAHA MANTRA",
@@ -421,6 +541,27 @@ DEITY_CATALOG: dict[str, dict[str, Any]] = {
                     ("नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः", "Namastasyai Namastasyai Namastasyai Namo Namah", "Salutations again and again to Adi Parashakti"),
                 ],
             },
+            {
+                "id": "ashtalakshmi_popular",
+                "title": "ASHTALAKSHMI STOTRAM (8 FORMS)",
+                "stotram_native": "॥ श्री अष्टलक्ष्मी स्तोत्रम् ॥",
+                "music": "popular/ashtalakshmi_stotram_popular.mp3",
+                "audio_start_sec": 8,
+                "yt_fallback": "",
+                "motion_clips": ["durga_motion_1.mp4"],
+                "story_scenes": [
+                    "deepavali_maha_lakshmi.jpg",
+                    "deepavali_deepotsav_diyas.jpg",
+                    "deepavali_lakshmi_ganesha.jpg",
+                    "durga_mata.jpg",
+                ],
+                "verses": [
+                    ("सुमनस वन्दित सुन्दरि माधवि", "Sumanasa Vandita Sundari Madhavi", "Adi & Dhanya Lakshmi: Invoking pure grace & household abundance"),
+                    ("अयि खगवाहिनि मोहिनि चक्रिणि", "Ayi Khagavahini Mohini Chakrini", "Dhairya & Gaja Lakshmi: Royal fearlessness & benevolent blessings"),
+                    ("जय वरवर्णिनी वैष्णवि भार्गवि", "Jaya Varavarnini Vaishnavi Bhargavi", "Vidya & Vijaya Lakshmi: Illuminating intellect & righteous triumph"),
+                    ("जय जय हे मधुसूदन कामिनि", "Jaya Jaya He Madhusudana Kamini", "Dhana Lakshmi: Endless peace & prosperity upon devoted seekers"),
+                ],
+            },
         ],
     },
     "ayyappa": {
@@ -474,6 +615,21 @@ DEITY_CATALOG: dict[str, dict[str, Any]] = {
                     ("कलिदोष निवारण शबरीगिरीशा", "Kalidosha Nivarana Shabarigirisha", "Dispeller of trials, shining atop sacred Sabari hills"),
                     ("भक्तजन रक्षक मणिकण्ठ देवा", "Bhaktajana Rakshaka Manikanta Deva", "Protector of disciplined seekers, beloved Manikanda"),
                     ("शरणम् शरणम् अय्यप्पा स्वामी", "Saranam Saranam Ayyappa Swami", "Lead us forward with courage, purity, and inner stillness"),
+                ],
+            },
+            {
+                "id": "pallikkattu_veeramani",
+                "title": "PALLIKKATTU SABARIMALAIKKU (CLASSICAL)",
+                "stotram_native": "॥ पल्लिक्कट्टु शबरीमलैक्कु ॥",
+                "music": "swamiye_saranam_ayyappa_veeramani.mp3",
+                "audio_start_sec": 15,
+                "yt_fallback": "",
+                "motion_clips": ["ayyappa_motion_2.mp4", "ayyappa_motion_1.mp4"],
+                "verses": [
+                    ("स्वामिये शरणम् अय्यप्पा", "Pallikkattu Sabarimalaikku", "Sacred Sabarimala pilgrimage of humility, discipline & brotherhood"),
+                    ("कल्लुम् मुल्लुम् कालुक्कु मेत्थै", "Kallum Mullum Kalukku Metthai", "Faith turns every stone and thorn along Dharma's mountain path soft"),
+                    ("नेय्यभिषेकम् स्वामिक्के", "Neyyabhishekam Swamikke", "Offering pure inner devotion atop the sacred Eighteen Steps"),
+                    ("स्वामिये शरणम् अय्यप्पा", "Swamiye Saranam Ayyappa", "May Lord Dharmashastha protect all pilgrims with strength and peace"),
                 ],
             },
         ],
@@ -649,57 +805,103 @@ def _ensure_music_file(song: dict[str, Any], ffmpeg_exe: str, out_wav: str, dura
 
 
 class SeamlessVideoLooper:
-    """Streams ai_clips/ with smooth crossfade looping & Ken Burns fallback if missing."""
+    """Streams ALL ai_clips/ with smooth crossfade looping, plus multi-scene Ken Burns story scenes when provided."""
 
-    def __init__(self, clip_paths: list[str], fallback_art: str, W: int, H: int):
+    def __init__(self, clip_paths: list[str], fallback_art: str, W: int, H: int, story_scenes: list[str] | None = None):
         self.W = W
         self.H = H
         self.frames: list[np.ndarray] = []
-        valid_path = next((p for p in clip_paths if os.path.exists(p) and os.path.getsize(p) > 50_000), None)
+        self.scene_rgbs: list[np.ndarray] = []
 
-        if valid_path:
-            cap = cv2.VideoCapture(valid_path)
+        if story_scenes:
+            for sp in story_scenes:
+                if os.path.exists(sp) and os.path.getsize(sp) > 10_000:
+                    im = Image.open(sp).convert("RGB")
+                    # Fit-crop gracefully so 16:9 paintings frame subjects cleanly inside 9:16 or 16:9 without distortion
+                    iw, ih = im.size
+                    target_ar = W / float(H)
+                    src_ar = iw / float(ih)
+                    if src_ar > target_ar:
+                        new_w = int(ih * target_ar)
+                        x0 = max(0, (iw - new_w) // 2)
+                        im = im.crop((x0, 0, x0 + new_w, ih))
+                    elif src_ar < target_ar:
+                        new_h = int(iw / target_ar)
+                        y0 = max(0, (ih - new_h) // 4)
+                        im = im.crop((0, y0, iw, y0 + new_h))
+                    oversample = im.resize((int(W * 1.10), int(H * 1.10)), Image.Resampling.LANCZOS)
+                    self.scene_rgbs.append(np.array(oversample))
+            if self.scene_rgbs:
+                print(f"[MOTION] Loaded {len(self.scene_rgbs)} unique multi-scene paintings for synced story transitions!")
+
+        valid_paths = [p for p in clip_paths if os.path.exists(p) and os.path.getsize(p) > 50_000]
+        if valid_paths and not self.scene_rgbs:
             raw_frames: list[np.ndarray] = []
-            while len(raw_frames) < 480:
-                ok, bgr = cap.read()
-                if not ok:
-                    break
-                rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
-                ch, cw = rgb.shape[:2]
-                target_ar = W / float(H)
-                src_ar = cw / float(ch)
-                if src_ar > target_ar:
-                    crop_w = int(ch * target_ar)
-                    x0 = (cw - crop_w) // 2
-                    rgb = rgb[:, x0:x0 + crop_w]
-                elif src_ar < target_ar:
-                    crop_h = int(cw / target_ar)
-                    y0 = max(0, (ch - crop_h) // 4)
-                    rgb = rgb[y0:y0 + crop_h, :]
-                resized = cv2.resize(rgb, (W, H), interpolation=cv2.INTER_CUBIC)
-                raw_frames.append(resized)
-            cap.release()
+            max_per_clip = max(180, 560 // len(valid_paths))
+            for valid_path in valid_paths:
+                cap = cv2.VideoCapture(valid_path)
+                clip_frames: list[np.ndarray] = []
+                while len(clip_frames) < max_per_clip:
+                    ok, bgr = cap.read()
+                    if not ok:
+                        break
+                    rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+                    ch, cw = rgb.shape[:2]
+                    target_ar = W / float(H)
+                    src_ar = cw / float(ch)
+                    if src_ar > target_ar:
+                        crop_w = int(ch * target_ar)
+                        x0 = (cw - crop_w) // 2
+                        rgb = rgb[:, x0:x0 + crop_w]
+                    elif src_ar < target_ar:
+                        crop_h = int(cw / target_ar)
+                        y0 = max(0, (ch - crop_h) // 4)
+                        rgb = rgb[y0:y0 + crop_h, :]
+                    clip_frames.append(cv2.resize(rgb, (W, H), interpolation=cv2.INTER_CUBIC))
+                cap.release()
+                if len(clip_frames) > 20 and raw_frames:
+                    # Crossfade 8 frames smoothly when stitching distinct motion clips
+                    cf_n = 8
+                    for i in range(cf_n):
+                        al = (i + 1) / float(cf_n + 1)
+                        raw_frames[-cf_n + i] = cv2.addWeighted(raw_frames[-cf_n + i], 1.0 - al, clip_frames[i], al, 0.0)
+                    raw_frames.extend(clip_frames[cf_n:])
+                else:
+                    raw_frames.extend(clip_frames)
 
             if len(raw_frames) > 24:
-                # Apply 12-frame crossfade across tail -> head for invisible loop seam
                 blend_n = min(12, len(raw_frames) // 4)
                 head = [f.copy() for f in raw_frames[:blend_n]]
                 tail = raw_frames[-blend_n:]
                 trimmed = raw_frames[:-blend_n]
                 for i in range(blend_n):
                     alpha = (i + 1) / float(blend_n + 1)
-                    blended = cv2.addWeighted(tail[i], 1.0 - alpha, head[i], alpha, 0.0)
-                    trimmed[i] = blended
+                    trimmed[i] = cv2.addWeighted(tail[i], 1.0 - alpha, head[i], alpha, 0.0)
                 self.frames = trimmed
-                print(f"[MOTION] Loaded seamless humanoid clip: {os.path.basename(valid_path)} ({len(self.frames)} loop frames)")
+                print(f"[MOTION] Stitched {len(valid_paths)} humanoid clip(s) cleanly ({len(self.frames)} loop frames)")
 
         self.fallback_rgb: np.ndarray | None = None
-        if not self.frames:
+        if not self.frames and not self.scene_rgbs:
             im = Image.open(fallback_art).convert("RGB") if os.path.exists(fallback_art) else Image.new("RGB", (W, H), (22, 16, 40))
             self.fallback_rgb = np.array(im.resize((W, H), Image.Resampling.LANCZOS))
             print(f"[MOTION] Using animated Ken Burns fallback: {os.path.basename(fallback_art)}")
 
-    def get_frame(self, idx: int, t: float) -> Image.Image:
+    def get_frame(self, idx: int, t: float, v_idx: int = 0) -> Image.Image:
+        if self.scene_rgbs:
+            arr = self.scene_rgbs[v_idx % len(self.scene_rgbs)]
+            sh, sw = arr.shape[:2]
+            phase = ((t % 15.0) / 15.0)
+            zoom = 1.0 + 0.07 * math.sin(phase * math.pi)
+            vw = int(sw / zoom)
+            vh = int(sh / zoom)
+            if v_idx % 2 == 0:
+                x0 = int((sw - vw) * (0.2 + 0.6 * phase))
+            else:
+                x0 = int((sw - vw) * (0.8 - 0.6 * phase))
+            y0 = max(0, min(sh - vh, (sh - vh) // 2))
+            crop = arr[y0:y0 + vh, max(0, min(sw - vw, x0)):max(0, min(sw - vw, x0)) + vw]
+            im = Image.fromarray(crop).resize((self.W, self.H), Image.Resampling.BILINEAR)
+            return im.convert("RGBA")
         if self.frames:
             arr = self.frames[idx % len(self.frames)]
             return Image.fromarray(arr).convert("RGBA")
@@ -846,8 +1048,9 @@ def render_deity_motion_video(
         temp_audio = os.path.join(tmp_dir, "audio.wav")
         temp_video = os.path.join(tmp_dir, "video_only.mp4")
 
+        story_paths = [os.path.join(BASE_DIR, "images", s) for s in song.get("story_scenes", [])]
         _ensure_music_file(song, ffmpeg_exe, temp_audio, duration)
-        looper = SeamlessVideoLooper(clip_paths, fallback_art, W, H)
+        looper = SeamlessVideoLooper(clip_paths, fallback_art, W, H, story_scenes=story_paths)
         verse_layers = _build_ui_overlays(cfg, song, W, H, tmp_dir, slot=slot)
 
         # Delicate vignette shading top & bottom so overlay cards pop naturally
@@ -889,7 +1092,7 @@ def render_deity_motion_video(
             t = idx / float(FPS)
             v_idx = min(len(verse_layers) - 1, int(t / verse_span))
 
-            frame = looper.get_frame(idx, t)
+            frame = looper.get_frame(idx, t, v_idx)
             frame = Image.alpha_composite(frame, vig)
 
             fd = ImageDraw.Draw(frame, "RGBA")

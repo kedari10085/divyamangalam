@@ -44,10 +44,46 @@ SCOPES = [
 
 CADENCE_QUEUE = [
     {
+        "key": "achyutam_keshavam_leela_youtube",
+        "video": os.path.join(IMAGES_DIR, "achyutam_keshavam_leela_youtube.mp4"),
+        "meta": os.path.join(IMAGES_DIR, "achyutam_keshavam_leela_youtube_metadata.json"),
+        "label": "Achyutam Keshavam — 6 Sacred Leelas of Sri Krishna (16:9 Cinema)",
+    },
+    {
+        "key": "kalabhairava_kashi_youtube",
+        "video": os.path.join(IMAGES_DIR, "kalabhairava_kashi_youtube.mp4"),
+        "meta": os.path.join(IMAGES_DIR, "kalabhairava_kashi_youtube_metadata.json"),
+        "label": "Kalabhairava Ashtakam — Kashi Guardian of Time (16:9 Cinema)",
+    },
+    {
+        "key": "ashtalakshmi_vaibhavam_youtube",
+        "video": os.path.join(IMAGES_DIR, "ashtalakshmi_vaibhavam_youtube.mp4"),
+        "meta": os.path.join(IMAGES_DIR, "ashtalakshmi_vaibhavam_youtube_metadata.json"),
+        "label": "Ashtalakshmi Stotram — 8 Sacred Blessings Cinema (16:9)",
+    },
+    {
         "key": "daily_calendar_reel_today",
         "video": os.path.join(IMAGES_DIR, "daily_calendar_reel_today.mp4"),
         "meta": os.path.join(IMAGES_DIR, "daily_calendar_reel_today_youtube_metadata.json"),
         "label": "Daily Vedic Calendar & Investment Guide",
+    },
+    {
+        "key": "daily_ganesha_morning_shorts",
+        "video": os.path.join(IMAGES_DIR, "daily_ganesha_morning_shorts.mp4"),
+        "meta": os.path.join(IMAGES_DIR, "daily_ganesha_morning_shorts_youtube_metadata.json"),
+        "label": "Budhavara Lord Ganesha Morning Song Short",
+    },
+    {
+        "key": "daily_ganesha_evening_shorts",
+        "video": os.path.join(IMAGES_DIR, "daily_ganesha_evening_shorts.mp4"),
+        "meta": os.path.join(IMAGES_DIR, "daily_ganesha_evening_shorts_youtube_metadata.json"),
+        "label": "Budhavara Lord Ganesha Evening Song Short",
+    },
+    {
+        "key": "subh_muhurat_ganesha_2026_12_16",
+        "video": os.path.join(IMAGES_DIR, "subh_muhurat_ganesha_2026-12-16.mp4"),
+        "meta": os.path.join(IMAGES_DIR, "subh_muhurat_ganesha_2026-12-16_youtube_metadata.json"),
+        "label": "Budhavara Shubh Muhurat Darshan Short",
     },
     {
         "key": "mahabharata_adi_parva_ep1",
@@ -60,18 +96,6 @@ CADENCE_QUEUE = [
         "video": os.path.join(IMAGES_DIR, "shiva_karthika_deepotsavam_2min_landscape.mp4"),
         "meta": os.path.join(IMAGES_DIR, "shiva_karthika_deepotsavam_2min_youtube_metadata.json"),
         "label": "Karthika Deepotsavam Lord Shiva 2-Min Cinema",
-    },
-    {
-        "key": "daily_shiva_motion_shorts",
-        "video": os.path.join(IMAGES_DIR, "daily_shiva_motion_shorts.mp4"),
-        "meta": os.path.join(IMAGES_DIR, "daily_shiva_motion_shorts_youtube_metadata.json"),
-        "label": "Somavara Lord Shiva Cosmic Motion Short",
-    },
-    {
-        "key": "subh_muhurat_shiva_2026_11_30",
-        "video": os.path.join(IMAGES_DIR, "subh_muhurat_shiva_2026-11-30.mp4"),
-        "meta": os.path.join(IMAGES_DIR, "subh_muhurat_shiva_2026-11-30_youtube_metadata.json"),
-        "label": "Somavara Shubh Muhurat Darshan Short",
     },
 ]
 

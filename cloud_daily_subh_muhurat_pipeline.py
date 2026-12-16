@@ -127,9 +127,16 @@ def upload_youtube_short(video_path, title, description, tags):
 
     try:
         print(f"▶️ Uploading to YouTube Shorts: {video_path}")
-        subprocess.run([sys.executable, yt_script, "--video", video_path, "--meta", meta_path], check=True)
-        print("✅ Successfully uploaded to YouTube Shorts!")
-        return True
+        res = subprocess.run([sys.executable, yt_script, "--video", video_path, "--meta", meta_path], capture_output=True, text=True, check=False)
+        if res.stdout:
+            print(res.stdout)
+        if res.stderr:
+            print(res.stderr)
+        if res.returncode == 0 and ("SUCCESS! Uploaded to YouTube:" in (res.stdout or "")):
+            print("✅ Successfully uploaded to YouTube!")
+            return True
+        print("⚠️ WARNING: YouTube upload did NOT complete! Check OAuth token (YOUTUBE_TOKEN_BASE64) / run connect_and_publish_youtube_queue.py.")
+        return False
     except Exception as e:
         print(f"⚠️ YouTube upload error: {e}")
         return False
