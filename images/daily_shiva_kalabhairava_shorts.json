@@ -1,0 +1,18 @@
+{
+  "deity_key": "shiva",
+  "deity_name": "Lord Shiva (Someshwara)",
+  "date_str": "2026-12-17",
+  "slot": "auto",
+  "song_index": 4,
+  "song_id": "kalabhairava_ashtakam",
+  "song_title": "KALABHAIRAVA ASHTAKAM (KASHI)",
+  "stotram_native": "॥ श्री कालभैरव अष्टकम् ॥",
+  "music_file": "popular/kalabhairava_ashtakam_pd.mp3",
+  "audio_start_sec": 16,
+  "motion_clips": [
+    "shiva_motion_2.mp4",
+    "shiva_motion_1.mp4"
+  ],
+  "output_mp4": "c:\\Users\\kedar\\Downloads\\DivyaMangalam\\images\\daily_shiva_kalabhairava_shorts.mp4",
+  "size_mb": 23.49
+}

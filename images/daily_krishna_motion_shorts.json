@@ -1,0 +1,17 @@
+{
+  "deity_key": "krishna",
+  "deity_name": "Lord Sri Krishna",
+  "date_str": "2026-12-17",
+  "slot": "auto",
+  "song_index": 0,
+  "song_id": "achyutam_keshavam_leela",
+  "song_title": "ACHYUTAM KESHAVAM (6 LEELAS)",
+  "stotram_native": "॥ अच्युतं केशवं कृष्ण दामोदरम् ॥",
+  "music_file": "popular/achyutam_keshavam_popular.mp3",
+  "audio_start_sec": 2,
+  "motion_clips": [
+    "krishna_motion_1.mp4"
+  ],
+  "output_mp4": "c:\\Users\\kedar\\Downloads\\DivyaMangalam\\images\\daily_krishna_motion_shorts.mp4",
+  "size_mb": 22.45
+}
