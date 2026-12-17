@@ -1,0 +1,17 @@
+{
+  "deity_key": "venkateswara",
+  "deity_name": "Lord Venkateswara (Govinda)",
+  "date_str": "2026-12-17",
+  "slot": "evening",
+  "song_index": 4,
+  "song_id": "achyutam_keshavam_guruvara",
+  "song_title": "ACHYUTAM KESHAVAM (POPULAR BHAJAN)",
+  "stotram_native": "॥ अच्युतं केशवं कृष्ण दामोदरम् ॥",
+  "music_file": "popular/achyutam_keshavam_popular.mp3",
+  "audio_start_sec": 2,
+  "motion_clips": [
+    "krishna_motion_1.mp4"
+  ],
+  "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_venkateswara_evening_shorts.mp4",
+  "size_mb": 12.16
+}
