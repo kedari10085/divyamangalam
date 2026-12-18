@@ -1,0 +1,17 @@
+{
+  "deity_key": "durga",
+  "deity_name": "Maa Durga & Mahalakshmi",
+  "date_str": "2026-12-18",
+  "slot": "morning",
+  "song_index": 3,
+  "song_id": "ashtalakshmi_popular",
+  "song_title": "ASHTALAKSHMI STOTRAM (8 FORMS)",
+  "stotram_native": "॥ श्री अष्टलक्ष्मी स्तोत्रम् ॥",
+  "music_file": "popular/ashtalakshmi_stotram_popular.mp3",
+  "audio_start_sec": 8,
+  "motion_clips": [
+    "durga_motion_1.mp4"
+  ],
+  "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_durga_morning_shorts.mp4",
+  "size_mb": 14.6
+}
