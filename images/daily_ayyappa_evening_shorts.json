@@ -1,0 +1,18 @@
+{
+  "deity_key": "ayyappa",
+  "deity_name": "Lord Ayyappa (Manikandan)",
+  "date_str": "2026-12-19",
+  "slot": "evening",
+  "song_index": 0,
+  "song_id": "ayyappa_suprabhatam",
+  "song_title": "SRI AYYAPPA SUPRABHATAM",
+  "stotram_native": "॥ श्री अय्यप्प सुप्रभातम् ॥",
+  "music_file": "ayyappa_suprabhatam.mp3",
+  "audio_start_sec": 0,
+  "motion_clips": [
+    "ayyappa_motion_1.mp4",
+    "ayyappa_motion_2.mp4"
+  ],
+  "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_ayyappa_evening_shorts.mp4",
+  "size_mb": 25.71
+}
