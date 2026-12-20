@@ -1,15 +1,17 @@
 {
   "deity_key": "surya",
   "deity_name": "Bhagavan Surya Narayana",
-  "date_str": "2026-12-13",
-  "song_index": 2,
-  "song_id": "surya_gayatri",
-  "song_title": "SRI SURYA GAYATRI MANTRA",
-  "stotram_native": "॥ श्री सूर्य गायत्री मन्त्रः ॥",
-  "music_file": "surya_gayatri_sunrise.mp3",
+  "date_str": "2026-12-20",
+  "slot": "morning",
+  "song_index": 1,
+  "song_id": "aditya_hrudayam",
+  "song_title": "SRI ADITYA HRUDAYAM STOTRAM",
+  "stotram_native": "॥ श्री आदित्यहृदय स्तोत्रम् ॥",
+  "music_file": "aditya_hrudayam.mp3",
+  "audio_start_sec": 20,
   "motion_clips": [
     "surya_motion_1.mp4"
   ],
-  "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_surya_motion_shorts.mp4",
-  "size_mb": 13.63
+  "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_surya_morning_shorts.mp4",
+  "size_mb": 13.22
 }
