@@ -3481,5 +3481,105 @@
         "audio_advice": "For financial decisions and investments today: Gold purchase is rated Highly Auspicious, Property is Auspicious, and Business deals are Average. The cleanest daytime investment windows are Amrit Choghadiya from 10:44 AM – 12:08 PM, and Abhijit Muhurta from 11:45 AM – 12:31 PM. Strictly avoid major financial commitments during Rahu Kaal from 2:57 PM – 4:22 PM."
       }
     }
+  },
+  {
+    "id": "18121745360046348",
+    "type": "puran",
+    "date": "2026-12-22",
+    "timestamp": "2026-12-21T22:50:15.792Z",
+    "permalink": "https://www.instagram.com/reel/18121745360046348/",
+    "video_url": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/koti_deepotsavam_18_lingas_instagram.mp4",
+    "panchang": {
+      "date": "2026-12-22",
+      "dayName": "Mangalavara (Tuesday)",
+      "tithi": "Trayodashi (Shukla Paksha)",
+      "nakshatra": "Krittika (Pada 4)",
+      "yoga": "Sadhya",
+      "moonRashi": "Vrishabha (Taurus)",
+      "moonRashiIdx": 1,
+      "rahuKaal": "2:57 PM – 4:22 PM",
+      "yamagandam": "9:19 AM – 10:44 AM",
+      "gulikaKalam": "12:08 PM – 1:32 PM",
+      "abhijit": "11:45 AM – 12:31 PM",
+      "brahmaMuhurta": "4:54 AM – 5:42 AM",
+      "source": "divyamangalam.com_live",
+      "city": "nellore",
+      "karana": "Taitila",
+      "overallScore": 50,
+      "vijayaMuhurta": "2:01 PM – 2:46 PM",
+      "godhuliMuhurta": "5:22 PM – 6:10 PM",
+      "amritKaal": "10:44 AM – 12:08 PM (Amrit Choghadiya)",
+      "sunrise": "6:30 AM",
+      "sunset": "5:46 PM",
+      "choghadiyaGood": [
+        {
+          "label": "Amrit",
+          "range": "10:44 AM – 12:08 PM"
+        },
+        {
+          "label": "Shubh",
+          "range": "1:33 PM – 2:57 PM"
+        }
+      ],
+      "actions": [
+        {
+          "id": "vivah",
+          "name": "💍 Vivah (Marriage)",
+          "status": "avoid",
+          "bestTime": "Better on an auspicious Shukla Paksha day",
+          "note": "Inauspicious Chaturdashi Tithi. Classical texts recommend postponing vivah rites."
+        },
+        {
+          "id": "griha",
+          "name": "🏡 Griha Pravesh (Housewarming)",
+          "status": "shubh",
+          "bestTime": "Morning window or Abhijit (11:45 AM – 12:31 PM)",
+          "note": "Stable Rohini star brings permanent prosperity and family contentment."
+        },
+        {
+          "id": "vehicle",
+          "name": "🚗 Vehicle & Gold Purchase",
+          "status": "shubh",
+          "bestTime": "Abhijit Muhurta (11:45 AM – 12:31 PM)",
+          "note": "Avoid Rahu Kaal (2:57 PM – 4:22 PM) & Yamagandam."
+        },
+        {
+          "id": "business",
+          "name": "💼 Business Deals & Contracts",
+          "status": "shubh",
+          "bestTime": "Abhijit (11:45 AM – 12:31 PM) or Vijaya (2:01 PM – 2:46 PM)",
+          "note": "Optimal for agreements and launches. Never sign during Rahu Kaal."
+        },
+        {
+          "id": "travel",
+          "name": "✈️ Travel & Departures",
+          "status": "caution",
+          "bestTime": "After Rahu Kaal & Yamagandam pass",
+          "note": "Disha Shool: Avoid traveling towards North (उत्तर) today. (Consume jaggery (gud) before travel)."
+        }
+      ],
+      "dishaShool": "Disha Shool: Avoid traveling towards North (उत्तर) today. (Consume jaggery (gud) before travel).",
+      "speciality": {
+        "title": "Sarvartha Siddha Yoga",
+        "detail": "Tripushkar Yoga | Pradosham Tithi — Sacred Evening Shiva Darshan • Star Nature: Mixed & Intermediate Stars",
+        "list": [
+          "Sarvartha Siddha Yoga",
+          "Tripushkar Yoga",
+          "Pradosham Tithi — Sacred Evening Shiva Darshan"
+        ]
+      },
+      "investment": {
+        "verdict": "Favorable (Gold/Bullion: Highly Auspicious)",
+        "best_window": "Amrit (10:44 AM – 12:08 PM), Shubh (1:33 PM – 2:57 PM) | Abhijit: 11:45 AM – 12:31 PM",
+        "best_choghadiya": "Amrit (10:44 AM – 12:08 PM), Shubh (1:33 PM – 2:57 PM)",
+        "vijaya_muhurta": "2:01 PM – 2:46 PM",
+        "gold_rating": "Highly Auspicious (98/100)",
+        "property_rating": "Auspicious (80/100)",
+        "business_rating": "Average (60/100)",
+        "card_line_1": "Gold: Highly Auspicious | Property: Auspicious | Deals: Average",
+        "card_line_2": "Best Invest Window: Amrit (10:44 AM – 12:08 PM)",
+        "audio_advice": "For financial decisions and investments today: Gold purchase is rated Highly Auspicious, Property is Auspicious, and Business deals are Average. The cleanest daytime investment windows are Amrit Choghadiya from 10:44 AM – 12:08 PM, and Abhijit Muhurta from 11:45 AM – 12:31 PM. Strictly avoid major financial commitments during Rahu Kaal from 2:57 PM – 4:22 PM."
+      }
+    }
   }
 ]
