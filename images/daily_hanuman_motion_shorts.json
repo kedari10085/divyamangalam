@@ -1,8 +1,8 @@
 {
   "deity_key": "hanuman",
   "deity_name": "Lord Hanuman (Bajrangbali)",
-  "date_str": "2026-12-15",
-  "slot": "evening",
+  "date_str": "2026-12-22",
+  "slot": "morning",
   "song_index": 0,
   "song_id": "sankatmochan",
   "song_title": "SANKAT MOCHAN HANUMAN ASHTAK",
@@ -12,6 +12,6 @@
   "motion_clips": [
     "hanuman_motion_1.mp4"
   ],
-  "output_mp4": "c:\\Users\\kedar\\Downloads\\DivyaMangalam\\images\\daily_hanuman_evening_shorts.mp4",
-  "size_mb": 19.87
+  "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_hanuman_morning_shorts.mp4",
+  "size_mb": 17.87
 }
