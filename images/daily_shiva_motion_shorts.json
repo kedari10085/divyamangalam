@@ -1,16 +1,18 @@
 {
   "deity_key": "shiva",
   "deity_name": "Lord Shiva (Someshwara)",
-  "date_str": "2026-12-14",
-  "song_index": 3,
-  "song_id": "bilvashtakam",
-  "song_title": "SRI BILVASHTAKAM",
-  "stotram_native": "॥ श्री बिल्वाष्टकम् ॥",
-  "music_file": "shiva_bilvashtakam.mp3",
+  "date_str": "2026-12-21",
+  "slot": "morning",
+  "song_index": 2,
+  "song_id": "karpoora_gauram",
+  "song_title": "KARPOORA GAURAM KARUNAVATARAM",
+  "stotram_native": "॥ कर्पूरगौरं करुणावतारम् ॥",
+  "music_file": "shiva_karpoora_gauram.mp3",
+  "audio_start_sec": 0,
   "motion_clips": [
     "shiva_motion_1.mp4",
     "shiva_motion_2.mp4"
   ],
-  "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_shiva_motion_shorts.mp4",
-  "size_mb": 33.24
+  "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_shiva_morning_shorts.mp4",
+  "size_mb": 32.75
 }
