@@ -3169,5 +3169,103 @@
     "timestamp": "2026-12-21T08:14:57.626Z",
     "permalink": "https://www.instagram.com/reel/DhNBjTJqztf/",
     "video_url": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/subh_muhurat_shiva_2026-12-21.mp4"
+  },
+  {
+    "id": "18133665316886250",
+    "type": "palm",
+    "date": "2026-12-21",
+    "timestamp": "2026-12-21T15:58:18.091Z",
+    "permalink": "https://www.instagram.com/reel/18133665316886250/",
+    "video_url": "https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/routine_reel.mp4",
+    "panchang": {
+      "date": "2026-12-21",
+      "dayName": "Somavara (Monday)",
+      "tithi": "Dwadashi (Shukla Paksha)",
+      "nakshatra": "Bharani (Pada 4)",
+      "yoga": "Siddha",
+      "moonRashi": "Mesha (Aries)",
+      "moonRashiIdx": 0,
+      "rahuKaal": "7:54 AM – 9:18 AM",
+      "yamagandam": "10:43 AM – 12:08 PM",
+      "gulikaKalam": "1:32 PM – 2:57 PM",
+      "abhijit": "11:45 AM – 12:30 PM",
+      "brahmaMuhurta": "4:53 AM – 5:41 AM",
+      "source": "divyamangalam.com_live",
+      "city": "nellore",
+      "karana": "Balava",
+      "overallScore": 60,
+      "vijayaMuhurta": "2:00 PM – 2:45 PM",
+      "godhuliMuhurta": "5:22 PM – 6:10 PM",
+      "amritKaal": "9:18 AM – 10:43 AM (Labh Choghadiya)",
+      "sunrise": "6:29 AM",
+      "sunset": "5:46 PM",
+      "choghadiyaGood": [
+        {
+          "label": "Labh",
+          "range": "9:18 AM – 10:43 AM"
+        },
+        {
+          "label": "Shubh",
+          "range": "1:32 PM – 2:57 PM"
+        }
+      ],
+      "actions": [
+        {
+          "id": "vivah",
+          "name": "💍 Vivah (Marriage)",
+          "status": "shubh",
+          "bestTime": "Abhijit Muhurta (11:45 AM – 12:30 PM)",
+          "note": "Favorable lunar alignment with Krittika Nakshatra. Ideal during Abhijit window."
+        },
+        {
+          "id": "griha",
+          "name": "🏡 Griha Pravesh (Housewarming)",
+          "status": "caution",
+          "bestTime": "Morning window or Abhijit (11:45 AM – 12:30 PM)",
+          "note": "Strictly avoid Rahu Kaal (7:54 AM – 9:18 AM)."
+        },
+        {
+          "id": "vehicle",
+          "name": "🚗 Vehicle & Gold Purchase",
+          "status": "shubh",
+          "bestTime": "Abhijit Muhurta (11:45 AM – 12:30 PM)",
+          "note": "Avoid Rahu Kaal (7:54 AM – 9:18 AM) & Yamagandam."
+        },
+        {
+          "id": "business",
+          "name": "💼 Business Deals & Contracts",
+          "status": "shubh",
+          "bestTime": "Abhijit (11:45 AM – 12:30 PM) or Vijaya (2:00 PM – 2:45 PM)",
+          "note": "Optimal for agreements and launches. Never sign during Rahu Kaal."
+        },
+        {
+          "id": "travel",
+          "name": "✈️ Travel & Departures",
+          "status": "caution",
+          "bestTime": "After Rahu Kaal & Yamagandam pass",
+          "note": "Disha Shool: Avoid traveling towards East (पूर्व) today. (Look into a mirror or consume milk before travel)."
+        }
+      ],
+      "dishaShool": "Disha Shool: Avoid traveling towards East (पूर्व) today. (Look into a mirror or consume milk before travel).",
+      "speciality": {
+        "title": "Somavara (Shiva Abhishekam & Peace of Mind)",
+        "detail": "Star Nature: Fierce & Aggressive Stars",
+        "list": [
+          "Somavara (Shiva Abhishekam & Peace of Mind)"
+        ]
+      },
+      "investment": {
+        "verdict": "Routine Only (Fierce & Aggressive Stars)",
+        "best_window": "Labh (9:18 AM – 10:43 AM), Shubh (1:32 PM – 2:57 PM) | Abhijit: 11:45 AM – 12:30 PM",
+        "best_choghadiya": "Labh (9:18 AM – 10:43 AM), Shubh (1:32 PM – 2:57 PM)",
+        "vijaya_muhurta": "2:00 PM – 2:45 PM",
+        "gold_rating": "Avoid (35/100)",
+        "property_rating": "Avoid (40/100)",
+        "business_rating": "Avoid (40/100)",
+        "card_line_1": "Gold: Avoid | Property: Avoid | Deals: Avoid",
+        "card_line_2": "Best Invest Window: Labh (9:18 AM – 10:43 AM)",
+        "audio_advice": "For financial decisions and investments today: Gold purchase is rated Avoid, Property is Avoid, and Business deals are Avoid. The cleanest daytime investment windows are Labh Choghadiya from 9:18 AM – 10:43 AM, and Abhijit Muhurta from 11:45 AM – 12:30 PM. Strictly avoid major financial commitments during Rahu Kaal from 7:54 AM – 9:18 AM."
+      }
+    }
   }
 ]
