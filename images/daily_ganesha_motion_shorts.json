@@ -1,18 +1,18 @@
 {
   "deity_key": "ganesha",
   "deity_name": "Lord Ganesha (Vighnaharta)",
-  "date_str": "2026-12-16",
-  "slot": "evening",
-  "song_index": 0,
-  "song_id": "ganapati_atharvashirsha",
-  "song_title": "SRI GANAPATI ATHARVASHIRSHA",
-  "stotram_native": "॥ श्री गणपति अथर्वशीर्षम् ॥",
-  "music_file": "ganesha_atharvashirsha.mp3",
-  "audio_start_sec": 7,
+  "date_str": "2026-12-23",
+  "slot": "morning",
+  "song_index": 1,
+  "song_id": "sukhakarta_dukhaharta",
+  "song_title": "SUKHAKARTA DUKHAHARTA AARTI",
+  "stotram_native": "॥ सुखकर्ता दुखहर्ता आरती ॥",
+  "music_file": "ganesha_sukhakarta.mp3",
+  "audio_start_sec": 0,
   "motion_clips": [
-    "ganesha_motion_1.mp4",
-    "ganesha_motion_2.mp4"
+    "ganesha_motion_2.mp4",
+    "ganesha_motion_1.mp4"
   ],
-  "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_ganesha_evening_shorts.mp4",
+  "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_ganesha_morning_shorts.mp4",
   "size_mb": 23.07
 }
