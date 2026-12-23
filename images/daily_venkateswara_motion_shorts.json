@@ -1,17 +1,18 @@
 {
   "deity_key": "venkateswara",
   "deity_name": "Lord Venkateswara (Govinda)",
-  "date_str": "2026-12-17",
-  "slot": "evening",
-  "song_index": 4,
-  "song_id": "achyutam_keshavam_guruvara",
-  "song_title": "ACHYUTAM KESHAVAM (POPULAR BHAJAN)",
-  "stotram_native": "॥ अच्युतं केशवं कृष्ण दामोदरम् ॥",
-  "music_file": "popular/achyutam_keshavam_popular.mp3",
-  "audio_start_sec": 2,
+  "date_str": "2026-12-24",
+  "slot": "morning",
+  "song_index": 0,
+  "song_id": "venkateswara_suprabhatam",
+  "song_title": "SRI VENKATESWARA SUPRABHATAM",
+  "stotram_native": "॥ श्री वेङ्कटेश्वर सुप्रभातम् ॥",
+  "music_file": "venkateswara_suprabhatam_5min.mp3",
+  "audio_start_sec": 0,
   "motion_clips": [
-    "krishna_motion_1.mp4"
+    "venkateswara_motion_1.mp4",
+    "venkateswara_motion_2.mp4"
   ],
-  "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_venkateswara_evening_shorts.mp4",
-  "size_mb": 12.16
+  "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_venkateswara_morning_shorts.mp4",
+  "size_mb": 18.76
 }
