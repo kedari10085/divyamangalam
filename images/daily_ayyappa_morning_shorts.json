@@ -1,18 +1,18 @@
 {
   "deity_key": "ayyappa",
   "deity_name": "Lord Ayyappa (Manikandan)",
-  "date_str": "2026-12-19",
+  "date_str": "2026-12-26",
   "slot": "morning",
-  "song_index": 3,
-  "song_id": "pallikkattu_veeramani",
-  "song_title": "PALLIKKATTU SABARIMALAIKKU (CLASSICAL)",
-  "stotram_native": "॥ पल्लिक्कट्टु शबरीमलैक्कु ॥",
-  "music_file": "swamiye_saranam_ayyappa_veeramani.mp3",
-  "audio_start_sec": 15,
+  "song_index": 2,
+  "song_id": "swamiye_saranam",
+  "song_title": "SWAMIYE SARANAM AYYAPPA",
+  "stotram_native": "॥ स्वामिये शरणम्यप्पा ॥",
+  "music_file": "swamiye_saranam_ayyappa_5min.mp3",
+  "audio_start_sec": 18,
   "motion_clips": [
-    "ayyappa_motion_2.mp4",
-    "ayyappa_motion_1.mp4"
+    "ayyappa_motion_1.mp4",
+    "ayyappa_motion_2.mp4"
   ],
   "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_ayyappa_morning_shorts.mp4",
-  "size_mb": 25.59
+  "size_mb": 25.78
 }
