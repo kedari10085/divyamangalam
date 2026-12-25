@@ -1,24 +1,24 @@
 {
-  "date_str": "2026-12-25",
-  "date_display": "25 Dec 2026",
-  "day_name": "Friday",
-  "day_en": "Friday",
-  "vara": "Shukravara",
-  "day_vedic": "Shukravara",
+  "date_str": "2026-12-26",
+  "date_display": "26 Dec 2026",
+  "day_name": "Saturday",
+  "day_en": "Saturday",
+  "vara": "Shanivara",
+  "day_vedic": "Shanivara",
   "deity": {
-    "key": "durga",
-    "name": "Maa Durga & Mahalakshmi",
-    "deity_name": "Maa Durga & Mahalakshmi",
-    "art_file": "durga_mata.jpg",
-    "mantra": "॥ ॐ श्रीं महालक्ष्म्यै नमः ॥",
-    "mantra_translit": "Om Shreem Mahalakshmyai Namah",
-    "remedy": "Light a pure ghee lamp at twilight for family harmony."
+    "key": "ayyappa",
+    "name": "Lord Ayyappa & Shani Dev",
+    "deity_name": "Lord Ayyappa & Shani Dev",
+    "art_file": "ayyappa_swamy.jpg",
+    "mantra": "॥ स्वामिये शरणम्यप्पा ॥",
+    "mantra_translit": "Swamiye Saranam Ayyappa",
+    "remedy": "Offer sesame oil lamp & practice patience and charity."
   },
-  "tithi": "Dwitiya (Krishna Paksha)",
-  "nakshatra": "Punarvasu (Pada 2)",
-  "yoga": "Indra",
-  "disha_shool": "Disha Shool: Avoid traveling towards West (पश्चिम) today. (Consume barley or curd).",
-  "sunrise_h": 6.516666666666667,
+  "tithi": "Tritiya (Krishna Paksha)",
+  "nakshatra": "Pushya (Pada 2)",
+  "yoga": "Vaidhriti",
+  "disha_shool": "Disha Shool: Avoid traveling towards East (पूर्व) today. (Consume ginger or black sesame).",
+  "sunrise_h": 6.533333333333333,
   "sunset_h": 17.8,
   "clock_segments": [
     {
@@ -26,9 +26,9 @@
       "name": "Brahma Muhurta (ब्रह्म मुहूर्त)",
       "short_name": "Brahma",
       "type": "shubh",
-      "start_h": 4.916666666666664,
-      "end_h": 5.716666666666669,
-      "time_range": "4:55 AM – 5:43 AM",
+      "start_h": 4.933333333333334,
+      "end_h": 5.733333333333334,
+      "time_range": "4:56 AM – 5:44 AM",
       "color": "#8B5CF6",
       "stroke_color": "#C4B5FD",
       "deity": "Lord Brahma & Supreme Consciousness"
@@ -38,9 +38,9 @@
       "name": "Rahu Kaal (राहुकाल)",
       "short_name": "Rahu Kaal",
       "type": "ashubh",
-      "start_h": 10.747916666666669,
-      "end_h": 12.158333333333335,
-      "time_range": "10:45 AM – 12:09 PM",
+      "start_h": 9.35,
+      "end_h": 10.758333333333333,
+      "time_range": "9:21 AM – 10:45 AM",
       "color": "#EF4444",
       "stroke_color": "#FCA5A5",
       "deity": "Shadow Planet Rahu • Goddess Durga / Lord Bhairava"
@@ -50,9 +50,9 @@
       "name": "Yamagandam (यमगण्डम्)",
       "short_name": "Yamaganda",
       "type": "ashubh",
-      "start_h": 14.979166666666668,
-      "end_h": 16.389583333333334,
-      "time_range": "2:59 PM – 4:23 PM",
+      "start_h": 13.575,
+      "end_h": 14.983333333333333,
+      "time_range": "1:35 PM – 2:59 PM",
       "color": "#F97316",
       "stroke_color": "#FDBA74",
       "deity": "Yama (God of Justice & Mortality) / Ketu"
@@ -62,9 +62,9 @@
       "name": "Gulika Kalam (गुलिक काल)",
       "short_name": "Gulika",
       "type": "neutral",
-      "start_h": 7.927083333333334,
-      "end_h": 9.3375,
-      "time_range": "7:56 AM – 9:20 AM",
+      "start_h": 6.533333333333333,
+      "end_h": 7.941666666666666,
+      "time_range": "6:32 AM – 7:56 AM",
       "color": "#EAB308",
       "stroke_color": "#FDE047",
       "deity": "Gulika (Son of Saturn / Shani)"
@@ -74,9 +74,9 @@
       "name": "Abhijit Muhurta (अभिजित् मुहूर्त)",
       "short_name": "Abhijit",
       "type": "shubh",
-      "start_h": 11.782222222222224,
-      "end_h": 12.534444444444446,
-      "time_range": "11:47 AM – 12:32 PM",
+      "start_h": 11.79111111111111,
+      "end_h": 12.542222222222222,
+      "time_range": "11:47 AM – 12:33 PM",
       "color": "#10B981",
       "stroke_color": "#6EE7B7",
       "deity": "Lord Maha Vishnu • Midday Sun (Martanda)"
@@ -86,9 +86,9 @@
       "name": "Vijaya Muhurta (विजय मुहूर्त)",
       "short_name": "Vijaya",
       "type": "shubh",
-      "start_h": 14.038888888888891,
-      "end_h": 14.791111111111114,
-      "time_range": "2:02 PM – 2:47 PM",
+      "start_h": 14.044444444444444,
+      "end_h": 14.795555555555556,
+      "time_range": "2:03 PM – 2:48 PM",
       "color": "#06B6D4",
       "stroke_color": "#67E8F9",
       "deity": "Lord Rama & Lord Shiva"
@@ -110,9 +110,9 @@
       "name": "Nishita Muhurta (निशीथ काल)",
       "short_name": "Nishita",
       "type": "shubh",
-      "start_h": 23.734444444444442,
-      "end_h": 0.5822222222222209,
-      "time_range": "11:44 PM – 12:35 AM",
+      "start_h": 23.742222222222225,
+      "end_h": 0.5911111111111111,
+      "time_range": "11:45 PM – 12:35 AM",
       "color": "#6366F1",
       "stroke_color": "#A5B4FC",
       "deity": "Lord Shiva (Mahakala) & Goddess Kali"
@@ -120,76 +120,72 @@
   ],
   "clock_origin": "live_site",
   "city": "nellore",
-  "brahma_muhurta": "4:55 AM – 5:43 AM",
-  "abhijit": "11:47 AM – 12:32 PM",
-  "amrit_kaal": "9:20 AM – 10:45 AM (Labh Choghadiya)",
-  "vijaya_muhurta": "2:02 PM – 2:47 PM",
+  "brahma_muhurta": "4:56 AM – 5:44 AM",
+  "abhijit": "11:47 AM – 12:33 PM",
+  "amrit_kaal": "10:46 AM – 12:10 PM (Amrit Choghadiya)",
+  "vijaya_muhurta": "2:03 PM – 2:48 PM",
   "godhuli_muhurta": "5:24 PM – 6:12 PM",
-  "rahu_kaal": "10:45 AM – 12:09 PM",
-  "yamagandam": "2:59 PM – 4:23 PM",
-  "gulika": "7:56 AM – 9:20 AM",
-  "sunrise": "6:31 AM",
+  "rahu_kaal": "9:21 AM – 10:45 AM",
+  "yamagandam": "1:35 PM – 2:59 PM",
+  "gulika": "6:32 AM – 7:56 AM",
+  "sunrise": "6:32 AM",
   "sunset": "5:48 PM",
-  "moon_rashi": "Mithuna (Gemini)",
-  "moon_rashi_idx": 2,
-  "karana": "Kimstughna",
+  "moon_rashi": "Karka (Cancer)",
+  "moon_rashi_idx": 3,
+  "karana": "Balava",
   "choghadiya_good": [
     {
-      "label": "Labh",
-      "range": "9:20 AM – 10:45 AM"
-    },
-    {
-      "label": "Shubh",
-      "range": "1:34 PM – 2:59 PM"
+      "label": "Amrit",
+      "range": "10:46 AM – 12:10 PM"
     }
   ],
   "festivals": [],
   "speciality": {
-    "title": "Sarvartha Siddha Yoga",
-    "detail": "Star Nature: Movable & Dynamic Stars",
+    "title": "Shanivara (Venkateswara Seva & Karma Balance)",
+    "detail": "Star Nature: Swift & Light Stars",
     "list": [
-      "Sarvartha Siddha Yoga"
+      "Shanivara (Venkateswara Seva & Karma Balance)"
     ]
   },
   "investment": {
     "verdict": "Favorable (Property/Land: Highly Auspicious)",
-    "best_window": "Labh (9:20 AM – 10:45 AM), Shubh (1:34 PM – 2:59 PM) | Abhijit: 11:47 AM – 12:32 PM",
-    "best_choghadiya": "Labh (9:20 AM – 10:45 AM), Shubh (1:34 PM – 2:59 PM)",
-    "vijaya_muhurta": "2:02 PM – 2:47 PM",
-    "gold_rating": "Highly Auspicious (95/100)",
+    "best_window": "Amrit (10:46 AM – 12:10 PM) | Abhijit: 11:47 AM – 12:33 PM",
+    "best_choghadiya": "Amrit (10:46 AM – 12:10 PM)",
+    "vijaya_muhurta": "2:03 PM – 2:48 PM",
+    "gold_rating": "Highly Auspicious (98/100)",
     "property_rating": "Highly Auspicious (98/100)",
     "business_rating": "Highly Auspicious (98/100)",
     "card_line_1": "Gold: Highly Auspicious | Property: Highly Auspicious | Deals: Highly Auspicious",
-    "card_line_2": "Best Invest Window: Labh (9:20 AM – 10:45 AM)",
-    "audio_advice": "For financial decisions and investments today: Gold purchase is rated Highly Auspicious, Property is Highly Auspicious, and Business deals are Highly Auspicious. The cleanest daytime investment windows are Labh Choghadiya from 9:20 AM – 10:45 AM, and Abhijit Muhurta from 11:47 AM – 12:32 PM. Strictly avoid major financial commitments during Rahu Kaal from 10:45 AM – 12:09 PM."
+    "card_line_2": "Best Invest Window: Amrit (10:46 AM – 12:10 PM)",
+    "audio_advice": "For financial decisions and investments today: Gold purchase is rated Highly Auspicious, Property is Highly Auspicious, and Business deals are Highly Auspicious. The cleanest daytime investment windows are Amrit Choghadiya from 10:46 AM – 12:10 PM, and Abhijit Muhurta from 11:47 AM – 12:33 PM. Strictly avoid major financial commitments during Rahu Kaal from 9:21 AM – 10:45 AM."
   },
   "actions": [
     {
       "id": "vivah",
       "name": "💍 Vivah (Marriage)",
       "status": "caution",
-      "bestTime": "Abhijit Muhurta (11:47 AM – 12:32 PM)",
-      "note": "Avoid Rahu Kaal (10:45 AM – 12:09 PM)."
+      "bestTime": "Abhijit Muhurta (11:47 AM – 12:33 PM)",
+      "note": "Avoid Rahu Kaal (9:21 AM – 10:45 AM)."
     },
     {
       "id": "griha",
       "name": "🏡 Griha Pravesh (Housewarming)",
       "status": "caution",
-      "bestTime": "Morning window or Abhijit (11:47 AM – 12:32 PM)",
-      "note": "Strictly avoid Rahu Kaal (10:45 AM – 12:09 PM)."
+      "bestTime": "Morning window or Abhijit (11:47 AM – 12:33 PM)",
+      "note": "Strictly avoid Rahu Kaal (9:21 AM – 10:45 AM)."
     },
     {
       "id": "vehicle",
       "name": "🚗 Vehicle & Gold Purchase",
       "status": "shubh",
-      "bestTime": "Abhijit Muhurta (11:47 AM – 12:32 PM)",
-      "note": "Dynamic Punarvasu star is highly praised for vehicle delivery and investments."
+      "bestTime": "Abhijit Muhurta (11:47 AM – 12:33 PM)",
+      "note": "Dynamic Pushya star is highly praised for vehicle delivery and investments."
     },
     {
       "id": "business",
       "name": "💼 Business Deals & Contracts",
       "status": "shubh",
-      "bestTime": "Abhijit (11:47 AM – 12:32 PM) or Vijaya (2:02 PM – 2:47 PM)",
+      "bestTime": "Abhijit (11:47 AM – 12:33 PM) or Vijaya (2:03 PM – 2:48 PM)",
       "note": "Optimal for agreements and launches. Never sign during Rahu Kaal."
     },
     {
@@ -197,11 +193,11 @@
       "name": "✈️ Travel & Departures",
       "status": "caution",
       "bestTime": "After Rahu Kaal & Yamagandam pass",
-      "note": "Disha Shool: Avoid traveling towards West (पश्चिम) today. (Consume barley or curd)."
+      "note": "Disha Shool: Avoid traveling towards East (पूर्व) today. (Consume ginger or black sesame)."
     }
   ],
-  "overall_score": 60,
+  "overall_score": 30,
   "panchang_source": "divyamangalam.com_live",
-  "deity_name": "Maa Durga & Mahalakshmi",
-  "mantra": "॥ ॐ श्रीं महालक्ष्म्यै नमः ॥"
+  "deity_name": "Lord Ayyappa & Shani Dev",
+  "mantra": "॥ स्वामिये शरणम्यप्पा ॥"
 }
