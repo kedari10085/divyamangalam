@@ -1,0 +1,18 @@
+{
+  "deity_key": "shiva",
+  "deity_name": "Lord Shiva (Someshwara)",
+  "date_str": "2026-12-28",
+  "slot": "evening",
+  "song_index": 6,
+  "song_id": "maha_mrityunjaya_popular",
+  "song_title": "MAHA MRITYUNJAYA MANTRA",
+  "stotram_native": "॥ ॐ त्र्यम्बकं यजामहे ॥",
+  "music_file": "popular/maha_mrityunjaya_popular.mp3",
+  "audio_start_sec": 0,
+  "motion_clips": [
+    "shiva_motion_1.mp4",
+    "shiva_motion_2.mp4"
+  ],
+  "output_mp4": "/home/runner/work/divyamangalam/divyamangalam/images/daily_shiva_evening_shorts.mp4",
+  "size_mb": 12.48
+}
