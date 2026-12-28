@@ -1,25 +1,25 @@
 {
-  "date_str": "2026-12-28",
-  "date_display": "28 Dec 2026",
-  "day_name": "Monday",
-  "day_en": "Monday",
-  "vara": "Somavara",
-  "day_vedic": "Somavara",
+  "date_str": "2026-12-29",
+  "date_display": "29 Dec 2026",
+  "day_name": "Tuesday",
+  "day_en": "Tuesday",
+  "vara": "Mangalavara",
+  "day_vedic": "Mangalavara",
   "deity": {
-    "key": "shiva",
-    "name": "Lord Shiva (Someshwara)",
-    "deity_name": "Lord Shiva (Someshwara)",
-    "art_file": "shiva_kailash.jpg",
-    "mantra": "॥ ॐ नमः शिवाय ॥",
-    "mantra_translit": "Om Namah Shivaya",
-    "remedy": "Offer bilva leaves or raw milk with calm devotion."
+    "key": "hanuman",
+    "name": "Lord Hanuman (Bajrangbali)",
+    "deity_name": "Lord Hanuman (Bajrangbali)",
+    "art_file": "hanuman_ji.jpg",
+    "mantra": "॥ ॐ हं हनुमते नमः ॥",
+    "mantra_translit": "Om Ham Hanumate Namah",
+    "remedy": "Recite Hanuman Chalisa once for fearless strength."
   },
-  "tithi": "Panchami (Krishna Paksha)",
-  "nakshatra": "Magha (Pada 3)",
-  "yoga": "Priti",
-  "disha_shool": "Disha Shool: Avoid traveling towards East (पूर्व) today. (Look into a mirror or consume milk before travel).",
+  "tithi": "Shashthi (Krishna Paksha)",
+  "nakshatra": "Purva Phalguni (Pada 3)",
+  "yoga": "Ayushman",
+  "disha_shool": "Disha Shool: Avoid traveling towards North (उत्तर) today. (Consume jaggery (gud) before travel).",
   "sunrise_h": 6.55,
-  "sunset_h": 17.816666666666666,
+  "sunset_h": 17.833333333333332,
   "clock_segments": [
     {
       "id": "brahma",
@@ -38,9 +38,9 @@
       "name": "Rahu Kaal (राहुकाल)",
       "short_name": "Rahu Kaal",
       "type": "ashubh",
-      "start_h": 7.958333333333333,
-      "end_h": 9.366666666666667,
-      "time_range": "7:57 AM – 9:22 AM",
+      "start_h": 15.0125,
+      "end_h": 16.422916666666666,
+      "time_range": "3:01 PM – 4:25 PM",
       "color": "#EF4444",
       "stroke_color": "#FCA5A5",
       "deity": "Shadow Planet Rahu • Goddess Durga / Lord Bhairava"
@@ -50,9 +50,9 @@
       "name": "Yamagandam (यमगण्डम्)",
       "short_name": "Yamaganda",
       "type": "ashubh",
-      "start_h": 10.774999999999999,
-      "end_h": 12.183333333333332,
-      "time_range": "10:46 AM – 12:11 PM",
+      "start_h": 9.370833333333334,
+      "end_h": 10.78125,
+      "time_range": "9:22 AM – 10:47 AM",
       "color": "#F97316",
       "stroke_color": "#FDBA74",
       "deity": "Yama (God of Justice & Mortality) / Ketu"
@@ -62,9 +62,9 @@
       "name": "Gulika Kalam (गुलिक काल)",
       "short_name": "Gulika",
       "type": "neutral",
-      "start_h": 13.591666666666665,
-      "end_h": 14.999999999999998,
-      "time_range": "1:36 PM – 3:00 PM",
+      "start_h": 12.191666666666666,
+      "end_h": 13.602083333333333,
+      "time_range": "12:11 PM – 1:36 PM",
       "color": "#EAB308",
       "stroke_color": "#FDE047",
       "deity": "Gulika (Son of Saturn / Shani)"
@@ -74,9 +74,9 @@
       "name": "Abhijit Muhurta (अभिजित् मुहूर्त)",
       "short_name": "Abhijit",
       "type": "shubh",
-      "start_h": 11.807777777777776,
-      "end_h": 12.558888888888887,
-      "time_range": "11:48 AM – 12:34 PM",
+      "start_h": 11.815555555555555,
+      "end_h": 12.567777777777778,
+      "time_range": "11:49 AM – 12:34 PM",
       "color": "#10B981",
       "stroke_color": "#6EE7B7",
       "deity": "Lord Maha Vishnu • Midday Sun (Martanda)"
@@ -86,8 +86,8 @@
       "name": "Vijaya Muhurta (विजय मुहूर्त)",
       "short_name": "Vijaya",
       "type": "shubh",
-      "start_h": 14.06111111111111,
-      "end_h": 14.812222222222221,
+      "start_h": 14.072222222222221,
+      "end_h": 14.824444444444442,
       "time_range": "2:04 PM – 2:49 PM",
       "color": "#06B6D4",
       "stroke_color": "#67E8F9",
@@ -98,9 +98,9 @@
       "name": "Godhuli Muhurta (गोधूलि मुहूर्त)",
       "short_name": "Godhuli",
       "type": "shubh",
-      "start_h": 17.416666666666668,
-      "end_h": 18.216666666666665,
-      "time_range": "5:25 PM – 6:13 PM",
+      "start_h": 17.433333333333334,
+      "end_h": 18.23333333333333,
+      "time_range": "5:26 PM – 6:14 PM",
       "color": "#F43F5E",
       "stroke_color": "#FECDD3",
       "deity": "Goddess Maha Lakshmi & Sri Krishna"
@@ -110,9 +110,9 @@
       "name": "Nishita Muhurta (निशीथ काल)",
       "short_name": "Nishita",
       "type": "shubh",
-      "start_h": 23.75888888888889,
-      "end_h": 0.6077777777777769,
-      "time_range": "11:46 PM – 12:36 AM",
+      "start_h": 23.767777777777777,
+      "end_h": 0.6155555555555559,
+      "time_range": "11:46 PM – 12:37 AM",
       "color": "#6366F1",
       "stroke_color": "#A5B4FC",
       "deity": "Lord Shiva (Mahakala) & Goddess Kali"
@@ -121,75 +121,75 @@
   "clock_origin": "live_site",
   "city": "nellore",
   "brahma_muhurta": "4:57 AM – 5:45 AM",
-  "abhijit": "11:48 AM – 12:34 PM",
-  "amrit_kaal": "9:22 AM – 10:46 AM (Labh Choghadiya)",
+  "abhijit": "11:49 AM – 12:34 PM",
+  "amrit_kaal": "10:47 AM – 12:11 PM (Amrit Choghadiya)",
   "vijaya_muhurta": "2:04 PM – 2:49 PM",
-  "godhuli_muhurta": "5:25 PM – 6:13 PM",
-  "rahu_kaal": "7:57 AM – 9:22 AM",
-  "yamagandam": "10:46 AM – 12:11 PM",
-  "gulika": "1:36 PM – 3:00 PM",
+  "godhuli_muhurta": "5:26 PM – 6:14 PM",
+  "rahu_kaal": "3:01 PM – 4:25 PM",
+  "yamagandam": "9:22 AM – 10:47 AM",
+  "gulika": "12:11 PM – 1:36 PM",
   "sunrise": "6:33 AM",
-  "sunset": "5:49 PM",
+  "sunset": "5:50 PM",
   "moon_rashi": "Simha (Leo)",
   "moon_rashi_idx": 4,
-  "karana": "Vishti",
+  "karana": "Chatushpada",
   "choghadiya_good": [
     {
-      "label": "Labh",
-      "range": "9:22 AM – 10:46 AM"
+      "label": "Amrit",
+      "range": "10:47 AM – 12:11 PM"
     },
     {
       "label": "Shubh",
-      "range": "1:36 PM – 3:00 PM"
+      "range": "1:36 PM – 3:01 PM"
     }
   ],
   "festivals": [],
   "speciality": {
-    "title": "Somavara (Shiva Abhishekam & Peace of Mind)",
+    "title": "Skanda Shashthi Tithi — Lord Murugan Grace",
     "detail": "Star Nature: Fierce & Aggressive Stars",
     "list": [
-      "Somavara (Shiva Abhishekam & Peace of Mind)"
+      "Skanda Shashthi Tithi — Lord Murugan Grace"
     ]
   },
   "investment": {
     "verdict": "Routine Only (Fierce & Aggressive Stars)",
-    "best_window": "Labh (9:22 AM – 10:46 AM), Shubh (1:36 PM – 3:00 PM) | Abhijit: 11:48 AM – 12:34 PM",
-    "best_choghadiya": "Labh (9:22 AM – 10:46 AM), Shubh (1:36 PM – 3:00 PM)",
+    "best_window": "Amrit (10:47 AM – 12:11 PM), Shubh (1:36 PM – 3:01 PM) | Abhijit: 11:49 AM – 12:34 PM",
+    "best_choghadiya": "Amrit (10:47 AM – 12:11 PM), Shubh (1:36 PM – 3:01 PM)",
     "vijaya_muhurta": "2:04 PM – 2:49 PM",
-    "gold_rating": "Avoid (35/100)",
-    "property_rating": "Average (55/100)",
-    "business_rating": "Average (55/100)",
-    "card_line_1": "Gold: Avoid | Property: Average | Deals: Average",
-    "card_line_2": "Best Invest Window: Labh (9:22 AM – 10:46 AM)",
-    "audio_advice": "For financial decisions and investments today: Gold purchase is rated Avoid, Property is Average, and Business deals are Average. The cleanest daytime investment windows are Labh Choghadiya from 9:22 AM – 10:46 AM, and Abhijit Muhurta from 11:48 AM – 12:34 PM. Strictly avoid major financial commitments during Rahu Kaal from 7:57 AM – 9:22 AM."
+    "gold_rating": "Avoid (25/100)",
+    "property_rating": "Avoid (10/100)",
+    "business_rating": "Avoid (10/100)",
+    "card_line_1": "Gold: Avoid | Property: Avoid | Deals: Avoid",
+    "card_line_2": "Best Invest Window: Amrit (10:47 AM – 12:11 PM)",
+    "audio_advice": "For financial decisions and investments today: Gold purchase is rated Avoid, Property is Avoid, and Business deals are Avoid. The cleanest daytime investment windows are Amrit Choghadiya from 10:47 AM – 12:11 PM, and Abhijit Muhurta from 11:49 AM – 12:34 PM. Strictly avoid major financial commitments during Rahu Kaal from 3:01 PM – 4:25 PM."
   },
   "actions": [
     {
       "id": "vivah",
       "name": "💍 Vivah (Marriage)",
-      "status": "caution",
-      "bestTime": "Abhijit Muhurta (11:48 AM – 12:34 PM)",
-      "note": "Avoid Rahu Kaal (7:57 AM – 9:22 AM)."
+      "status": "shubh",
+      "bestTime": "Abhijit Muhurta (11:49 AM – 12:34 PM)",
+      "note": "Favorable lunar alignment with Uttara Phalguni Nakshatra. Ideal during Abhijit window."
     },
     {
       "id": "griha",
       "name": "🏡 Griha Pravesh (Housewarming)",
-      "status": "caution",
-      "bestTime": "Morning window or Abhijit (11:48 AM – 12:34 PM)",
-      "note": "Strictly avoid Rahu Kaal (7:57 AM – 9:22 AM)."
+      "status": "shubh",
+      "bestTime": "Morning window or Abhijit (11:49 AM – 12:34 PM)",
+      "note": "Stable Uttara Phalguni star brings permanent prosperity and family contentment."
     },
     {
       "id": "vehicle",
       "name": "🚗 Vehicle & Gold Purchase",
       "status": "shubh",
-      "bestTime": "Abhijit Muhurta (11:48 AM – 12:34 PM)",
-      "note": "Avoid Rahu Kaal (7:57 AM – 9:22 AM) & Yamagandam."
+      "bestTime": "Abhijit Muhurta (11:49 AM – 12:34 PM)",
+      "note": "Avoid Rahu Kaal (3:01 PM – 4:25 PM) & Yamagandam."
     },
     {
       "id": "business",
       "name": "💼 Business Deals & Contracts",
       "status": "shubh",
-      "bestTime": "Abhijit (11:48 AM – 12:34 PM) or Vijaya (2:04 PM – 2:49 PM)",
+      "bestTime": "Abhijit (11:49 AM – 12:34 PM) or Vijaya (2:04 PM – 2:49 PM)",
       "note": "Optimal for agreements and launches. Never sign during Rahu Kaal."
     },
     {
@@ -197,11 +197,11 @@
       "name": "✈️ Travel & Departures",
       "status": "caution",
       "bestTime": "After Rahu Kaal & Yamagandam pass",
-      "note": "Disha Shool: Avoid traveling towards East (पूर्व) today. (Look into a mirror or consume milk before travel)."
+      "note": "Disha Shool: Avoid traveling towards North (उत्तर) today. (Consume jaggery (gud) before travel)."
     }
   ],
-  "overall_score": 95,
+  "overall_score": 50,
   "panchang_source": "divyamangalam.com_live",
-  "deity_name": "Lord Shiva (Someshwara)",
-  "mantra": "॥ ॐ नमः शिवाय ॥"
+  "deity_name": "Lord Hanuman (Bajrangbali)",
+  "mantra": "॥ ॐ हं हनुमते नमः ॥"
 }
