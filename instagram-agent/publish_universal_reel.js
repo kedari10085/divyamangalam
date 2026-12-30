@@ -150,12 +150,15 @@ if (require.main === module) {
   let videoUrl = null;
   let caption = null;
   let captionFile = null;
+  let coverUrl = null;
 
   for (let i = 0; i < args.length; i++) {
     if (args[i].startsWith('--video=')) videoUrl = args[i].substring(8);
     else if (args[i].startsWith('--video_url=')) videoUrl = args[i].substring(12);
     else if (args[i].startsWith('--caption=')) caption = args[i].substring(10);
     else if (args[i].startsWith('--caption_file=')) captionFile = args[i].substring(15);
+    else if (args[i].startsWith('--cover_url=')) coverUrl = args[i].substring(12);
+    else if (args[i].startsWith('--cover=')) coverUrl = args[i].substring(8);
     else if (!videoUrl && !args[i].startsWith('--')) videoUrl = args[i];
   }
 
@@ -164,11 +167,11 @@ if (require.main === module) {
   }
 
   if (!videoUrl) {
-    console.error('Usage: node publish_universal_reel.js --video=<raw_github_url> [--caption="..."] [--caption_file="path.txt"]');
+    console.error('Usage: node publish_universal_reel.js --video=<raw_github_url> [--caption="..."] [--caption_file="path.txt"] [--cover_url="..."]');
     process.exit(1);
   }
 
-  publishReel({ videoUrl, caption })
+  publishReel({ videoUrl, caption, coverUrl })
     .then(res => {
       if (!res) process.exit(1);
       process.exit(0);

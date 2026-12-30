@@ -1,0 +1,74 @@
+name: Publish Sabarimala Reopening Malayalam Reel
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Platforms to publish to'
+        required: true
+        default: 'both'
+        type: choice
+        options:
+          - both
+          - youtube
+          - instagram
+
+permissions:
+  contents: write
+
+jobs:
+  publish-reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install YouTube API dependencies
+        if: inputs.target == 'both' || inputs.target == 'youtube'
+        run: |
+          pip install -q google-api-python-client google-auth-oauthlib google-auth
+
+      - name: Publish to YouTube Shorts
+        if: inputs.target == 'both' || inputs.target == 'youtube'
+        continue-on-error: true
+        env:
+          YOUTUBE_TOKEN_BASE64: ${{ secrets.YOUTUBE_TOKEN_BASE64 }}
+        run: |
+          python upload_to_youtube.py \
+            --video images/sabarimala_reopening_ayyappa_2026-12-30_reel.mp4 \
+            --meta images/sabarimala_reopening_ayyappa_2026-12-30_reel_youtube_metadata.json
+
+      - name: Publish to Instagram Reels
+        if: inputs.target == 'both' || inputs.target == 'instagram'
+        continue-on-error: true
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+        run: |
+          node -e "const fs=require('fs'); const p=require('./images/sabarimala_reopening_ayyappa_2026-12-30_instagram_post.json'); fs.writeFileSync('/tmp/sabarimala_caption.txt', p.caption, 'utf8');"
+          node instagram-agent/publish_universal_reel.js \
+            --video_url=https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/sabarimala_reopening_ayyappa_2026-12-30_reel.mp4 \
+            --cover_url=https://raw.githubusercontent.com/kedari10085/divyamangalam/main/images/sabarimala_reopening_ayyappa_2026-12-30_thumbnail.jpg \
+            --caption_file=/tmp/sabarimala_caption.txt
+
+      - name: Commit updated Instagram post log
+        if: always()
+        run: |
+          git config --local user.email "bot@divyamangalam.com"
+          git config --local user.name "DivyaMangalam Publisher"
+          git add instagram-agent/post_log.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(ayyappa): record Sabarimala reopening reel publish log [skip ci]" && git push)
